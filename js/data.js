@@ -403,10 +403,10 @@ window.EF_PRODUCT_CATS = [
 
 /* ---------- Home marketplace: promo ads (hero carousel) ---------- */
 window.EF_PROMOS = [
-  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "We design, consult and research energy.",
-    d: "Energy system design, independent consultancy and energy research — with artificial intelligence to make every system smarter.",
-    cta: "See what we do", href: "index.html#what-we-do",
-    chips: ["Design", "Consultancy", "Research", "AI for energy"] },
+  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Sustainable energy, delivered end to end.",
+    d: "We consult, design and implement complete sustainable energy solutions — for institutions, businesses and communities.",
+    cta: "Explore our solutions", href: "index.html#solutions",
+    chips: ["Consulting", "Design", "Implementation", "O&M"] },
   { icon: "fa-play", tone: "gold", eyebrow: "Free on YouTube", t: "Solar PV Design Masterclass — free.",
     d: "A new lesson every day on the Erifusion Lab YouTube channel. No sign-up, no payment — just press play.", cta: "Watch free videos", href: "videos.html",
     chips: ["Free", "Solar PV", "Shorts", "New daily"] },
