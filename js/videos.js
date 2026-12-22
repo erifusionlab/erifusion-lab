@@ -36,7 +36,11 @@
     { t: "Electricity Basics for Energy Users", d: "The electrical basics every energy user and installer needs.", icon: "fa-plug", level: "Beginner",
       topics: ["AC vs DC", "Watts, volts & amps", "Cables & breakers", "Earthing & safety", "Using a multimeter"] },
     { t: "Energy Business & Finance", d: "The money side of energy: costs, payback and business models.", icon: "fa-sack-dollar", level: "Intermediate",
-      topics: ["Costing a system", "Payback & savings", "Pay-as-you-go", "Energy-as-a-service", "Reducing project risk"] }
+      topics: ["Costing a system", "Payback & savings", "Pay-as-you-go", "Energy-as-a-service", "Reducing project risk"] },
+    { t: "Energy Design Software", d: "Hands-on with the professional tools engineers use to design and simulate energy systems.", icon: "fa-laptop-code", level: "Intermediate → advanced",
+      topics: ["PVsyst: solar PV simulation & yield", "MATLAB & Simulink: modelling PV, batteries & inverters", "HOMER Pro: hybrid & mini-grid design", "SAM & RETScreen: energy & financial analysis", "QGIS & AutoCAD: site maps & layouts"] },
+    { t: "AI for Smart Energy", d: "How data and artificial intelligence make energy systems smarter, cheaper and more reliable.", icon: "fa-microchip", level: "Intermediate → advanced",
+      topics: ["Python for energy data", "Load & solar forecasting", "Predictive maintenance & fault detection", "Smart meters, IoT & monitoring", "Smart grids & energy management"] }
   ];
 
   /* Solar PV Design Masterclass — publish times in UTC */

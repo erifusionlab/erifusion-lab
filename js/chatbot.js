@@ -109,8 +109,8 @@
       `Our motto is <b>Discover | Innovate | Transform</b>. We <b>discover</b> real energy needs through evidence, <b>innovate</b> with creative and affordable solutions, and <b>transform</b> homes, businesses and communities with clean energy.${btn("index.html#motto", "Our motto")}`] },
     { k: ["innovation", "creativ", "new idea"], a: () => [
       `We combine engineering with creativity: smart energy and data, creative system design, new business models such as pay-as-you-go, and free digital tools like our Solar Planner. Ideas we are exploring include solar cold storage, electric cooking and e-boda charging.${btn("index.html#innovation", "Innovation")}`] },
-    { k: ["train", "course", "learn", "lesson", "video", "watch", "class", "free"], a: () => [
-      `<b>Learn free on YouTube</b>: our <b>Solar PV Design Masterclass</b> is live and 100% free, with no sign-up and no payment. Coming soon: Battery Storage Basics, Mini-grids Explained, Clean Cooking, Productive Use of Energy, Energy Efficiency, Electricity Basics and Energy Business & Finance.${btn("videos.html", "Watch free videos")}`,
+    { k: ["train", "course", "learn", "lesson", "video", "watch", "class", "free", "pvsyst", "matlab", "simulink", "homer", "software"], a: () => [
+      `<b>Learn free on YouTube</b>: our <b>Solar PV Design Masterclass</b> is live and 100% free, with no sign-up and no payment. Coming soon: Battery Storage Basics, Mini-grids Explained, Clean Cooking, Productive Use of Energy, Energy Efficiency, Electricity Basics, Energy Business & Finance, Energy Design Software (PVsyst, MATLAB & Simulink, HOMER Pro) and AI for Smart Energy.${btn("videos.html", "Watch free videos")}`,
       ["Solar Planner", "Our solutions"]] },
     { k: ["facebook", "tiktok", "instagram", "youtube", "whatsapp", "channel", "social media", "follow"], a: () => [
       `Follow Erifusion Lab: ${[["whatsappChannel", "WhatsApp Channel"], ["tiktok", "TikTok"], ["instagram", "Instagram"], ["facebook", "Facebook"], ["youtube", "YouTube"]].filter(([k]) => window.EF_CONTACT[k]).map(([k, n]) => link(window.EF_CONTACT[k], n)).join(" · ")}.`] },
