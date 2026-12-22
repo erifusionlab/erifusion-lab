@@ -244,3 +244,26 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .foot-serve{margin:4px 0 6px;color:#9fb0d0;font-size:.84rem}
 .foot-maplink{display:inline-flex;align-items:center;gap:6px;color:#f5b301!important;font-weight:700;font-size:.85rem}
 .foot-maplink:hover{color:#ffd25a!important;text-decoration:underline}
+
+/* footer v3: compact map, power plants, aligned columns */
+.foot-office .foot-map,.foot-map-link{max-width:135px}
+.fm-hy{fill:#60a5fa;stroke:#00163f;stroke-width:1}
+.fm-so{fill:#f5b301;stroke:#00163f;stroke-width:1}
+.fm-th{fill:#e2e8f0;stroke:#00163f;stroke-width:1}
+.fm-legend{display:flex;gap:10px;margin:2px 0 8px;font-size:.72rem;color:#9fb0d0}
+.fm-legend span{display:inline-flex;align-items:center;gap:4px}
+.fm-k{width:8px;height:8px;border-radius:50%;display:inline-block}.fm-k.hy{background:#60a5fa}.fm-k.so{background:#f5b301}.fm-k.th{background:#e2e8f0}
+/* every column starts on the same line as ERIFUSION LAB */
+.footer .foot-name,.footer .foot-grid h5{height:28px;display:flex;align-items:center;margin:0 0 8px;line-height:1}
+.footer .foot-slogan{margin:0 0 12px;height:16px;display:flex;align-items:center;line-height:1}
+.footer .foot-grid > div:not(.foot-brand) > a{display:block;margin:0 0 10px;line-height:1.35}
+.footer .foot-grid > div:not(.foot-brand) > h5 + a{margin-top:0}
+.footer .foot-office h5 + .foot-map-link{margin-top:0}
+.footer .foot-brand p:not(.foot-name):not(.foot-slogan){margin:0 0 10px}
+.footer .foot-mail{margin-top:2px}
+.footer .foot-social{margin-top:12px}
+.foot-addr{line-height:1.4}.foot-serve{margin:2px 0 6px}
+.foot-office .foot-map,.foot-map-link{max-width:118px}
+.foot-office .foot-map{margin:0}
+.fm-legend{margin:6px 0 6px}
+.foot-addr{margin:0}.foot-serve{margin:0 0 4px}
