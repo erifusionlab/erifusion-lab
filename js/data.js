@@ -487,7 +487,7 @@ window.EF_NEEDS = [
 
 /* ---------- FAQ (About page + site search) ---------- */
 window.EF_FAQ = [
-  { q: "Do you partner with investors and developers?", a: "We are an early-stage initiative and welcome investors and partners. See the Partner with us page." },
+  { q: "Do you partner with investors and developers?", a: "Yes. We welcome investors and partners. See the Partner with us page." },
   { q: "How does a project start?", a: "Send a request through the support page. We hold a free discovery call, then send a scoped quote with deliverables, timeline and cost." },
   { q: "Do you offer remote technical support?", a: "Yes. We troubleshoot electrical, solar, inverter, electronics and IT issues by phone, video or remote desktop, and arrange on-site visits when needed." },
   { q: "Do you install hardware or only design?", a: "Both. We design, supervise installation, assemble panels, deploy IoT devices, and test and commission systems." },
