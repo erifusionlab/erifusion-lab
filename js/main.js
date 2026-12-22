@@ -348,6 +348,10 @@
   }
 
   /* ---------- Start reveals + counters ---------- */
+  /* new-style (.cl) pages: cards, steps and forms slide in as you scroll */
+  $$(".cl-sec .cl-grid > article, .cl-sec h2, .cl-steps li, .cl-form, .cl-faq, .cl-cta .container").forEach((el, i) => {
+    if (!el.classList.contains("reveal")) { el.classList.add("reveal"); el.style.animationDelay = ((i % 3) * 0.09) + "s"; }
+  });
   observeReveals();
   const counter = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (!en.isIntersecting) return;

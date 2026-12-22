@@ -14,50 +14,27 @@
   const IDX = [];
   const add = (o) => IDX.push(Object.assign({ k: "", w: 1 }, o));
 
-  // pages & key sections
+  // pages & key sections (current site)
   [
-    ["Home", "Page", "index.html", "fa-house", "marketplace start main featured offers", 4],
-    ["Energy — power, transport & clean cooking", "Page", "energy.html", "fa-solar-panel", "energy power electricity grid generator renewable solar wind hydro biomass biogas battery inverter efficiency mini-grid on-grid off-grid standalone hybrid transport cooking", 6],
-    ["Transport & e-mobility — EVs, charging & battery swap", "Section", "energy.html#transport", "fa-motorcycle", "transport e-mobility electric motorcycle boda e-boda tuk car bus boat ev charging charger battery swap station fleet fuel petrol diesel", 5],
-    ["Clean cooking — electric, biogas & LPG", "Section", "energy.html#cooking", "fa-fire-burner", "clean cooking cook charcoal firewood lpg gas biogas electric pressure cooker epc induction stove kitchen school hospital smoke", 5],
-    ["Energy design lab — live calculators", "Tool", "energy.html#design-lab", "fa-calculator", "design demo calculator load demand bill electricity bill tariff price country solar battery inverter mppt charge controller string sizing", 6],
-    ["Know your electricity bill — by country", "Tool", "energy.html#lab-bill", "fa-file-invoice-dollar", "electricity bill tariff price per kwh umeme uedcl yaka kenya power tanesco reg zesco eskom purc nerc cost units", 6],
-    ["Smart energy & analytics — AI applied to energy", "Page", "energy.html#smart-energy", "fa-brain", "ai artificial intelligence generative chatgpt prompt prompting machine learning python iot robotics automation agriculture business education forecasting predictive maintenance energy ai", 9],
-    ["AI tools directory — ChatGPT, Gemini, Canva & more", "Page", "energy.html#smart-energy", "fa-toolbox", "ai tools directory chatgpt gemini copilot claude perplexity canva firefly runway capcut cursor notebooklm grammarly notion free paid", 9],
-    ["Design software we support — HOMER, PVsyst, MATLAB/Simulink, Python, EPLAN, AutoCAD Electrical", "Page", "energy.html#design-software", "fa-laptop-code", "design software homer pvsyst matlab simulink python eplan autocad electrical etap powerfactory dialux revit solidworks remote support technical report reports project design simulation model", 10],
-    ["AI prompt library — copy-ready prompts", "Section", "energy.html#smart-energy#prompts", "fa-keyboard", "prompt prompts library chatgpt template copy students teachers business farmers", 7],
-    ["Articles & insights", "Section", "research.html#insights", "fa-newspaper", "articles insights news discoveries blog learn read", 6],
-    ["Weekly technology digest — newsletter", "Section", "research.html#digest", "fa-envelope-open-text", "newsletter digest weekly subscribe email updates question of the week", 6],
-    ["Free learning resources", "Section", "research.html#resources", "fa-gift", "free resources notes guides lessons download", 6],
-    ["Research & Insights — research, data & models", "Page", "research.html", "fa-flask", "research thesis analysis models forecasting machine learning simulation fields how soon turnaround", 6],
-    ["All services", "Page", "services.html", "fa-microchip", "technology all services what we do", 3],
-    ["Products & packages", "Page", "products.html", "fa-box-open", "products ready-made systems packages", 4],
-    ["Free videos on YouTube — Solar PV Design Masterclass", "Page", "videos.html", "fa-play", "free videos youtube lessons course learn solar pv design masterclass shorts watch", 7],
-    ["About Erifusion Lab", "Page", "about.html", "fa-building", "company who we are values story", 4],
-    ["Support & quotes", "Page", "support.html", "fa-headset", "help request quote form ticket contact", 4],
-    ["Service packages", "Section", "products.html#packages", "fa-box-open", "bundles packages offers price", 3],
-    ["Industries we serve", "Section", "about.html#industries", "fa-industry", "sectors clients", 3],
-    ["Erifusion Lab & Innovation Hub", "Section", "about.html#branches", "fa-sitemap", "branches brand structure vision mission objectives", 2],
-    ["Ways to work with us", "Section", "about.html#engagement", "fa-handshake", "engagement models consultancy partnership managed support", 2],
-    ["Frequently asked questions", "Section", "about.html#faq", "fa-circle-question", "faq questions answers", 3]
+    ["Home — clean energy for West Nile", "Page", "index.html", "fa-house", "home start main erifusion lab west nile uganda energy plan", 4],
+    ["Our energy plan — generation, mini-grids, productive use, clean cooking, efficiency", "Section", "index.html#plan", "fa-bolt", "plan generation solar battery storage hydro mini-grid minigrid trading centre productive use milling cooling pumping clean cooking efficiency audit", 7],
+    ["Why energy matters now — market facts", "Section", "index.html#market", "fa-chart-line", "market statistics investment compact shortfall mw access west nile electricity numbers", 6],
+    ["Our energy roadmap — now, next, then", "Section", "index.html#roadmap", "fa-route", "roadmap pilot first sites plan timeline", 5],
+    ["Innovation & creativity", "Section", "index.html#innovation", "fa-lightbulb", "innovation creativity smart energy ai machine learning forecasting new business models pay as you go research prototype", 6],
+    ["Solutions — homes, businesses, institutions & communities", "Page", "services.html", "fa-solar-panel", "solutions services solar battery backup productive use energy audit home solar clean cooking stove water pumping mini-grid school health facility street lighting", 8],
+    ["Solutions for businesses", "Section", "services.html#solutions", "fa-store", "business shop mill workshop generator fuel welding processing audit", 6],
+    ["Solutions for homes", "Section", "services.html#solutions", "fa-house-chimney", "home household solar system lighting tv fridge cooking stove pumping", 6],
+    ["Mini-grids, schools & health facilities", "Section", "services.html#solutions", "fa-tower-broadcast", "mini-grid minigrid community institution school hospital health clinic street lighting security", 6],
+    ["How we work — studies, design & project development", "Section", "services.html", "fa-compass-drafting", "energy study survey load profile feasibility design sizing project development tariff business model pilot", 5],
+    ["Energy questions answered — FAQ", "Section", "services.html", "fa-circle-question", "faq questions answers size grid investors available", 5],
+    ["Solar Planner — size your solar free", "Tool", "solar-designer.html", "fa-sun", "solar planner designer calculator sizing panels battery inverter nasa irradiance load appliances hours kwh estimate", 9],
+    ["Free video lessons — Solar PV Design Masterclass", "Page", "videos.html", "fa-play", "free videos youtube lessons learn solar pv design masterclass shorts watch", 8],
+    ["Research — energy access, clean cooking, reliability", "Page", "research.html", "fa-flask", "research study evidence data energy access clean cooking power reliability outages solar storage forecasting", 6],
+    ["Invest & Partner", "Page", "investors.html", "fa-handshake", "invest investor partner partnership funding capital opportunity risk mini-grid market", 7],
+    ["West Nile energy survey", "Page", "survey.html", "fa-clipboard-check", "survey questionnaire energy use spending household business district west nile arua koboko yumbe nebbi adjumani", 7],
+    ["About Erifusion Lab — vision, mission, sustainability", "Page", "about.html", "fa-building", "about company who we are vision mission values sustainability", 5],
+    ["Contact us", "Page", "support.html", "fa-envelope-open-text", "contact message enquiry quote help consultation", 6]
   ].forEach(([t, type, href, icon, k, w]) => add({ t, type, href, icon, k, w }));
-
-  (W.EF_PROMPTS || []).forEach((p) => add({ t: "Prompt: " + p.t, type: "AI prompt", sub: p.who, k: p.p, href: "energy.html#smart-energy#prompts", icon: "fa-keyboard", w: 2 }));
-  (W.EF_AI_TOOLS || []).forEach((t) => add({ t: t.n + " — AI tool", type: "AI tool", sub: t.d, k: t.by + " " + t.cat + " " + t.f.join(" ") + " " + t.use, href: "energy.html#smart-energy?cat=" + t.cat, icon: "fa-robot", w: 4 }));
-  (W.EF_ARTICLES || []).forEach((a) => add({ t: a.t, type: "Article", sub: a.d, href: "research.html#insights", icon: a.icon, w: 3 }));
-  (W.EF_EXPERTISE || []).forEach((x) => add({ t: x.t, type: "Expertise", sub: x.d, href: x.href, icon: x.icon, w: 7 }));
-  (W.EF_SERVICE_CATS || []).forEach((c) => add({ t: c.name, type: "Category", sub: c.d, href: c.page || "services.html#" + c.id, icon: c.icon, w: 3 }));
-  (W.EF_SERVICE_GROUPS || []).forEach((g) => {
-    add({ t: g.name, type: "Service area", sub: g.short, k: g.lead + " " + g.tools + " " + (g.desc || ""), href: W.EF_GROUP_HREF(g), icon: g.icon, w: 6 });
-    g.items.forEach((it) => add({ t: it, type: "Service", sub: g.name, k: g.tools, href: W.EF_GROUP_HREF(g), icon: g.icon, w: 3 }));
-  });
-  (W.EF_PRODUCT_CATS || []).forEach((c) => add({ t: c.name + " products", type: "Category", sub: c.d, href: "products.html#" + c.id, icon: c.icon, w: 2 }));
-  (W.EF_PRODUCTS || []).forEach((p) => add({ t: p.name, type: "Product", sub: p.pitch, k: p.feats.join(" ") + " " + p.tag, href: "products.html#" + slug(p.name), icon: p.icon, w: 3 }));
-  (W.EF_PACKAGES || []).forEach((p) => add({ t: p.n + " package", type: "Package", sub: p.d, href: "products.html#packages", icon: "fa-box-open", w: 2 }));
-  const toolCat = Object.fromEntries((W.EF_TOOL_CATS || []).map((c) => [c.id, c.label]));
-  (W.EF_INDUSTRIES || []).forEach((x) => add({ t: x.n, type: "Industry", sub: x.d, href: "about.html#industries", icon: x.icon, w: 1 }));
-  (W.EF_FAQ || []).forEach((f) => add({ t: f.q, type: "FAQ", sub: f.a, href: "about.html#faq", icon: "fa-circle-question", w: 2 }));
-  (W.EF_SUPPORT_TYPES || []).forEach((t) => add({ t: "Request: " + t.name, type: "Request", sub: t.d, href: "support.html?type=" + t.id, icon: t.icon, w: 2 }));
   add({ t: "Contact us — email Erifusion Lab", type: "Contact", sub: W.EF_CONTACT.email, k: "email contact address mail reach phone", href: "mailto:" + W.EF_CONTACT.email, icon: "fa-envelope", w: 8 });
   add({ t: "Chat with EF-Lab Assistant", type: "Contact", sub: "Instant answers about services, support and quotes", k: "chat chatbot assistant bot talk help", href: "#", chat: true, icon: "fa-comments", w: 2 });
 

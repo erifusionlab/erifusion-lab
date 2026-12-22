@@ -24,7 +24,7 @@
     box.innerHTML = (results.length
       ? results.map((r, i) => `<a class="mk-res" role="option" id="mkr${i}" ${r.chat ? 'href="#" data-open-chat' : `href="${r.href}"`}><i class="fa-solid ${r.icon}"></i><span><b>${hl(r.t, q)}</b><small>${esc(r.sub || "")}</small></span><em>${esc(r.type)}</em></a>`).join("")
       : `<p class="mk-none">No exact match for “${esc(q)}”.</p>`)
-      + `<a class="mk-res mk-custom" href="support.html?type=general"><i class="fa-solid fa-paper-plane"></i><span><b>Request “${esc(q)}” from an engineer</b><small>We'll recommend the right solution</small></span></a>`;
+      + `<a class="mk-res mk-custom" href="support.html"><i class="fa-solid fa-paper-plane"></i><span><b>Ask us about “${esc(q)}”</b><small>Send a short message and we will reply</small></span></a>`;
     box.hidden = false; input.setAttribute("aria-expanded", "true");
   }
   function setActive(i) {

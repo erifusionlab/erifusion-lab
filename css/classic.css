@@ -69,3 +69,11 @@ h1,h2,h3,.brand-text{font-family:"EB Garamond",Georgia,serif!important;color:#00
 .cl-form .cl-check{font-weight:400;display:flex;gap:10px;align-items:flex-start}.cl-form .cl-check input{margin-top:5px}
 .cl-form button{cursor:pointer;font:inherit;font-weight:600}.cl-priv{font-size:.82rem;color:#4a4f5a}.cl-hp{position:absolute;left:-9999px}
 @media(max-width:620px){.cl-form{grid-template-columns:1fr;padding:18px}}
+
+/* scroll-in motion for new-style pages (animation, so card hover still works) */
+@keyframes clUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.cl .reveal{opacity:0;transform:none;transition:none}
+.cl .reveal.in{opacity:1;animation:clUp .75s cubic-bezier(.2,.7,.2,1) backwards}
+.cl .cl-grid>article.reveal{transition:transform .2s,box-shadow .2s}
+@media(prefers-reduced-motion:reduce){.cl .reveal{opacity:1}.cl .reveal.in{animation:none}}
+.cl .cl-videos{background:rgba(0,22,63,.045)}

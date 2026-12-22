@@ -6,10 +6,6 @@
 (() => {
   "use strict";
   const EF = window.EF, esc = EF.esc;
-  const GROUPS = window.EF_SERVICE_GROUPS || [];
-  const PRODUCTS = window.EF_PRODUCTS || [];
-  const TOOLS = window.EF_TOOLS || [];
-  const COURSES = window.EF_COURSES || [];
   const MAIL = window.EF_CONTACT.email;
   const KEY = "ef-chat";
 
@@ -33,7 +29,7 @@
         <input id="chatText" type="text" maxlength="600" placeholder="Type your question…" aria-label="Message" />
         <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
       </form>
-      <p class="chat-foot">Automated assistant · for urgent help use <a href="support.html?type=remote">Remote support</a></p>
+      <p class="chat-foot">Automated assistant · or use the <a href="support.html">contact form</a></p>
     </section>`;
   document.body.append(wrap);
 
@@ -67,94 +63,75 @@
       setChips(chips || DEFAULT_CHIPS);
     }, 420 + Math.min(900, html.length * 2));
   }
-  const DEFAULT_CHIPS = ["Our services", "Technical support", "Get a quote", "Products", "Free videos", "Talk to an engineer"];
+  const DEFAULT_CHIPS = ["Our solutions", "Solar Planner", "Invest & partner", "Energy survey", "Free videos", "Talk to us"];
   function setChips(list) { quick.innerHTML = list.map((c) => `<button type="button">${esc(c)}</button>`).join(""); }
 
   const link = (href, label) => `<a href="${href}">${label}</a>`;
   const btn = (href, label) => `<a class="chat-btn" href="${href}">${label} <i class="fa-solid fa-arrow-right"></i></a>`;
 
-  /* ---------- Knowledge ---------- */
-  const groupBy = (id) => GROUPS.find((g) => g.id === id);
-  const groupAnswer = (id, extra) => {
-    const g = groupBy(id);
-    return `<b>${esc(g.name)}</b><br>${esc(g.lead)}<ul>${g.items.slice(0, 5).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>${extra || ""}${btn(window.EF_GROUP_HREF(g), "See details")}`;
-  };
-  const toolHit = (q) => {
-    const words = q.toLowerCase();
-    return TOOLS.find((t) => t.n.toLowerCase().split(/\s*\/\s*|\s*\(\s*|\)/).some((part) => {
-      const p = part.trim();
-      return p.length >= 3 && new RegExp("(^|[^a-z])" + p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)").test(words);
-    }));
-  };
+  /* ---------- Knowledge (matches the current website) ---------- */
+  const toolHit = () => null;
   const has = (q, words) => words.some((w) => q.includes(w));
 
   const intents = [
     { k: [" hello", " hi ", " hey ", " hiya", "good morning", "good afternoon", "good evening", "greetings"], a: () =>
-      ["Hello! 👋 I'm the EF-Lab Assistant. I can help you find a course, an AI tool, a project guide or a service, get technical support or request a quote. What do you need today?"] },
-    { k: ["west nile", "arua", "adjumani", "koboko", "nebbi", "yumbe", "moyo", "zombo", "pakwach", "uganda", "where are you based", "invest", "investor", "partner", "partnership"], a: () => [
-      `Erifusion Lab is based in <b>West Nile, Uganda</b>, and delivers energy projects across Uganda and the region. We partner with investors and developers through co-development, engineering &amp; delivery, technical due diligence and energy-as-a-service.${btn("investors.html", "Investors & partners")}`,
-      ["Talk to an engineer"]] },
-    { k: ["newsletter", "digest", "subscribe", "updates", "article"], a: () => [
-      `Read our energy insights in ${link("research.html#insights", "Research & analytics")}.${btn("research.html#insights", "Read insights")}`] },
-    { k: ["price", "cost", "how much", "quote", "quotation", " charge", " fee", "budget", " rate", "afford"], a: () => [
-      `Every quote is tailored to your scope, size and location — so we don't publish fixed prices. Tell us what you need and we'll send a clear, fixed-scope quote. The consultation is free.${btn("support.html?type=project", "Request a quote")}`,
-      ["Talk to an engineer", "Our services"]] },
-    { k: ["remote", "support", "not working", "broken", "fault", "error", "repair", "fix", "troubleshoot", "problem", "issue", " down ", "faulty", "damaged"], a: () => [
-      `<b>Technical support & repair</b><br>We help remotely first — by phone, video call or remote desktop (AnyDesk / TeamViewer) — and visit on-site when needed.<ul><li>Electrical faults & wiring</li><li>Solar, inverter & battery problems</li><li>Electronics & control-board repair</li><li>Generators & UPS</li><li>Monitoring dashboards & meter data</li></ul>Tip: have photos, error codes and the model number ready.${btn("support.html?type=remote", "Request remote support")}`,
-      ["Repair service", "On-site visit", "Talk to an engineer", "Our services"]] },
-    { k: ["on-site", "onsite", "visit", "install", "installation", "commission", "wiring", "hardware", "panel build", "switchgear", "prototype", "embedded", "esp32", "arduino", "raspberry"], a: () =>
-      [groupAnswer("hardware"), ["Request a site visit", "Energy services", "Get a quote"]] },
-    { k: ["electric motorcycle", "e-boda", "boda", "ev ", " evs", "electric vehicle", "electric car", "electric bus", "charging station", "charger", "battery swap", "e-mobility", "emobility", "transport", "tuk"], a: () =>
-      [groupAnswer("emobility", `See our ${link("energy.html#transport", "e-mobility services")}.<br>`), ["Get a quote", "Technical support"]] },
-    { k: ["cook", "charcoal", "firewood", "lpg", "gas cylinder", "pressure cooker", "induction", "stove", "kitchen"], a: () =>
-      [groupAnswer("cleancooking", `See our ${link("energy.html#cooking", "clean cooking services")}.<br>`), ["Get a quote", "Technical support"]] },
-    { k: ["solar", "wind", "hydro", "biogas", "biomass", "renewable", "efficien", "pv ", "panel", "battery", "inverter size", "mini-grid", "minigrid", "mini grid", "energy", "power system", "load flow", "audit", "electricity bill"], a: () =>
-      [groupAnswer("renewables", `Design it live in our ${link("energy.html#design-lab", "Energy Design Lab")} — know your electricity bill, then size solar, battery, inverter and MPPT.<br>`), ["Solar estimator", "Technical support", "Get a quote"]] },
-    { k: ["research", "feasibility", "study", "thesis", "dissertation", "survey", "proposal", "grant", "consult", "lcoe", "spss", "stata", "data analysis", "analyse my data", "analyze my data", "statistic", "regression", "questionnaire", "methodology", "publication", "journal", "simulation", "nvivo"], a: () => [groupAnswer("research"), ["Get a quote", "Talk to an engineer"]] },
-    { k: ["predictive", "maintenance", "failure", "anomaly", "theft", "battery health"], a: () =>
-      [groupAnswer("maintenance", `See ${link("energy.html#smart-energy", "Smart energy & analytics")}.<br>`), ["Get a quote", "Products"]] },
-    { k: ["data", "dashboard", "power bi", "analysis", "analytics", " ai", "artificial", "machine learning", "forecast", "monitoring", "smart meter", "automation"], a: () =>
-      [groupAnswer("forecasting", `Try the ${link("research.html#analytics", "live analytics demo")} with your own CSV.<br>`), ["Get a quote", "Products", "Free videos"]] },
-    { k: ["train", "course", "learn", " class", "teach", "certificate", "academy", "workshop"], a: () => [
-      `<b>Learn free on YouTube</b> — our lessons are 100% free, no sign-up and no payment. Start with the new <b>Solar PV Design Masterclass</b> (one lesson every day), plus Shorts, Solar Power Made Simple and Electricity Made Simple.${btn("videos.html", "Watch free videos")}`,
-      ["Our services", "Get a quote"]] },
-    { k: ["product", "demo", "ready-made", "ready made", "package"], a: () => [
-      `<b>Our products</b> — configured and branded for you:<ul>${PRODUCTS.map((p) => `<li>${esc(p.name)}</li>`).join("")}</ul>${btn("products.html", "View products")}`,
-      ["Request a demo", "Get a quote"]] },
-    { k: ["free course", "free class", "free lesson", "basics", "basic course", "video", "watch"], a: () => [
-      `Yes! Watch our <b>energy lessons free on YouTube</b>: ${link(window.EF_CONTACT.youtubeBasics || window.EF_CONTACT.youtube, "open the free videos")}. No sign-up and no payment.${btn("videos.html", "All free videos")}`] },
-    { k: ["facebook", "tiktok", "instagram", "youtube", "free kit", "whatsapp", "channel", "social media", "follow"], a: () => [
+      ["Hello! 👋 I'm the EF-Lab Assistant. I can tell you about our energy solutions, the free Solar Planner, investing and partnering with us, the West Nile energy survey or our free video lessons. What would you like to know?"] },
+    { k: ["invest", "investor", "partner", "partnership", "fund", "capital", "opportunity"], a: () => [
+      `Energy demand in <b>West Nile</b> is rising fast and supply is unreliable. We find towns and businesses with real demand, measure it, structure the system and business model, and pilot with partners before scaling.${btn("investors.html", "Invest & partner")}`,
+      ["Talk to us", "Our solutions"]] },
+    { k: ["west nile", "arua", "adjumani", "koboko", "nebbi", "yumbe", "moyo", "zombo", "pakwach", "obongi", "terego", "maracha", "uganda", "where are you based", "location", "where are you"], a: () => [
+      `Erifusion Lab is based in <b>West Nile, Uganda</b>, and serves Uganda and East Africa. Our first focus is practical electricity and clean cooking solutions in West Nile.${btn("about.html", "About us")}`,
+      ["Our solutions", "Energy survey"]] },
+    { k: ["survey", "questionnaire", "have your say"], a: () => [
+      `Our <b>West Nile energy survey</b> takes a few minutes. Households, businesses and institutions tell us how they use and pay for energy, which helps us see where new solutions are most needed.${btn("survey.html", "Take the survey")}`] },
+    { k: ["planner", "designer", "size", "sizing", "how many panels", "estimator", "calculat", "nasa", "how big"], a: () => [
+      `Our free <b>Solar Planner</b> gives a preliminary solar and battery size in about three minutes: enter your location, choose the sunshine data, add your appliances and hours of use.${btn("solar-designer.html", "Plan my solar")}`,
+      ["Talk to us", "Free videos"]] },
+    { k: ["price", "cost", "how much", "quote", "quotation", " charge", " fee", "budget", "afford"], a: () => [
+      `Costs depend on your site, loads and location, so we don't publish fixed prices. Start with the free ${link("solar-designer.html", "Solar Planner")} for a first estimate, then send us a message and we'll suggest a next step.${btn("support.html", "Contact us")}`,
+      ["Solar Planner", "Talk to us"]] },
+    { k: ["mini-grid", "minigrid", "mini grid", "trading centre", "community", "village", "school", "health", "hospital", "clinic", "street light", "institution"], a: () => [
+      `<b>For institutions and communities</b><ul><li>Mini-grids for trading centres the grid has not reached</li><li>Reliable supply for schools and health facilities</li><li>Solar street and security lighting</li></ul>${btn("services.html#solutions", "See solutions")}`,
+      ["Invest & partner", "Talk to us"]] },
+    { k: ["business", "shop", "mill", "workshop", "generator", "diesel", "welding", "cooling", "processing", "productive", "audit", "efficien"], a: () => [
+      `<b>For businesses</b><ul><li>Solar with battery backup, so you use less generator fuel</li><li>Productive-use energy for milling, cooling, welding and processing</li><li>Energy audits that find where energy and money are lost</li></ul>${btn("services.html#solutions", "See solutions")}`,
+      ["Solar Planner", "Talk to us"]] },
+    { k: ["cook", "charcoal", "firewood", "lpg", "gas", "stove", "kitchen", "biogas"], a: () => [
+      `<b>Clean cooking</b>: efficient stoves and cleaner fuels for households, schools and food businesses, which can reduce wood use and smoke in kitchens.${btn("services.html#solutions", "See solutions")}`,
+      ["Energy survey", "Talk to us"]] },
+    { k: ["solar", "panel", "battery", "inverter", "home system", "pump", "renewable", "hydro", "energy", "electricity", "power"], a: () => [
+      `<b>Energy solutions</b> for homes, businesses and communities: home solar systems, solar with battery backup, solar water pumping, mini-grids and clean cooking.${btn("services.html", "Our solutions")}`,
+      ["Solar Planner", "Talk to us"]] },
+    { k: ["research", "study", "feasibility", "thesis", "data", "analysis", "forecast", " ai", "artificial", "machine learning", "evidence"], a: () => [
+      `We study energy access, clean cooking, power reliability, solar and storage, and data methods such as load forecasting, and we explain what the evidence does and does not show.${btn("research.html", "Our research")}`,
+      ["Talk to us"]] },
+    { k: ["innovation", "creativ", "new idea"], a: () => [
+      `We combine engineering with creativity: smart energy and data, creative system design and new business models such as pay-as-you-go.${btn("index.html#innovation", "Innovation")}`] },
+    { k: ["train", "course", "learn", "lesson", "video", "watch", "class", "free"], a: () => [
+      `<b>Learn free on YouTube</b>: our <b>Solar PV Design Masterclass</b> and Shorts are 100% free, with no sign-up and no payment.${btn("videos.html", "Watch free videos")}`,
+      ["Solar Planner", "Our solutions"]] },
+    { k: ["facebook", "tiktok", "instagram", "youtube", "whatsapp", "channel", "social media", "follow"], a: () => [
       `Follow Erifusion Lab: ${[["whatsappChannel", "WhatsApp Channel"], ["tiktok", "TikTok"], ["instagram", "Instagram"], ["facebook", "Facebook"], ["youtube", "YouTube"]].filter(([k]) => window.EF_CONTACT[k]).map(([k, n]) => link(window.EF_CONTACT[k], n)).join(" · ")}.`] },
-    { k: ["contact", "email", "e-mail", "phone", " call", "reach", "address", "location", "where are you", "office"], a: () => [
-      `You can reach us at ${link("mailto:" + MAIL, esc(MAIL))}${window.EF_CONTACT.whatsapp ? `, on ${link("https://wa.me/" + window.EF_CONTACT.whatsapp, "WhatsApp (" + esc(window.EF_CONTACT.phone) + ")")}` : ""}, or send a detailed request through the ${link("support.html", "support form")} — it goes straight to our team. We work with clients both remotely and on-site.`,
-      ["Talk to an engineer", "Technical support"]] },
-    { k: ["software", "tool", "support for", "do you use", "do you work with"], a: () => [
-      `We use industry-standard energy engineering and analytics software for simulation, power-system studies and data analysis.${btn("services.html", "See our services")}`,
-      ["Our services", "Free videos"]] },
-    { k: ["service", "what do you do", "offer", "help with", "capabilit"], a: () => [
-      `Here's what we do:<ul>${GROUPS.map((g) => `<li>${link(window.EF_GROUP_HREF(g), esc(g.name))}</li>`).join("")}</ul>Which one interests you?`,
-      ["Technical support", "Energy services", "Get a quote"]] },
+    { k: ["contact", "email", "e-mail", "phone", " call", "reach", "address", "office"], a: () => [
+      `You can reach us at ${link("mailto:" + MAIL, esc(MAIL))} or through the ${link("support.html", "contact form")}.`,
+      ["Talk to us"]] },
+    { k: ["service", "solution", "what do you do", "offer", "help with", "about"], a: () => [
+      `Erifusion Lab develops practical energy solutions and business cases, starting in West Nile:<ul><li>${link("services.html", "Energy solutions")} for homes, businesses and communities</li><li>${link("solar-designer.html", "Free Solar Planner")}</li><li>${link("research.html", "Energy research")}</li><li>${link("investors.html", "Invest & partner")}</li></ul>`,
+      ["Solar Planner", "Invest & partner", "Talk to us"]] },
     { k: ["human", "engineer", "person", "agent", "staff", "talk to", "speak", "message", "someone"], a: () => { startFlow(); return null; } }
   ];
 
   /* chip shortcuts */
   const chipMap = {
-    "our services": "services", "technical support": "support", "get a quote": "quote", "products": "products", "training": "training", "free videos": "training",
-    "talk to an engineer": "engineer", "repair service": "repair", "on-site visit": "onsite", "request a site visit": "onsite",
-    "energy services": "solar", "solar estimator": "estimator", "request a demo": "demo", "register for training": "trainreg"
+    "our solutions": "service", "solar planner": "planner", "invest & partner": "invest", "energy survey": "survey",
+    "free videos": "video", "talk to us": "engineer"
   };
-  const chipAction = {
-    repair: () => bot(`For repairs, tell us the equipment, brand/model and the fault. We'll advise if it can be fixed remotely or needs a workshop / site visit.${btn("support.html?type=repair", "Request a repair")}`),
-    onsite: () => bot(`Book an engineer visit, installation or commissioning here:${btn("support.html?type=onsite", "Request on-site support")}`),
-    estimator: () => bot(`Our free estimator sizes PV, battery and inverter in seconds:${btn("solar-designer.html", "Open the solar designer")}`),
-    demo: () => bot(`Choose the product and a preferred date — we'll schedule a live demo.${btn("support.html?type=demo", "Request a demo")}`),
-    trainreg: () => bot(`Our lessons are free on YouTube:${btn("videos.html", "Watch free videos")}`)
-  };
+  const chipAction = {};
 
   /* ---------- Message-to-engineer flow ---------- */
   function startFlow() {
     flow = { step: "name", data: {} };
-    bot("Sure — I'll pass your message to an EF engineer. First, what's your <b>name</b>?", ["Cancel"]);
+    bot("Sure — I'll pass your message to the Erifusion Lab team. First, what's your <b>name</b>?", ["Cancel"]);
   }
   function handleFlow(text) {
     if (/^cancel$/i.test(text)) { flow = null; return bot("No problem — cancelled. How else can I help?"); }
@@ -171,7 +148,7 @@
       return bot("Got it. Now type your <b>message</b> — what do you need help with?", ["Cancel"]);
     }
     if (f.step === "msg") {
-      if (text.length < 8) return bot("Please add a little more detail so the engineer can help.", ["Cancel"]);
+      if (text.length < 8) return bot("Please add a little more detail so we can help.", ["Cancel"]);
       f.data.msg = text; f.step = "confirm";
       return bot(`Please confirm:<br><b>Name:</b> ${esc(f.data.name)}<br><b>Contact:</b> ${esc(f.data.contact)}<br><b>Message:</b> ${esc(f.data.msg)}`, ["Send message", "Cancel"]);
     }
@@ -182,7 +159,7 @@
       const isMail = d.contact.includes("@");
       EF.sendMail({ Source: "EF-Lab Assistant (website chat)", Name: d.name, Contact: d.contact, Message: d.msg, Page: location.href.split("?")[0], Submitted: new Date().toLocaleString() },
         `[EF Assistant] Message from ${d.name}`, isMail ? d.contact : "").then((ok) => {
-        if (ok) bot(`✅ Sent! An EF engineer will contact you at <b>${esc(d.contact)}</b>. For detailed or urgent issues you can also use the ${link("support.html", "support form")}.`);
+        if (ok) bot(`✅ Sent! We will contact you at <b>${esc(d.contact)}</b>. For detailed or urgent issues you can also use the ${link("support.html", "support form")}.`);
         else bot(`I couldn't send it automatically (you may be offline). Please email us instead:${btn(EF.mailtoLink("Message from " + d.name, `${d.msg}\n\nName: ${d.name}\nContact: ${d.contact}`), "Send by email")}`);
       });
     }
@@ -197,10 +174,7 @@
     const q = " " + text.toLowerCase() + " ";
     const chip = chipMap[text.toLowerCase()];
     if (chip && chipAction[chip]) return chipAction[chip]();
-    if (chip) {
-      const map = { services: "service", support: "support", quote: "quote", products: "product", training: "train", engineer: "engineer", solar: "solar" };
-      return answerFor(" " + map[chip] + " ");
-    }
+    if (chip) return answerFor(" " + chip + " ");
     const tool = toolHit(q);
     if (tool && !has(q, ["train", "course", "learn"])) {
       return bot(`Yes — we work with <b>${esc(tool.n)}</b>: ${esc(tool.d)}<br>We can run the work for you, review your models or advise your team.${btn("support.html?type=project", "Request help with " + esc(tool.n))}`, ["Get a quote", "Our services"]);
@@ -215,12 +189,12 @@
         return;
       }
     }
-    bot(`I'm not sure I understood that. I can help with services, technical support, quotes, products or training — or pass your message to an engineer.`, ["Our services", "Technical support", "Talk to an engineer"]);
+    bot(`I'm not sure I understood that. I can help with our energy solutions, the Solar Planner, investing, the energy survey or free videos — or pass your message to our team.`, ["Our solutions", "Solar Planner", "Talk to us"]);
   }
 
   /* ---------- Events ---------- */
   function greet() {
-    bot(`Hi! 👋 I'm the <b>EF-Lab Assistant</b>.<br>Ask me about courses, AI tools, projects or services — or get technical support.`);
+    bot(`Hi! 👋 I'm the <b>EF-Lab Assistant</b>.<br>Ask me about our energy solutions, the free Solar Planner, investing with us or our free lessons.`);
   }
   function open() {
     panel.hidden = false; fab.setAttribute("aria-expanded", "true"); wrap.classList.add("open");

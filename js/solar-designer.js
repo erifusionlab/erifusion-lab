@@ -174,13 +174,13 @@
 
   /* ---------- Step 3: loads ---------- */
   const rowHTML = (l, i) => `<tr data-i="${i}">
-    <td><input type="text" value="${esc(l.n)}" data-k="n" aria-label="Appliance name" /></td>
-    <td><input type="number" min="0" step="1" value="${l.w}" data-k="w" aria-label="Power in watts" /></td>
-    <td><input type="number" min="0" step="1" value="${l.q}" data-k="q" aria-label="Quantity" /></td>
-    <td><input type="number" min="0" max="24" step="0.5" value="${l.h}" data-k="h" aria-label="Hours per day" /></td>
-    <td><select data-k="u" aria-label="When used">${Object.entries(USE).map(([k, v]) => `<option value="${k}"${k === l.u ? " selected" : ""}>${v.t}</option>`).join("")}</select></td>
-    <td class="sd-wh">${fmt(l.w * l.q * l.h, 0)}</td>
-    <td><button type="button" class="sd-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
+    <td data-label="Appliance" class="sd-c-name"><input type="text" value="${esc(l.n)}" data-k="n" aria-label="Appliance name" /></td>
+    <td data-label="Power (W)"><input type="number" min="0" step="1" value="${l.w}" data-k="w" aria-label="Power in watts" /></td>
+    <td data-label="Qty"><input type="number" min="0" step="1" value="${l.q}" data-k="q" aria-label="Quantity" /></td>
+    <td data-label="Hours/day"><input type="number" min="0" max="24" step="0.5" value="${l.h}" data-k="h" aria-label="Hours per day" /></td>
+    <td data-label="When used" class="sd-c-use"><select data-k="u" aria-label="When used">${Object.entries(USE).map(([k, v]) => `<option value="${k}"${k === l.u ? " selected" : ""}>${v.t}</option>`).join("")}</select></td>
+    <td class="sd-wh" data-label="Wh/day">${fmt(l.w * l.q * l.h, 0)}</td>
+    <td class="sd-c-del"><button type="button" class="sd-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
   const renderRows = () => { $("#sdRows").innerHTML = S.loads.map(rowHTML).join(""); loadSummary(); };
 
   /* 24-hour profile: each appliance spreads its daily hours over its time window */
