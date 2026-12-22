@@ -447,7 +447,7 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
 .pl4-head { display: flex; align-items: center; gap: 14px; }
 .pl4-head h3 { margin: 2px 0 0; color: var(--heading); font-size: 20px; }
 .pl4 > p { margin: 0; color: var(--text-2); line-height: 1.6; }
-.pl4-cols { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.pl4-cols { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (max-width: 560px) { .pl4-cols { grid-template-columns: 1fr; } }
 .pl4-cols h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 .pl4-cols h4 i { color: var(--gold-ink); margin-right: 4px; }
@@ -524,3 +524,4 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
 .sd-note, .sd-warn { font-size: 13px; color: var(--text-2); margin-top: 12px; }
 .sd-warn { color: #b42318; font-size: 15px; }
 @media print { header.nav, footer, .page-hero, #complete-system, .cta-band, .sd-steps, .to-top, .hero-btns, [class*="chat"] { display: none !important; } .sd-out { box-shadow: none; border: 0; } }
+/* slim service cards */

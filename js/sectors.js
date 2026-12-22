@@ -23,7 +23,7 @@
     return `<article class="sup-card reveal${big ? " sup-big" : ""}">
       <div class="sup-top"><span class="cat-ico"><i class="fa-solid ${x.icon}"></i></span><div><p class="eyebrow">${esc(sName(id))}</p><h3>${esc(x.t)}</h3></div></div>
       <p>${esc(x.d)}</p>
-      <ul class="ticks">${x.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+      <ul class="ticks">${x.items.slice(0, 3).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
       <p class="sup-mode"><i class="fa-solid fa-headset"></i>${esc(x.mode)}</p>
       <a class="btn btn-primary btn-sm" href="${supHref(id)}"><i class="fa-solid fa-life-ring"></i> Get ${esc(sName(id).toLowerCase())} support</a>
     </article>`;

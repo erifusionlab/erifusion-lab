@@ -68,36 +68,20 @@
     const CATS_SHOWN = onlyCat ? SCATS.filter((c) => c.id === onlyCat) : SCATS;
     if ($("#svcNav")) $("#svcNav").innerHTML = (onlyCat ? [] : SCATS).map((c) => `<a href="#${c.id}"><i class="fa-solid ${c.icon}"></i>${esc(c.name)}</a>`).join("");
     let n = 0;
-    const groupCard = (g) => { n++; return `<article class="svc-group reveal${g.highlight ? " svc-hot" : ""}" id="${g.id}">
+    const groupCard = (g) => { n++; return `<article class="svc-group svc-slim reveal${g.highlight ? " svc-hot" : ""}" id="${g.id}">
         <div class="svc-info">
           <div class="svc-head"><span class="cat-ico"><i class="fa-solid ${g.icon}"></i></span></div>
           <h2>${esc(g.name)}</h2>
-          <p>${esc(g.lead)}</p>
-          ${g.desc ? `<p class="svc-desc">${esc(g.desc)}</p>` : ""}
-          <p class="svc-tools"><i class="fa-solid fa-toolbox"></i> ${esc(g.tools)}</p>
-          <a class="btn btn-primary btn-sm" href="${g.id === "training" ? "training.html#online" : "support.html?sector=" + g.sector + "&type=" + g.support}">${g.support === "remote" ? '<i class="fa-solid fa-headset"></i> Request support' : g.id === "training" ? "View courses" : "Request this service"}</a>
+          <p>${esc(g.short || g.lead)}</p>
+          <a class="btn btn-primary btn-sm" href="support.html?sector=${g.sector}&type=${g.support}" data-add="${esc(g.name)}">${g.support === "remote" ? '<i class="fa-solid fa-headset"></i> Request support' : "Request this service"}</a>
         </div>
-        <div class="svc-items">
-          <p class="svc-hint">Tap to add to your request</p>
-          <div class="svc-chips">${g.items.map((x) => `<button type="button" class="chip" aria-pressed="${EF.has(x)}" data-svc="${esc(x)}"><i class="fa-solid ${EF.has(x) ? "fa-check" : "fa-plus"}"></i>${esc(x)}</button>`).join("")}</div>
-          ${g.deliver ? `<div class="svc-deliver"><p class="svc-hint">What you receive</p><ul>${g.deliver.map((d) => `<li><i class="fa-solid fa-file-circle-check"></i>${esc(d)}</li>`).join("")}</ul></div>` : ""}
-        </div>
+        <ul class="svc-key">${g.items.slice(0, 4).map((x) => `<li><i class="fa-solid fa-check"></i>${esc(x)}</li>`).join("")}</ul>
       </article>`; };
     $("#svcGroups").innerHTML = onlyCat ? CATS_SHOWN[0].groups.map((id) => groupCard(gById(id))).join("") : SCATS.map((c, i) =>
       `<section class="svc-cat" id="${c.id}">
         <div class="svc-cat-head reveal"><span class="pcat-no">${String(i + 1).padStart(2, "0")}</span><div><h2>${esc(c.name)}</h2><p>${esc(c.d)}</p></div><a class="mk-link" href="${c.page}">Open ${esc(c.name)} <i class="fa-solid fa-arrow-right"></i></a></div>
         ${c.groups.map((id) => groupCard(gById(id))).join("")}
       </section>`).join("");
-    $("#svcGroups").addEventListener("click", (e) => { const b = e.target.closest("[data-svc]"); if (b) EF.toggle(b.dataset.svc); });
-    const sync = () => {
-      $$("#svcGroups [data-svc]").forEach((b) => {
-        const on = EF.has(b.dataset.svc);
-        b.setAttribute("aria-pressed", on);
-        b.querySelector("i").className = "fa-solid " + (on ? "fa-check" : "fa-plus");
-      });
-      if ($("#selCount")) $("#selCount").textContent = EF.cart.size;
-    };
-    EF.onCart(sync); sync();
     const spy = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (en.isIntersecting) $$("#svcNav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
     }), { rootMargin: "-35% 0px -60% 0px" });
