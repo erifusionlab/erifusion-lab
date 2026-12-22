@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap");
 h1,h2,h3,.brand-text{font-family:"EB Garamond",Georgia,serif!important;color:#00163f;letter-spacing:0}
-.grad{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
 .btn,.cl-btn{border-radius:2px!important;box-shadow:none!important}
 .cl{display:block;color:#2a3550}
 .cl .container{max-width:1040px;margin:0 auto;padding:0 24px}
@@ -77,3 +76,75 @@ h1,h2,h3,.brand-text{font-family:"EB Garamond",Georgia,serif!important;color:#00
 .cl .cl-grid>article.reveal{transition:transform .2s,box-shadow .2s}
 @media(prefers-reduced-motion:reduce){.cl .reveal{opacity:1}.cl .reveal.in{animation:none}}
 .cl .cl-videos{background:rgba(0,22,63,.045)}
+
+/* =========================================================
+   Restore the original background & theme + logo-colour cards
+   (navy #00163f · gold #f5b301 · steel) — placed last on purpose
+   ========================================================= */
+/* clear original heading font */
+h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02em}
+.cl-hero h1{font-weight:800;color:#00163f}
+.cl-sec h2{font-weight:800;font-size:clamp(1.6rem,3vw,2.2rem);color:#00163f}
+.cl-grid h3{font-weight:700;font-size:1.12rem}
+.cl-stat,.cl-figure{font-family:var(--font-head)!important;font-weight:800}
+.cl-steps li:before{font-family:var(--font-head)!important}
+.cl{color:var(--text)}
+.cl p{color:inherit}
+.cl-lead{color:var(--text-2,#3d4a66)}
+
+/* original page background: light grey + circuit pattern shows through */
+.cl-sec{background:transparent}
+.cl-sec.alt,.cl .cl-videos{background:rgba(226,231,238,.62);border-block:1px solid var(--border)}
+.cl-hero{border-bottom:1px solid var(--border);
+  background:radial-gradient(900px 400px at 80% 20%,#fff 0%,rgba(255,255,255,.35) 55%,transparent 80%),linear-gradient(180deg,#f7f8fa,var(--bg))}
+.cl-hero:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,22,63,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,22,63,.06) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 90% at 85% 40%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 90% at 85% 40%,#000 10%,transparent 75%)}
+.cl-eye{color:#8a6400;font-weight:700}
+
+/* text boxes: navy cards, white text, gold accents */
+.cl-grid{gap:20px}
+.cl-grid article{position:relative;overflow:hidden;margin:0;padding:24px 22px 26px;border:0;border-radius:16px;
+  background:linear-gradient(160deg,#0a2a63,#00163f);color:#d5ddef;box-shadow:0 12px 28px -18px rgba(0,22,63,.6)}
+.cl-grid article:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#f5b301,#ffd25a)}
+.cl-grid article:hover{transform:translateY(-5px);box-shadow:0 22px 40px -20px rgba(0,22,63,.7)}
+.cl-grid article h3{color:#fff}
+.cl-grid article p,.cl-grid article li{color:#d5ddef;line-height:1.65}
+.cl-grid article ul{list-style:none;padding:0;margin:6px 0 0}
+.cl-grid article li{position:relative;padding-left:18px;margin-bottom:6px}
+.cl-grid article li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#f5b301}
+.cl-grid article .cl-stat{color:#f5b301;font-size:2.2rem;line-height:1.1}
+.cl-grid article .cl-ic{stroke:#f5b301;width:40px;height:40px;padding:8px;border-radius:12px;background:rgba(245,179,1,.12);box-sizing:content-box}
+.cl-grid article .cl-more{color:#f5b301}
+.cl-grid article .cl-more:hover{color:#ffd25a}
+.cl-grid article a{color:#ffd25a}
+.cl-src{color:#4a5672}.cl-src a{color:#00163f}
+
+/* numbered steps as cards */
+.cl-steps{gap:20px}
+.cl-steps li{border:0;border-radius:16px;padding:22px;background:#fff;box-shadow:0 10px 26px -20px rgba(0,22,63,.5);border-top:4px solid #f5b301;text-align:left}
+.cl-steps li:before{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#00163f;color:#f5b301;font-size:1rem;margin-bottom:8px}
+.cl-steps b{color:#00163f;font-family:var(--font-head)}
+
+/* buttons, tabs, FAQ */
+.cl-btn{border-radius:10px!important;background:#f5b301;border-color:#f5b301;color:#00163f!important;font-weight:700;transition:transform .2s,box-shadow .2s}
+.cl-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(245,179,1,.9)!important}
+.cl-btn.line{background:#fff;border-color:#00163f;color:#00163f!important}
+.cl-tabbar label{border-radius:999px;padding:10px 22px}
+.cl-faq details{border-radius:12px;border:1px solid var(--border);border-left:4px solid #f5b301;background:#fff}
+.cl-faq summary{color:#00163f}
+
+/* forms: clean card, clear inputs */
+.cl-form{border-radius:18px;border-top:5px solid #f5b301;box-shadow:0 18px 40px -26px rgba(0,22,63,.55);padding:32px}
+.cl-form input:not([type=checkbox]),.cl-form select,.cl-form textarea{border-radius:10px;border:1px solid #c9d1e0;background:#f9fafc;color:#00163f;transition:border-color .2s,box-shadow .2s}
+.cl-form input:not([type=checkbox]):focus,.cl-form select:focus,.cl-form textarea:focus{outline:0;border-color:#f5b301;box-shadow:0 0 0 3px rgba(245,179,1,.25);background:#fff}
+
+/* CTA: original rounded navy band */
+.cl-cta{background:transparent;border:0;padding:30px 0 80px}
+.cl-cta .container{position:relative;overflow:hidden;max-width:1040px;width:calc(100% - 32px);padding:52px 40px;border-radius:24px;background:linear-gradient(135deg,#00163f,#0a2a63);border-bottom:4px solid #f5b301}
+.cl-cta .container:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.cl-cta .container:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:2px solid rgba(245,179,1,.35);pointer-events:none}
+.cl-cta .container>*{position:relative;z-index:1}
+.cl-cta h2{color:#fff}.cl-cta p{color:#c9d2e6}
+@media(max-width:620px){.cl-cta .container{margin:0 16px;padding:36px 22px}}
+.cl-cta h2{font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem)}
