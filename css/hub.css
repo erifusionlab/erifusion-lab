@@ -440,3 +440,16 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
 .wwd p { margin: 0; color: var(--text-2); line-height: 1.55; }
 .wwd ul { margin: 0; padding-left: 18px; color: var(--text); font-size: 14px; line-height: 1.6; }
 .wwd a { margin-top: auto; font-weight: 700; color: var(--navy); }
+/* Four solution pillars */
+.pl4-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .pl4-grid { grid-template-columns: 1fr; } }
+.pl4 { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 16px; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--gold); box-shadow: var(--shadow-sm); }
+.pl4-head { display: flex; align-items: center; gap: 14px; }
+.pl4-head h3 { margin: 2px 0 0; color: var(--heading); font-size: 20px; }
+.pl4 > p { margin: 0; color: var(--text-2); line-height: 1.6; }
+.pl4-cols { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 560px) { .pl4-cols { grid-template-columns: 1fr; } }
+.pl4-cols h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
+.pl4-cols h4 i { color: var(--gold-ink); margin-right: 4px; }
+.pl4-cols ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.65; color: var(--text); }
+.pl4 .btn { align-self: flex-start; margin-top: auto; }
