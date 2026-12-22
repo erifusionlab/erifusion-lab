@@ -628,3 +628,33 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
 @media(max-width:760px){.sd-cost{grid-template-columns:1fr}}
 @media print{.sd-cost-btns{display:none}}
 .sd-cost .btn-primary{background:#f5b301!important;border-color:#f5b301!important;color:#00163f!important}.sd-cost .btn-primary:hover{background:#ffd25a!important}
+
+/* Solar design report */
+.sd-rep-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:18px 20px;margin-bottom:8px;border-radius:14px;background:linear-gradient(135deg,#00163f,#0a2a63);color:#d5ddef;border-bottom:4px solid #f5b301}
+.sd-rep-brand{display:flex;gap:12px;align-items:center}
+.sd-rep-brand img{width:54px;height:54px;border-radius:12px;background:#fff;padding:4px}
+.sd-rep-brand b{display:block;font-family:var(--font-head);font-size:1.15rem;letter-spacing:.06em;color:#fff}
+.sd-rep-brand b span{color:#f5b301}.sd-rep-brand b small{font-size:.65rem;letter-spacing:.3em;color:#9fb0d0}
+.sd-rep-brand em{display:block;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f5b301;margin:2px 0}
+.sd-rep-brand a{font-size:.82rem;color:#fff}
+.sd-rep-meta h2{color:#fff!important;font-size:1.15rem;margin:0 0 8px;text-align:right}
+.sd-rep-meta dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:0;font-size:.85rem}
+.sd-rep-meta dt{color:#9fb0d0;text-align:right}.sd-rep-meta dd{margin:0;color:#fff;font-weight:700}
+.sd-kv td{white-space:normal!important}.sd-kv td:nth-child(odd){width:16%;background:#f6f8fb}
+.sd-months th,.sd-months td{text-align:center;padding:8px 4px!important;font-size:12.5px}
+.sd-months td.lo{color:#b42318;font-weight:800}
+.sd-tbl tr.tot td{background:#fff7dd!important;border-top:2px solid #f5b301}
+.sd-res-h{margin:26px 0 10px;display:flex;gap:8px;align-items:center}
+.sd-rep-foot{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);text-align:center}
+.sd-rep-foot b{color:#00163f}
+@media(max-width:700px){.sd-rep-head{flex-direction:column}.sd-rep-meta h2{text-align:left}.sd-months{font-size:11px}.sd-tbl-wrap{overflow-x:auto}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important}body::before{display:none!important}
+  .scroll-progress,.sd-cost-btns,#designer>.container>#solarDesigner>.sd-steps,.section-head{display:none!important}
+  #designer{padding:0!important}
+  .sd-out{padding:0!important}
+  .sd-rep-head,.sd-cost,.sd-tbl thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sd-tbl-wrap,.sd-chart,.sd-res{break-inside:avoid}
+  .sd-res-h{break-before:page}
+}

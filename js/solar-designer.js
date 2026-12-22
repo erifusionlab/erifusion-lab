@@ -79,6 +79,8 @@
         <label>Panel size (W)<select id="sdPanel"><option>400</option><option>450</option><option selected>550</option><option>600</option><option>650</option></select></label>
         <label>Battery type<select id="sdBat"><option value="lfp">Lithium (LiFePO4) — 90% usable</option><option value="lead">Lead-acid / gel — 50% usable</option></select></label>
         <label>Days of backup<select id="sdAut"><option value="1">1 day</option><option value="1.5">1.5 days</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
+        <label>Client name<input type="text" id="sdClient" maxlength="80" placeholder="e.g. Amina Okello" /></label>
+        <label>Designed by<input type="text" id="sdDesigner" maxlength="80" placeholder="Your name" /></label>
         <label>System voltage<select id="sdVolt"><option value="auto">Automatic</option><option value="12">12 V</option><option value="24">24 V</option><option value="48">48 V</option></select></label>
       </div>
       <button class="btn btn-primary" id="sdCalc" type="button"><i class="fa-solid fa-calculator"></i> Show my solar plan</button>
@@ -231,6 +233,9 @@
     const out = $("#sdOut");
     if (!S.psh) { out.hidden = false; out.innerHTML = `<p class="sd-warn"><i class="fa-solid fa-triangle-exclamation"></i> First choose a location and click <b>Get solar data</b> (steps 1–2).</p>`; out.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const c = S.calc; if (!c || !c.daily) { out.hidden = false; out.innerHTML = `<p class="sd-warn"><i class="fa-solid fa-triangle-exclamation"></i> Add at least one appliance in step 3.</p>`; return; }
+    const client = $("#sdClient").value.trim(), designer = $("#sdDesigner").value.trim();
+    const today = new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+    const repNo = "EF-SP-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + String(Math.floor(Math.random() * 900 + 100));
     const type = $("#sdType").value, panelW = +$("#sdPanel").value, bat = $("#sdBat").value, aut = +$("#sdAut").value;
     const avg = S.psh.reduce((a, b) => a + b, 0) / 12, worst = Math.min(...S.psh);
     const pshD = $("#sdMonth").value === "worst" ? worst : avg;
@@ -252,7 +257,7 @@
     /* average-day solar curve (bell shape over 6am–6pm) vs load */
     const shape = [...Array(24).keys()].map((h) => Math.max(0, Math.sin(Math.PI * (h + 0.5 - 6) / 12))); const st = shape.reduce((a, b) => a + b, 0);
     const solarDay = shape.map((s) => arrayW / 1000 * avg * PR * s / st);
-    const summary = `${S.loc.name}: ${fmt(c.daily / 1000, 2)} kWh/day load, ${nPan} × ${panelW} W panels (${fmt(arrayW / 1000, 2)} kWp), ${type === "ongrid" ? "no battery" : fmt(batKWh, 1) + " kWh battery"}, ${invKW} kW inverter`;
+    const summary = `${client ? "Client: " + client + ". " : ""}${S.loc.name}: ${fmt(c.daily / 1000, 2)} kWh/day load, ${nPan} × ${panelW} W panels (${fmt(arrayW / 1000, 2)} kWp), ${type === "ongrid" ? "no battery" : fmt(batKWh, 1) + " kWh battery"}, ${invKW} kW inverter`;
     /* component sizing table */
     const STD_A = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400];
     const batI = invKW * 1000 / sysV / 0.9;                       // max DC current from the battery
@@ -280,7 +285,27 @@
     ];
     out.hidden = false;
     out.innerHTML = `
-      <h3><i class="fa-solid fa-solar-panel"></i> Your complete solar system</h3>
+      <div class="sd-rep-head">
+        <div class="sd-rep-brand"><img src="assets/img/logo-mark.png" alt="Erifusion Lab logo" width="54" height="54" /><div><b>ERI<span>FUSION</span> <small>LAB</small></b><em>Discover · Innovate · Transform</em><a href="mailto:erifusionlab@gmail.com">erifusionlab@gmail.com</a></div></div>
+        <div class="sd-rep-meta"><h2>Solar System Design Report</h2>
+          <dl><dt>Client</dt><dd>${esc(client || "—")}</dd><dt>Designed by</dt><dd>${esc(designer || "—")}</dd><dt>Date</dt><dd>${esc(today)}</dd><dt>Report no.</dt><dd>${esc(repNo)}</dd></dl></div>
+      </div>
+      <h4 class="sd-tbl-h"><i class="fa-solid fa-location-dot"></i> Project &amp; location</h4>
+      <div class="sd-tbl-wrap"><table class="sd-tbl sd-kv"><tbody>
+        <tr><td><b>Location</b></td><td>${esc(S.loc.name)}</td><td><b>Coordinates</b></td><td>${S.loc.lat}, ${S.loc.lon}</td></tr>
+        <tr><td><b>System type</b></td><td>${type === "offgrid" ? "Off-grid (solar + battery)" : type === "hybrid" ? "Hybrid (solar + battery + grid)" : "On-grid (no battery)"}</td><td><b>Design month</b></td><td>${$("#sdMonth").value === "worst" ? "Worst month" : "Annual average"} (${fmt(pshD, 2)} peak sun hours)</td></tr>
+        <tr><td><b>Solar data</b></td><td colspan="3">${esc(S.srcLabel)}</td></tr>
+        <tr><td><b>Battery type</b></td><td>${bat === "lfp" ? "Lithium (LiFePO4), 90% usable" : "Lead-acid / gel, 50% usable"}</td><td><b>Days of backup</b></td><td>${aut}</td></tr>
+      </tbody></table></div>
+      <h4 class="sd-tbl-h"><i class="fa-solid fa-sun"></i> Solar resource (peak sun hours per day)</h4>
+      <div class="sd-tbl-wrap"><table class="sd-tbl sd-months"><thead><tr>${MONTHS.map((m) => `<th>${m}</th>`).join("")}<th>Avg</th></tr></thead><tbody><tr>${S.psh.map((v) => `<td${v === worst ? ' class="lo"' : ""}>${fmt(v, 2)}</td>`).join("")}<td><b>${fmt(avg, 2)}</b></td></tr></tbody></table></div>
+      <h4 class="sd-tbl-h"><i class="fa-solid fa-plug"></i> Load schedule</h4>
+      <div class="sd-tbl-wrap"><table class="sd-tbl"><thead><tr><th>Appliance</th><th>Power</th><th>Qty</th><th>Used</th><th>Hours/day</th><th>Wh/day</th></tr></thead><tbody>
+        ${S.loads.map((l) => `<tr><td><b>${esc(l.n)}</b></td><td>${fmt(l.w, 0)} W</td><td>${l.q}</td><td>${HH(l.f)} – ${l.t === 0 ? "24:00" : HH(l.t)}</td><td>${l.h}</td><td>${fmt(l.w * l.q * l.h, 0)}</td></tr>`).join("")}
+        <tr class="tot"><td><b>Total</b></td><td colspan="4">Peak demand ${fmt(c.peak / 1000, 2)} kW · connected load ${fmt(c.connected / 1000, 2)} kW · ${fmt(c.daily ? c.night / c.daily * 100 : 0, 0)}% used at night</td><td><b>${fmt(c.daily, 0)}</b></td></tr>
+      </tbody></table></div>
+      ${chart(c.prof.map((v) => v / 1000), [...Array(24).keys()].map((h) => String(h).padStart(2, "0") + "h"), { title: "24-hour load profile", unit: "kW", legend: [["lg-bar", "Load demand"]] })}
+      <h3 class="sd-res-h"><i class="fa-solid fa-solar-panel"></i> Recommended solar system</h3>
       <p class="sd-hint">${esc(S.loc.name)} · ${type === "offgrid" ? "Off-grid" : type === "hybrid" ? "Hybrid" : "On-grid"} · designed on ${fmt(pshD, 2)} peak sun hours (${$("#sdMonth").value === "worst" ? "worst month" : "annual average"}) · ${esc(S.srcLabel)}</p>
       <div class="sd-res">
         <div class="sd-big"><i class="fa-solid fa-solar-panel"></i><b>${fmt(arrayW / 1000, 2)} kWp</b><span>Solar array: <strong>${nPan} × ${panelW} W</strong> panels</span></div>
@@ -302,7 +327,8 @@
           <p>Prices depend on equipment brands, your site and transport, so we don't show them here. Our engineers will check this design, send a full costed quotation (equipment, installation and commissioning), and can install and manage the system for you.</p>
           <ul><li>Design check by an engineer</li><li>Itemised quotation</li><li>Installation &amp; commissioning</li><li>Monitoring &amp; maintenance</li></ul></div>
         <div class="sd-cost-btns"><a class="btn btn-primary" href="support.html?msg=${encodeURIComponent("Please check my solar plan and send a costed quotation for installation.\n\n" + summary)}"><i class="fa-solid fa-user-gear"></i> Consult our experts</a><button type="button" class="btn btn-ghost" id="sdPrint"><i class="fa-solid fa-print"></i> Print / save as PDF</button></div>
-      </div>`;
+      </div>
+      <p class="sd-rep-foot">Designed ${designer ? `by <b>${esc(designer)}</b> ` : ""}with the <b>Erifusion Lab Solar Planner</b> · Discover · Innovate · Transform · erifusionlab@gmail.com · Preliminary estimate: have it checked by an engineer before buying or installing equipment.</p>`;
     out.querySelector("#sdPrint").onclick = () => window.print();
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   };
