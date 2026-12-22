@@ -37,8 +37,9 @@
       topics: ["AC vs DC", "Watts, volts & amps", "Cables & breakers", "Earthing & safety", "Using a multimeter"] },
     { t: "Energy Business & Finance", d: "The money side of energy: costs, payback and business models.", icon: "fa-sack-dollar", level: "Intermediate",
       topics: ["Costing a system", "Payback & savings", "Pay-as-you-go", "Energy-as-a-service", "Reducing project risk"] },
-    { t: "Energy Design Software", d: "Hands-on with the professional tools engineers use to design and simulate energy systems.", icon: "fa-laptop-code", level: "Intermediate → advanced",
-      topics: ["PVsyst: solar PV simulation & yield", "MATLAB & Simulink: modelling PV, batteries & inverters", "HOMER Pro: hybrid & mini-grid design", "SAM & RETScreen: energy & financial analysis", "QGIS & AutoCAD: site maps & layouts"] },
+    { t: "HOMER Pro", d: "Design and optimise hybrid systems and mini-grids: solar, batteries, generators and the grid.", icon: "fa-tower-broadcast", level: "Intermediate → advanced", topics: [] },
+    { t: "PVsyst", d: "Simulate solar PV systems in detail: energy yield, losses, shading and performance ratio.", icon: "fa-solar-panel", level: "Intermediate → advanced", topics: [] },
+    { t: "MATLAB & Simulink", d: "Model and simulate PV arrays, batteries, inverters and their control systems.", icon: "fa-wave-square", level: "Advanced", topics: [] },
     { t: "AI for Smart Energy", d: "How data and artificial intelligence make energy systems smarter, cheaper and more reliable.", icon: "fa-microchip", level: "Intermediate → advanced",
       topics: ["Python for energy data", "Load & solar forecasting", "Predictive maintenance & fault detection", "Smart meters, IoT & monitoring", "Smart grids & energy management"] }
   ];
