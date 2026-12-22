@@ -236,3 +236,11 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 @keyframes fmPing{from{transform:scale(.5);opacity:.9}to{transform:scale(2.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fm-ring{animation:none}}
 .foot-addr{margin:0;color:#c9d2e6;font-size:.88rem}.foot-addr b{color:#fff}.foot-addr i{color:#f5b301}
+.fm-wn{fill:rgba(245,179,1,.32);stroke:#f5b301;stroke-width:.8;stroke-dasharray:3 2}
+.fm-wnl{font-weight:800;fill:#ffd25a;font-size:9.5px}
+.foot-map-link{display:block;max-width:190px;border-radius:12px;transition:transform .2s}
+.foot-map-link:hover{transform:scale(1.03)}
+.foot-map-link:hover .fm-land{fill:rgba(255,255,255,.13)}
+.foot-serve{margin:4px 0 6px;color:#9fb0d0;font-size:.84rem}
+.foot-maplink{display:inline-flex;align-items:center;gap:6px;color:#f5b301!important;font-weight:700;font-size:.85rem}
+.foot-maplink:hover{color:#ffd25a!important;text-decoration:underline}
