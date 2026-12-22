@@ -1,7 +1,9 @@
 /* Short contact and survey forms */
 (function () {
   "use strict";
+  const preset = new URLSearchParams(location.search).get("msg");
   document.querySelectorAll("form.cl-form").forEach((form) => {
+    if (preset && form.elements.Message && !form.elements.Message.value) form.elements.Message.value = preset.slice(0, 2000);
     const status = form.querySelector(".cl-status");
     const button = form.querySelector("button[type=submit]");
     form.addEventListener("submit", async (e) => {

@@ -253,6 +253,31 @@
     const shape = [...Array(24).keys()].map((h) => Math.max(0, Math.sin(Math.PI * (h + 0.5 - 6) / 12))); const st = shape.reduce((a, b) => a + b, 0);
     const solarDay = shape.map((s) => arrayW / 1000 * avg * PR * s / st);
     const summary = `${S.loc.name}: ${fmt(c.daily / 1000, 2)} kWh/day load, ${nPan} × ${panelW} W panels (${fmt(arrayW / 1000, 2)} kWp), ${type === "ongrid" ? "no battery" : fmt(batKWh, 1) + " kWh battery"}, ${invKW} kW inverter`;
+    /* component sizing table */
+    const STD_A = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400];
+    const batI = invKW * 1000 / sysV / 0.9;                       // max DC current from the battery
+    const fuseA = up(batI * 1.25, STD_A);
+    const cable = batI <= 50 ? "16 mm²" : batI <= 90 ? "25 mm²" : batI <= 120 ? "35 mm²" : batI <= 160 ? "50 mm²" : batI <= 220 ? "70 mm²" : batI <= 280 ? "95 mm²" : "120 mm² (or parallel runs)";
+    const acA = up(invKW * 1000 / 230 * 1.25, STD_A);
+    const unitAh = bat === "lfp" ? 200 : 200, ser = Math.max(1, sysV / 12), par = Math.max(1, Math.ceil(batAh / unitAh));
+    const rows = [
+      ["Solar panels", "Monocrystalline modules", `${panelW} W each`, `${nPan}`],
+      ["Solar array (total)", `Designed on ${fmt(pshD, 2)} peak sun hours`, `${fmt(arrayW / 1000, 2)} kWp`, "1 array"],
+      ["Mounting structure", `Tilt about ${Math.max(10, Math.round(Math.abs(S.loc.lat)))}°, facing ${S.loc.lat >= 0 ? "south" : "north"}`, "Roof or ground racking", `for ${nPan} panels`],
+      ...(type !== "ongrid" ? [
+        ["Battery bank", `${bat === "lfp" ? "LiFePO4 with BMS" : "Deep-cycle lead-acid / gel"} · ${aut} day(s) backup`, `${fmt(batKWh, 1)} kWh · ${fmt(batAh, 0)} Ah @ ${sysV} V`, `${ser * par} × 12 V ${unitAh} Ah (${ser} in series × ${par} parallel)`],
+        ["MPPT charge controller", "Or built into a hybrid inverter", `${mpptA} A @ ${sysV} V`, `${nMppt}`]] : []),
+      ["Inverter", `${type === "ongrid" ? "Grid-tied" : type === "hybrid" ? "Hybrid" : "Off-grid"}, pure sine wave`, `${invKW} kW`, "1"],
+      ["System voltage", "DC bus voltage", `${sysV} V`, "—"],
+      ...(type !== "ongrid" ? [
+        ["Battery fuse / DC breaker", "Between battery and inverter", `${fuseA} A`, "1"],
+        ["Battery cables", `For about ${fmt(batI, 0)} A, short runs`, cable, "1 set"]] : []),
+      ["PV cable", "UV-rated solar cable", "4–6 mm²", "As per layout"],
+      ["DC isolator & surge protection", "PV side", `≥ ${sysV === 12 ? 150 : sysV === 24 ? 250 : 500} V DC`, "1 each"],
+      ["AC breaker & surge protection", "Inverter output", `${acA} A, 230 V`, "1 each"],
+      ["Earthing & lightning protection", "Earth rod, bonding", "—", "1 set"],
+      ["Monitoring", "Wi-Fi / GSM", "Inverter app", "1"]
+    ];
     out.hidden = false;
     out.innerHTML = `
       <h3><i class="fa-solid fa-solar-panel"></i> Your complete solar system</h3>
@@ -266,19 +291,18 @@
       </div>
       ${chart(demM, MONTHS, { title: "Monthly energy: solar production vs your demand", unit: "kWh/month", line: prodM, legend: [["lg-bar", "Your demand"], ["lg-line", "Solar production"]] })}
       ${chart(c.prof.map((v) => v / 1000), [...Array(24).keys()].map((h) => String(h).padStart(2, "0") + "h"), { title: "Average day: load vs solar generation", unit: "kW", line: solarDay, legend: [["lg-bar", "Load"], ["lg-line", "Solar output"]] })}
-      <h4>Complete bill of components</h4>
-      <ul class="sd-bom">
-        <li><b>Solar panels</b> ${nPan} × ${panelW} W monocrystalline modules (${fmt(arrayW / 1000, 2)} kWp)</li>
-        <li><b>Mounting structure</b> roof or ground racking, angled about ${Math.max(10, Math.round(Math.abs(S.loc.lat)))}° facing the ${S.loc.lat >= 0 ? "south" : "north"}</li>
-        ${type !== "ongrid" ? `<li><b>Charge controller</b> ${mpptTxt} MPPT at ${sysV} V${nMppt > 1 ? ", each on its own PV sub-array" : ""} (or built into a hybrid inverter)</li><li><b>Battery bank</b> ${fmt(batKWh, 1)} kWh — ${fmt(batAh, 0)} Ah at ${sysV} V, ${bat === "lfp" ? "LiFePO4 with BMS" : "deep-cycle lead-acid/gel"}, ${aut} day(s) backup</li>` : ""}
-        <li><b>Inverter</b> ${invKW} kW ${type === "ongrid" ? "grid-tied" : type === "hybrid" ? "hybrid" : "off-grid"} pure sine wave</li>
-        <li><b>DC protection</b> PV string fuses, DC isolator, DC surge protection (SPD)${type !== "ongrid" ? ", battery fuse/breaker" : ""}</li>
-        <li><b>AC protection</b> AC breaker, AC SPD, changeover/ATS ${type === "hybrid" ? "for grid backup" : "if a generator is used"}</li>
-        <li><b>Cables &amp; earthing</b> UV-rated PV cable, battery cables, earth rod and lightning protection</li>
-        <li><b>Monitoring</b> Wi-Fi/GSM inverter monitoring so you can see every kWh</li>
-      </ul>
+      <h4 class="sd-tbl-h"><i class="fa-solid fa-table-list"></i> Component sizing</h4>
+      <div class="sd-tbl-wrap"><table class="sd-tbl">
+        <thead><tr><th>Component</th><th>Size / rating</th><th>Quantity</th></tr></thead>
+        <tbody>${rows.map(([n, note, size, qty]) => `<tr><td><b>${n}</b>${note ? `<small>${note}</small>` : ""}</td><td>${size}</td><td>${qty}</td></tr>`).join("")}</tbody>
+      </table></div>
       <p class="sd-note"><i class="fa-solid fa-circle-info"></i> Indicative sizing using a performance ratio of ${PR} and ${Math.round(dod * 100)}% usable battery capacity. A professional design also checks shading, roof space, cable voltage drop, string voltages and local regulations.</p>
-      <div class="hero-btns" style="margin:14px 0 0"><a class="btn btn-primary" href="support.html?sector=energy&amp;type=project" data-add="Solar design: ${esc(summary)}" data-go="support.html?sector=energy&amp;type=project"><i class="fa-solid fa-compass-drafting"></i> Get a professional design &amp; quote</a><button type="button" class="btn btn-ghost" id="sdPrint"><i class="fa-solid fa-print"></i> Print / save as PDF</button></div>`;
+      <div class="sd-cost">
+        <div class="sd-cost-txt"><h4><i class="fa-solid fa-file-invoice-dollar"></i> Costing &amp; installation</h4>
+          <p>Prices depend on equipment brands, your site and transport, so we don't show them here. Our engineers will check this design, send a full costed quotation (equipment, installation and commissioning), and can install and manage the system for you.</p>
+          <ul><li>Design check by an engineer</li><li>Itemised quotation</li><li>Installation &amp; commissioning</li><li>Monitoring &amp; maintenance</li></ul></div>
+        <div class="sd-cost-btns"><a class="btn btn-primary" href="support.html?msg=${encodeURIComponent("Please check my solar plan and send a costed quotation for installation.\n\n" + summary)}"><i class="fa-solid fa-user-gear"></i> Consult our experts</a><button type="button" class="btn btn-ghost" id="sdPrint"><i class="fa-solid fa-print"></i> Print / save as PDF</button></div>
+      </div>`;
     out.querySelector("#sdPrint").onclick = () => window.print();
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   };

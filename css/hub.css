@@ -603,3 +603,28 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
   .sd-table td select { padding-right: 18px !important; background-position: right 4px center; }
 }
 @media (max-width: 860px) { .sd-table td.sd-c-from select, .sd-table td.sd-c-to select { padding: 6px 2px 6px 6px !important; font-size: 13px !important; letter-spacing: -.01em; } }
+
+/* Solar Planner results: component sizing table + costing box */
+.sd-tbl-h{display:flex;align-items:center;gap:8px;margin:22px 0 10px;color:var(--heading)}
+.sd-tbl-h i{color:var(--gold-ink,#8a6400)}
+.sd-tbl-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 26px -22px rgba(0,22,63,.6)}
+.sd-tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.sd-tbl thead th{background:#00163f;color:#fff;text-align:left;padding:11px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.sd-tbl thead th:first-child{border-left:4px solid #f5b301}
+.sd-tbl td{padding:10px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text)}
+.sd-tbl tbody tr:nth-child(even) td{background:#f6f8fb}
+.sd-tbl td b{display:block;color:#00163f}
+.sd-tbl td small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sd-tbl td:nth-child(2){font-weight:700;color:#00163f;white-space:nowrap}
+@media(max-width:620px){.sd-tbl{font-size:13px}.sd-tbl td,.sd-tbl thead th{padding:8px 9px}.sd-tbl td:nth-child(2){white-space:normal}}
+.sd-cost{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:center;margin-top:20px;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,#00163f,#0a2a63);color:#d5ddef;border-bottom:4px solid #f5b301}
+.sd-cost h4{color:#fff;margin:0 0 6px;display:flex;gap:8px;align-items:center}.sd-cost h4 i{color:#f5b301}
+.sd-cost p{margin:0 0 10px;font-size:14px;line-height:1.6;color:#d5ddef}
+.sd-cost ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.sd-cost li{font-size:13px;color:#fff;display:flex;align-items:center;gap:6px}.sd-cost li:before{content:"✓";color:#f5b301;font-weight:800}
+.sd-cost-btns{display:flex;flex-direction:column;gap:10px}
+.sd-cost-btns .btn{justify-content:center}
+.sd-cost-btns .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+@media(max-width:760px){.sd-cost{grid-template-columns:1fr}}
+@media print{.sd-cost-btns{display:none}}
+.sd-cost .btn-primary{background:#f5b301!important;border-color:#f5b301!important;color:#00163f!important}.sd-cost .btn-primary:hover{background:#ffd25a!important}
