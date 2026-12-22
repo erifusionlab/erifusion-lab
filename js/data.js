@@ -10,10 +10,10 @@ window.EF_SERVICE_GROUPS = [
   /* ===== ENERGY ===== */
   {
     id: "renewables", sector: "energy", icon: "fa-solar-panel", name: "Renewable Energy Systems", support: "project", highlight: true,
-    short: "Solar, wind, hydro, biomass, grid-connected and hybrid systems.",
+    short: "Solar, wind, hydro, microgrids, grid-connected and hybrid systems.",
     lead: "We design every major renewable technology — and combine them into the least-cost, most reliable mix for your site.",
     desc: "On-grid, hybrid, standalone or mini-grid: we assess your resource (sun, wind, water, biomass), model the options side by side and recommend the system that gives the lowest lifetime cost of energy — not just the cheapest equipment.",
-    items: ["Solar PV system design", "Rooftop & commercial (C&I) solar", "Ground-mount & utility-scale solar", "Wind energy systems (small & utility)",
+    items: ["Microgrid design (campus, industrial & community)", "Solar PV system design", "Rooftop & commercial (C&I) solar", "Ground-mount & utility-scale solar", "Wind energy systems (small & utility)",
       "Small, micro & pico hydropower", "Biomass, biogas & waste-to-energy", "Hybrid mini-grid design", "Solar water pumping & irrigation", "Solar water heating & thermal"],
     deliver: ["Resource assessment (sun, wind, water)", "Simulation report (HOMER / PVsyst / SAM)", "Single-line diagram & BOQ", "LCOE, payback & IRR"],
     tools: "HOMER Pro · PVsyst · SAM · WAsP / Windographer · RETScreen · QGIS"
@@ -404,7 +404,7 @@ window.EF_PRODUCT_CATS = [
 /* ---------- Home marketplace: promo ads (hero carousel) ---------- */
 window.EF_PROMOS = [
   { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Energy projects, engineered to perform.",
-    d: "We develop, engineer, deliver and operate solar, storage, e-mobility and clean cooking projects for businesses and investors.",
+    d: "We develop, engineer, deliver and operate solar, microgrid, storage, e-mobility and clean cooking projects for individuals, businesses and investors.",
     cta: "Explore our solutions", href: "energy.html",
     chips: ["Develop", "Engineer", "Deliver", "Operate"] },
   { icon: "fa-handshake", tone: "gold", eyebrow: "Investors & partners", t: "Bring capital. We bring bankable projects.",

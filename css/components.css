@@ -523,3 +523,5 @@ body .trend .trend-why, body .trend .trend-why b { color: #d5ddef; }
 body .trend .trend-why b { color: #f5b301; }
 body .svc-group.svc-slim::after { background: linear-gradient(90deg, #f5b301 0%, #ffd45c 100%); }
 body .feat > span, body .feat span:not(.wwd-ico) { color: #d5ddef; }
+body :is(.feat) > span:not(.wwd-ico):not(.tech-ico) { color: #d5ddef; }
+@media (min-width: 1000px) { body .sx-stats:has(> div:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1000px; } }

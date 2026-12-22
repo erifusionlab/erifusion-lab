@@ -107,7 +107,7 @@ window.EF_CONTACT = {
     <div class="container foot-grid">
       <div class="foot-brand">
         <p class="foot-name">ERI<b>FUSION</b> <small>LAB</small></p>
-        <p>Energy engineering and project development company. We develop, design, deliver and operate renewable energy, storage, e-mobility and clean cooking projects — for businesses, developers and investors.</p>
+        <p>Energy engineering and project development company. We develop, design, deliver and operate renewable energy, microgrid, storage, e-mobility and clean cooking projects — for individuals, businesses, developers and investors.</p>
         <a href="mailto:${esc(C.email)}" class="foot-mail"><i class="fa-solid fa-envelope"></i> ${esc(C.email)}</a>
         ${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener" class="foot-mail"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>` : ""}
         ${SOCIAL.length ? `<p class="foot-follow">Follow Erifusion Lab</p><div class="foot-social">${SOCIAL.map((x) => `<a href="${esc(C[x.k])}" target="_blank" rel="noopener" aria-label="Erifusion Lab on ${x.n}" title="${x.n}"><i class="fa-brands ${x.icon}"></i></a>`).join("")}</div>` : ""}
