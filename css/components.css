@@ -492,3 +492,33 @@ body .trend:hover, body .vp:hover, body .feat:hover { transform: translateY(-4px
 body .trend-ico { background: var(--navy); color: #f5b301; }
 body .pl4 { border-top: 1px solid var(--border); }
 body .pl4 .wwd-ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: var(--navy); color: #f5b301; font-size: 20px; flex: none; }
+
+/* Visible card background: navy cards, white text, gold accents */
+body .svc-group.svc-slim, body .svc-group.svc-slim.svc-hot,
+body .use, body .tech, body .wwd, body .pl4, body .sup-card, body .trend, body .vp, body .feat {
+  background: linear-gradient(160deg, #0a2a63 0%, #00163f 100%); border-color: #0a2a63; color: #d5ddef;
+}
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) :is(h2, h3, h4, b, strong) { color: #fff; }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) :is(p, li, small, .svc-info > p) { color: #d5ddef; }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) > span:not(.wwd-ico):not(.tech-ico),
+body :is(.vp-tag, .trend-f, .eyebrow) { color: #f5b301; }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) a:not(.btn) { color: #f5b301; }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) i { color: #f5b301; }
+body :is(.cat-ico, .wwd-ico, .tech-ico, .trend-ico), body .use > i, body .pl4 .wwd-ico { background: rgba(245,179,1,.14); color: #f5b301; border: 1px solid rgba(245,179,1,.35); }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) .btn-primary { background: var(--grad-btn); color: #00163f; }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) .btn-primary i { color: #00163f; }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat) .btn-primary:hover { background: #fff; color: #00163f; }
+body :is(.trend-h, .tech-fact) { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: #fff; }
+body .trend-why { border-color: rgba(255,255,255,.18); }
+body .svc-group.svc-slim.svc-hot::before { background: rgba(245,179,1,.18); color: #f5b301; border-color: rgba(245,179,1,.5); }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat)::after { background: linear-gradient(90deg, #f5b301 0%, #ffd45c 100%); }
+body :is(.svc-slim, .use, .tech, .wwd, .pl4, .sup-card, .trend, .vp, .feat):hover { border-color: #f5b301; }
+body .svc-group.svc-slim .svc-info h2, body .svc-group.svc-slim.svc-hot .svc-info h2 { color: #fff; }
+body .svc-group.svc-slim .svc-info > p { color: #d5ddef; }
+body .svc-group.svc-slim .btn-primary, body .svc-group.svc-slim.svc-hot .btn-primary { background: var(--grad-btn); color: #00163f; }
+body .svc-group.svc-slim .btn-primary i { color: #00163f; }
+body .svc-group.svc-slim .btn-primary:hover { background: #fff; color: #00163f; }
+body .svc-group.svc-slim .cat-ico { background: rgba(245,179,1,.14); color: #f5b301; }
+body .trend .trend-why, body .trend .trend-why b { color: #d5ddef; }
+body .trend .trend-why b { color: #f5b301; }
+body .svc-group.svc-slim::after { background: linear-gradient(90deg, #f5b301 0%, #ffd45c 100%); }
