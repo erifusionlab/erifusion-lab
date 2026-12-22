@@ -267,3 +267,10 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .foot-office .foot-map{margin:0}
 .fm-legend{margin:6px 0 6px}
 .foot-addr{margin:0}.foot-serve{margin:0 0 4px}
+/* compact cards (research areas) */
+.cl-grid.cl-compact{gap:16px}
+.cl-grid.cl-compact article{padding:16px 16px 18px;border-radius:14px}
+.cl-grid.cl-compact h3{font-size:1rem;margin:0 0 6px}
+.cl-grid.cl-compact p{font-size:.88rem;line-height:1.5;margin:0}
+@media(max-width:1000px){.cl-grid.c4.cl-compact{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cl-grid.c4.cl-compact{grid-template-columns:1fr}}
