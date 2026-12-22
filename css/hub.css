@@ -546,3 +546,29 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
 @media (max-width: 420px) { .sd-table tr { grid-template-columns: 1fr 1fr; } .sd-table td.sd-c-use { grid-column: 1 / -1; } }
 @media (max-width: 860px) { .sd-table td input, .sd-table td select { width: 100% !important; box-sizing: border-box; } }
 @media (max-width: 420px) { .sd-table td.sd-wh { order: 4; } .sd-table td.sd-c-use { order: 5; } .sd-table td.sd-c-del { order: 6; } }
+
+/* Solar Planner v2: compact boxes, fits phones */
+.sd-table td input, .sd-table td select { padding: 7px 8px !important; font-size: 13.5px !important; }
+.sd-table td:nth-child(2), .sd-table td:nth-child(3), .sd-table td:nth-child(4) { width: 76px; }
+.sd-table td.sd-c-use { min-width: 0; width: 150px; }
+@media (max-width: 860px) {
+  .sd-table tr { grid-template-columns: 1fr .75fr .85fr 1.35fr !important; grid-template-areas: "name name name del" "w q h u" "wh wh wh wh"; gap: 6px 8px; padding: 10px; }
+  .sd-table td { order: 0 !important; }
+  .sd-table td.sd-c-name { grid-area: name; grid-column: auto; padding-right: 0; }
+  .sd-table td:nth-child(2) { grid-area: w; } .sd-table td:nth-child(3) { grid-area: q; } .sd-table td:nth-child(4) { grid-area: h; }
+  .sd-table td.sd-c-use { grid-area: u; grid-column: auto; }
+  .sd-table td.sd-wh { grid-area: wh; display: flex; gap: 6px; align-items: baseline; padding: 0; font-size: 13px; }
+  .sd-table td.sd-wh::before { margin: 0; }
+  .sd-table td.sd-c-del { grid-area: del; position: static; align-self: end; }
+  .sd-table td::before { font-size: 10px; margin-bottom: 2px; }
+  .sd-table td.sd-c-name::before { content: none; }
+  .sd-table td input, .sd-table td select { padding: 6px 6px !important; font-size: 13px !important; }
+}
+@media (max-width: 860px) { .sd-table td.sd-c-del { justify-self: end; } }
+@media (max-width: 860px) {
+  .sd-table td.sd-c-name { grid-column: 1 / 4 !important; grid-row: 1; }
+  .sd-table td.sd-c-del { grid-column: 4 / 5; grid-row: 1; }
+  .sd-table td.sd-c-use { grid-column: 4 / 5 !important; grid-row: 2; }
+  .sd-table td.sd-wh { grid-column: 1 / -1; grid-row: 3; }
+}
+.sd-table td.sd-c-use { width: 120px; }

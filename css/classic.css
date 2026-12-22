@@ -164,3 +164,10 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-motto{font-size:clamp(1.5rem,4vw,2.6rem);letter-spacing:.04em;gap:4px 18px}
 .cl-chips li{border-left:1px solid var(--border);display:flex;align-items:center;gap:8px}
 .cl-chips li:before{content:"";width:8px;height:8px;border-radius:50%;background:#f5b301;flex:0 0 8px}
+/* whole card is the link */
+.cl-grid article.cl-link{cursor:pointer}
+.cl-stretch{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.cl-stretch span{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(245,179,1,.15);color:#f5b301;font-weight:700;transition:transform .2s,background .2s}
+.cl-link:hover .cl-stretch span{background:#f5b301;color:#00163f;transform:translateX(3px)}
+.cl-stretch:focus-visible{outline:3px solid #f5b301;outline-offset:3px}
+.cl-link h3{padding-right:36px}

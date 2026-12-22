@@ -22,18 +22,17 @@
 
   /* time-of-use → which hours an appliance runs */
   const USE = {
-    day: { t: "Daytime (8am–5pm)", h: [8, 9, 10, 11, 12, 13, 14, 15, 16] },
-    evening: { t: "Evening (6pm–11pm)", h: [18, 19, 20, 21, 22] },
-    night: { t: "Night (7pm–6am)", h: [19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5] },
-    morning: { t: "Morning (6am–9am)", h: [6, 7, 8] },
-    allday: { t: "All day (24 h)", h: [...Array(24).keys()] }
+    day: { t: "Day", h: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] },
+    night: { t: "Night", h: [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5] },
+    both: { t: "Both", h: [...Array(24).keys()] }
   };
+  /* templates: 5 common appliances each — [name, watts, quantity, hours/day, when used] */
   const PRESETS = {
-    home: [["LED bulbs", 10, 8, 5, "evening"], ["TV & decoder", 80, 1, 5, "evening"], ["Fridge", 150, 1, 10, "allday"], ["Phone charging", 10, 4, 3, "evening"], ["Laptop", 60, 1, 4, "day"], ["Fans", 60, 2, 6, "day"], ["Wi-Fi router", 12, 1, 24, "allday"]],
-    shop: [["Lighting", 20, 10, 10, "day"], ["Display fridge", 300, 2, 12, "allday"], ["Till & computer", 120, 2, 10, "day"], ["Fans", 60, 3, 8, "day"], ["Security lights", 30, 4, 11, "night"]],
-    school: [["Classroom lighting", 15, 40, 4, "day"], ["Computer lab", 100, 20, 6, "day"], ["Projectors", 300, 3, 5, "day"], ["Printers", 400, 2, 2, "day"], ["Dormitory lights", 15, 40, 5, "evening"], ["Security lights", 30, 8, 11, "night"]],
-    clinic: [["Lighting", 15, 20, 10, "day"], ["Vaccine fridge", 100, 2, 24, "allday"], ["Lab equipment", 500, 1, 6, "day"], ["Computers", 100, 4, 8, "day"], ["Sterilizer", 2000, 1, 1, "day"], ["Night lighting", 15, 10, 11, "night"]],
-    office: [["Lighting", 18, 20, 9, "day"], ["Computers", 100, 10, 9, "day"], ["Printer & copier", 400, 2, 2, "day"], ["Network & server", 200, 1, 24, "allday"], ["Fans", 60, 6, 8, "day"]]
+    home: [["LED bulbs", 10, 6, 5, "night"], ["TV & decoder", 80, 1, 5, "night"], ["Fridge", 150, 1, 24, "both"], ["Phone charging", 10, 3, 3, "night"], ["Fan", 60, 1, 6, "day"]],
+    shop: [["Lighting", 20, 6, 10, "day"], ["Display fridge", 300, 1, 24, "both"], ["Till & computer", 120, 1, 10, "day"], ["Fan", 60, 2, 8, "day"], ["Security lights", 30, 2, 11, "night"]],
+    school: [["Classroom lights", 15, 20, 4, "day"], ["Computers", 100, 10, 6, "day"], ["Projector", 300, 1, 5, "day"], ["Dormitory lights", 15, 20, 5, "night"], ["Security lights", 30, 4, 11, "night"]],
+    clinic: [["Lighting", 15, 10, 10, "day"], ["Vaccine fridge", 100, 1, 24, "both"], ["Lab equipment", 500, 1, 6, "day"], ["Computers", 100, 2, 8, "day"], ["Night lighting", 15, 6, 11, "night"]],
+    office: [["Lighting", 18, 10, 9, "day"], ["Computers", 100, 5, 9, "day"], ["Printer", 400, 1, 2, "day"], ["Wi-Fi & network", 50, 1, 24, "both"], ["Fans", 60, 3, 8, "day"]]
   };
 
   /* ---------- UI ---------- */
@@ -62,7 +61,7 @@
 
     <section class="sd-card" id="sdStep3">
       <h3><span class="sd-n">3</span> Your appliances</h3>
-      <p class="sd-hint">Pick a template, then adjust the appliances and hours.</p>
+      <p class="sd-hint">Pick a template, then change the appliances and hours. <b>When used:</b> Day = 6am–6pm · Night = 6pm–6am · Both = day and night (24 hours).</p>
       <div class="sd-presets">${Object.keys(PRESETS).map((k) => `<button type="button" class="chip" data-preset="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}<button type="button" class="chip" data-preset="clear">Clear all</button></div>
       <div class="sd-table-wrap"><table class="sd-table">
         <thead><tr><th>Appliance</th><th>Power (W)</th><th>Qty</th><th>Hours/day</th><th>When used</th><th>Wh/day</th><th></th></tr></thead>
@@ -175,10 +174,10 @@
   /* ---------- Step 3: loads ---------- */
   const rowHTML = (l, i) => `<tr data-i="${i}">
     <td data-label="Appliance" class="sd-c-name"><input type="text" value="${esc(l.n)}" data-k="n" aria-label="Appliance name" /></td>
-    <td data-label="Power (W)"><input type="number" min="0" step="1" value="${l.w}" data-k="w" aria-label="Power in watts" /></td>
+    <td data-label="Watts"><input type="number" min="0" step="1" value="${l.w}" data-k="w" aria-label="Power in watts" /></td>
     <td data-label="Qty"><input type="number" min="0" step="1" value="${l.q}" data-k="q" aria-label="Quantity" /></td>
-    <td data-label="Hours/day"><input type="number" min="0" max="24" step="0.5" value="${l.h}" data-k="h" aria-label="Hours per day" /></td>
-    <td data-label="When used" class="sd-c-use"><select data-k="u" aria-label="When used">${Object.entries(USE).map(([k, v]) => `<option value="${k}"${k === l.u ? " selected" : ""}>${v.t}</option>`).join("")}</select></td>
+    <td data-label="Hours"><input type="number" min="0" max="24" step="0.5" value="${l.h}" data-k="h" aria-label="Hours per day" /></td>
+    <td data-label="When" class="sd-c-use"><select data-k="u" aria-label="When used">${Object.entries(USE).map(([k, v]) => `<option value="${k}"${k === l.u ? " selected" : ""}>${v.t}</option>`).join("")}</select></td>
     <td class="sd-wh" data-label="Wh/day">${fmt(l.w * l.q * l.h, 0)}</td>
     <td class="sd-c-del"><button type="button" class="sd-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
   const renderRows = () => { $("#sdRows").innerHTML = S.loads.map(rowHTML).join(""); loadSummary(); };
@@ -187,9 +186,9 @@
   function profile() {
     const prof = Array(24).fill(0);
     S.loads.forEach((l) => {
-      const hrs = USE[l.u].h, n = Math.min(l.h, 24);
+      const hrs = (USE[l.u] || USE.day).h, n = Math.min(l.h, 24);
       if (!n || !l.w || !l.q) return;
-      if (n >= hrs.length) { const f = n / hrs.length; hrs.forEach((h) => { prof[h] += l.w * l.q * Math.min(1, f); }); const extra = n - hrs.length; if (extra > 0) USE.allday.h.filter((h) => !hrs.includes(h)).slice(0, Math.ceil(extra)).forEach((h, k) => { prof[h] += l.w * l.q * Math.min(1, extra - k); }); }
+      if (n >= hrs.length) { const f = n / hrs.length; hrs.forEach((h) => { prof[h] += l.w * l.q * Math.min(1, f); }); const extra = n - hrs.length; if (extra > 0) USE.both.h.filter((h) => !hrs.includes(h)).slice(0, Math.ceil(extra)).forEach((h, k) => { prof[h] += l.w * l.q * Math.min(1, extra - k); }); }
       else { hrs.slice(0, Math.ceil(n)).forEach((h, k) => { prof[h] += l.w * l.q * Math.min(1, n - k); }); }
     });
     return prof;
