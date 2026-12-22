@@ -411,14 +411,8 @@ window.EF_PROMOS = [
     d: "Co-development, engineering and delivery, technical due diligence and energy-as-a-service partnerships.",
     cta: "Partner with us", href: "investors.html",
     chips: ["Co-development", "EPC", "Due diligence", "EaaS"] },
-  { icon: "fa-play", tone: "gold", eyebrow: "Free on YouTube", t: "Solar PV Design Masterclass — free.",
-    d: "A new lesson every day on the Erifusion Lab YouTube channel. No sign-up, no payment — just press play.", cta: "Watch free videos", href: "videos.html",
-    chips: ["Free", "Solar PV", "Shorts", "New daily"] },
-  { icon: "fa-headset", tone: "navy", eyebrow: "Technical support", t: "Power down? Get remote help fast.",
-    d: "Electrical, solar, inverter and battery faults diagnosed by phone, video or remote monitoring.", cta: "Request support", href: "support.html?type=remote",
-    chips: ["Inverters", "Batteries", "Electrical", "Generators"] },
   { icon: "fa-solar-panel", tone: "gold", eyebrow: "Renewable energy", t: "Solar, wind & hydro you can bank on.",
-    d: "Know your electricity bill for your country, then size solar, battery, inverter and MPPT live in our free Energy Design Lab — then let us engineer it.", cta: "Open the design lab", href: "energy.html#design-lab",
+    d: "Commercial solar, hybrid plants and microgrids — engineered for the lowest lifetime cost of energy.", cta: "Explore renewable energy", href: "energy.html#technologies",
     chips: ["Solar", "Wind", "Hydro", "Storage", "Efficiency"] },
   { icon: "fa-motorcycle", tone: "gold", eyebrow: "E-mobility", t: "Ride on electricity, not fuel.",
     d: "Electric boda bodas, tuk-tuks and buses cost 3–5 times less per km. We plan the chargers, swap stations and solar behind them.", cta: "Explore e-mobility", href: "energy.html#transport",
@@ -428,13 +422,7 @@ window.EF_PROMOS = [
     chips: ["eCooking", "Biogas", "LPG", "Institutions"] },
   { icon: "fa-microchip", tone: "blue", eyebrow: "Smart energy", t: "Predict demand. Prevent breakdowns.",
     d: "Machine learning that forecasts load and solar output, and spots failing inverters, batteries and pumps before they stop.", cta: "Explore smart energy", href: "energy.html#smart-energy",
-    chips: ["Forecasting", "Predictive maintenance", "Dashboards", "Smart grids"] },
-  { icon: "fa-flask", tone: "blue", eyebrow: "Energy research", t: "From raw energy data to defensible results.",
-    d: "Feasibility studies, energy-system models and data analysis — with publication-ready tables, figures and reports.", cta: "Discuss my research", href: "support.html?type=research",
-    chips: ["HOMER · PVsyst", "PyPSA · LEAP", "Python · R", "MATLAB"] },
-  { icon: "fa-gauge-high", tone: "navy", eyebrow: "Product", t: "See every kWh, live.",
-    d: "Energy monitoring with alerts and monthly savings reports — from any phone.", cta: "Book a demo", href: "support.html?type=demo",
-    chips: ["Live data", "Alerts", "Reports", "IoT"] }
+    chips: ["Forecasting", "Predictive maintenance", "Dashboards", "Smart grids"] }
 ];
 
 /* ---------- Home marketplace: featured listings ---------- */
@@ -526,7 +514,6 @@ window.EF_PACKAGES = [
 window.EF_EXPERTISE = [
   { icon: "fa-solar-panel", t: "Energy", d: "Power, transport & clean cooking", href: "energy.html" },
   { icon: "fa-brain", t: "Smart energy", d: "Forecasting, monitoring & AI analytics", href: "energy.html#smart-energy" },
-  { icon: "fa-atom", t: "Science & Engineering", d: "Electronics, programming, web & data", href: "science.html" },
   { icon: "fa-compass-drafting", t: "Design & Consultancy", d: "Energy system design & independent advice", href: "services.html" },
   { icon: "fa-flask", t: "Research", d: "Energy data, studies & models", href: "research.html" }
 ];

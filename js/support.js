@@ -20,15 +20,13 @@
 
   /* ---------- Sectors & the request types each one offers ---------- */
   const SECTORS = [
-    { id: "energy", name: "Energy", d: "Power, e-mobility & clean cooking — grid, generators, solar, wind, hydro, batteries, inverters, electrical",
+    { id: "energy", name: "Energy projects & support", d: "Power, e-mobility & clean cooking — grid, generators, solar, wind, hydro, batteries, inverters, electrical",
       types: { project: "New energy project / design / quote", onsite: "Installation or site visit", remote: "Remote technical support", repair: "Repair (inverter, battery, electronics…)", demo: "Energy product demo" } },
     { id: "ai", name: "Smart Energy & AI", d: "Forecasting, predictive maintenance, energy dashboards, smart grids and IoT for energy systems",
-      types: { project: "New AI / automation project", remote: "AI, data, dashboard or model support", demo: "AI product demo" } },
-    { id: "science", name: "Science & Engineering", d: "Web and app development, data analytics, electronics and engineering design",
-      types: { project: "Website, app, data or electronics project", remote: "Web, software or electronics support" } },
+      types: { project: "Smart energy / analytics project", remote: "Monitoring, data or model support", demo: "Monitoring platform demo" } },
     { id: "research", name: "Research", d: "Energy research, data analysis, energy model development",
       types: { research: "Research, data analysis or model development", remote: "Research technical support" } },
-    { id: "general", name: "General enquiry", d: "Partnerships, careers, media or anything else",
+    { id: "general", name: "Partnerships & general enquiries", d: "Investment, partnerships, company profile, careers or media",
       types: { general: "General enquiry" } }
   ];
   const ONLY_SECTOR = { repair: "energy", onsite: "energy", research: "research", general: "general" };

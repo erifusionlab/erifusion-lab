@@ -12,6 +12,7 @@
   const slug = (s) => "p-" + s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   /* ---------- Hero search (uses the shared site-wide index: js/search.js) ---------- */
+  if ($("#mkSearch")) {
   const form = $("#mkSearch"), input = $("#mkQuery"), box = $("#mkResults");
   let results = [], active = -1;
   const search = (q) => EF.search(q, 7);
@@ -49,6 +50,7 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#mkSearch")) box.hidden = true; });
   $$(".mk-popular [data-q]").forEach((b) => b.addEventListener("click", () => { input.value = b.dataset.q; input.focus(); render(); }));
+  }
 
   /* ---------- Promo carousel ---------- */
   const PROMOS = window.EF_PROMOS || [];
@@ -120,6 +122,7 @@
       </article>`;
     }).join("");
   }
+  if ($("#listingGrid")) {
   $("#mkTabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-kind]"); if (!b) return;
     kind = b.dataset.kind; showAll = false;
@@ -130,6 +133,7 @@
   $("#listMore").addEventListener("click", () => { showAll = true; renderListings(); });
   EF.onCart(renderListings);
   renderListings();
+  }
 
   /* ---------- Category rail ---------- */
   if ($("#catRail")) $("#catRail").innerHTML = GROUPS.map((g) =>

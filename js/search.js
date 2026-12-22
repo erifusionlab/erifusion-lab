@@ -24,29 +24,18 @@
     ["Energy design lab — live calculators", "Tool", "energy.html#design-lab", "fa-calculator", "design demo calculator load demand bill electricity bill tariff price country solar battery inverter mppt charge controller string sizing", 6],
     ["Know your electricity bill — by country", "Tool", "energy.html#lab-bill", "fa-file-invoice-dollar", "electricity bill tariff price per kwh umeme uedcl yaka kenya power tanesco reg zesco eskom purc nerc cost units", 6],
     ["Smart energy & analytics — AI applied to energy", "Page", "energy.html#smart-energy", "fa-brain", "ai artificial intelligence generative chatgpt prompt prompting machine learning python iot robotics automation agriculture business education forecasting predictive maintenance energy ai", 9],
-    ["Science & Engineering — electronics, programming, web & data", "Page", "science.html", "fa-atom", "science engineering electrical electronics circuits computer science programming web development website maths mathematics physics data science analytics design", 9],
     ["AI tools directory — ChatGPT, Gemini, Canva & more", "Page", "energy.html#smart-energy", "fa-toolbox", "ai tools directory chatgpt gemini copilot claude perplexity canva firefly runway capcut cursor notebooklm grammarly notion free paid", 9],
     ["Design software we support — HOMER, PVsyst, MATLAB/Simulink, Python, EPLAN, AutoCAD Electrical", "Page", "energy.html#design-software", "fa-laptop-code", "design software homer pvsyst matlab simulink python eplan autocad electrical etap powerfactory dialux revit solidworks remote support technical report reports project design simulation model", 10],
-    ["Verify a certificate — check an Erifusion Lab / EF Academy certificate ID", "Page", "verify.html", "fa-award", "verify certificate check certificate id qr code genuine authentic course completion academy diploma", 10],
-    ["Idea Lab — idea generator & innovation challenges", "Page", "idea-lab.html", "fa-wand-magic-sparkles", "idea ideas generator creativity creative innovation challenge challenges invent invention design thinking toolkit", 9],
     ["AI prompt library — copy-ready prompts", "Section", "energy.html#smart-energy#prompts", "fa-keyboard", "prompt prompts library chatgpt template copy students teachers business farmers", 7],
-    ["Engineering calculators — Ohm's law, energy cost, LED, battery", "Tool", "science.html#calculators", "fa-calculator", "calculator ohm ohms law voltage current resistance power energy cost kwh led resistor battery runtime ah", 8],
-    ["Practical projects — step-by-step guides", "Page", "projects.html", "fa-screwdriver-wrench", "projects project guides build practical solar irrigation chatbot website arduino electronics data submit showcase", 8],
-    ["Submit a project or article", "Section", "projects.html#submit", "fa-upload", "submit project article contribute write publish showcase community", 5],
-    ["Innovation Hub — future lab in West Nile", "Page", "innovation-hub.html", "fa-lightbulb", "innovation hub lab west nile arua city adjumani koboko madi-okollo maracha moyo nebbi obongi pakwach terego yumbe zombo districts physical facility equipment robotics computer lab partner sponsor donate volunteer", 8],
     ["Articles & insights", "Section", "research.html#insights", "fa-newspaper", "articles insights news discoveries blog learn read", 6],
     ["Weekly technology digest — newsletter", "Section", "research.html#digest", "fa-envelope-open-text", "newsletter digest weekly subscribe email updates question of the week", 6],
     ["Free learning resources", "Section", "research.html#resources", "fa-gift", "free resources notes guides lessons download", 6],
     ["Research & Insights — research, data & models", "Page", "research.html", "fa-flask", "research thesis analysis models forecasting machine learning simulation fields how soon turnaround", 6],
     ["All services", "Page", "services.html", "fa-microchip", "technology all services what we do", 3],
     ["Products & packages", "Page", "products.html", "fa-box-open", "products ready-made systems packages", 4],
-    ["Tools & software", "Page", "tools.html", "fa-layer-group", "software tools estimator demo", 4],
     ["Free videos on YouTube — Solar PV Design Masterclass", "Page", "videos.html", "fa-play", "free videos youtube lessons course learn solar pv design masterclass shorts watch", 7],
     ["About Erifusion Lab", "Page", "about.html", "fa-building", "company who we are values story", 4],
     ["Support & quotes", "Page", "support.html", "fa-headset", "help request quote form ticket contact", 4],
-    ["Solar system estimator", "Tool", "tools.html#solar-calc", "fa-solar-panel", "calculator sizing size pv battery inverter kwp free", 4],
-    ["Analytics demo", "Tool", "tools.html#analytics", "fa-chart-line", "csv chart forecast data upload demo", 3],
-    ["Software we support", "Section", "tools.html#software", "fa-layer-group", "tools list catalogue energy software", 3],
     ["Service packages", "Section", "products.html#packages", "fa-box-open", "bundles packages offers price", 3],
     ["Industries we serve", "Section", "about.html#industries", "fa-industry", "sectors clients", 3],
     ["Erifusion Lab & Innovation Hub", "Section", "about.html#branches", "fa-sitemap", "branches brand structure vision mission objectives", 2],
@@ -54,11 +43,8 @@
     ["Frequently asked questions", "Section", "about.html#faq", "fa-circle-question", "faq questions answers", 3]
   ].forEach(([t, type, href, icon, k, w]) => add({ t, type, href, icon, k, w }));
 
-  (W.EF_TRENDS || []).forEach((x) => add({ t: x.t, type: "Trend", sub: x.d, k: x.f + " " + x.why + " new future emerging trending technology", href: (x.dept === "energy" ? "energy.html" : "science.html") + "#trends", icon: x.icon, w: 3 }));
-  (W.EF_CHALLENGES || []).forEach((c) => add({ t: c.t, type: "Challenge", sub: c.p, k: c.goal + " innovation challenge", href: "idea-lab.html#" + c.id, icon: c.icon, w: 4 }));
   (W.EF_PROMPTS || []).forEach((p) => add({ t: "Prompt: " + p.t, type: "AI prompt", sub: p.who, k: p.p, href: "energy.html#smart-energy#prompts", icon: "fa-keyboard", w: 2 }));
   (W.EF_AI_TOOLS || []).forEach((t) => add({ t: t.n + " — AI tool", type: "AI tool", sub: t.d, k: t.by + " " + t.cat + " " + t.f.join(" ") + " " + t.use, href: "energy.html#smart-energy?cat=" + t.cat, icon: "fa-robot", w: 4 }));
-  (W.EF_PROJECTS || []).forEach((p) => add({ t: p.t, type: "Project guide", sub: p.lvl + " · " + p.time + " · " + p.d, k: p.parts.join(" ") + " project build", href: "projects.html#" + p.id, icon: p.icon, w: 4 }));
   (W.EF_ARTICLES || []).forEach((a) => add({ t: a.t, type: "Article", sub: a.d, href: "research.html#insights", icon: a.icon, w: 3 }));
   (W.EF_EXPERTISE || []).forEach((x) => add({ t: x.t, type: "Expertise", sub: x.d, href: x.href, icon: x.icon, w: 7 }));
   (W.EF_SERVICE_CATS || []).forEach((c) => add({ t: c.name, type: "Category", sub: c.d, href: c.page || "services.html#" + c.id, icon: c.icon, w: 3 }));
@@ -70,7 +56,6 @@
   (W.EF_PRODUCTS || []).forEach((p) => add({ t: p.name, type: "Product", sub: p.pitch, k: p.feats.join(" ") + " " + p.tag, href: "products.html#" + slug(p.name), icon: p.icon, w: 3 }));
   (W.EF_PACKAGES || []).forEach((p) => add({ t: p.n + " package", type: "Package", sub: p.d, href: "products.html#packages", icon: "fa-box-open", w: 2 }));
   const toolCat = Object.fromEntries((W.EF_TOOL_CATS || []).map((c) => [c.id, c.label]));
-  (W.EF_TOOLS || []).forEach((t) => add({ t: t.n, type: "Software", sub: toolCat[t.c] || "", k: t.d, href: "tools.html#software", icon: "fa-cube", w: 1 }));
   (W.EF_INDUSTRIES || []).forEach((x) => add({ t: x.n, type: "Industry", sub: x.d, href: "about.html#industries", icon: x.icon, w: 1 }));
   (W.EF_FAQ || []).forEach((f) => add({ t: f.q, type: "FAQ", sub: f.a, href: "about.html#faq", icon: "fa-circle-question", w: 2 }));
   (W.EF_SUPPORT_TYPES || []).forEach((t) => add({ t: "Request: " + t.name, type: "Request", sub: t.d, href: "support.html?type=" + t.id, icon: t.icon, w: 2 }));

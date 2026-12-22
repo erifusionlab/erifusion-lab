@@ -525,3 +525,20 @@ body .svc-group.svc-slim::after { background: linear-gradient(90deg, #f5b301 0%,
 body .feat > span, body .feat span:not(.wwd-ico) { color: #d5ddef; }
 body :is(.feat) > span:not(.wwd-ico):not(.tech-ico) { color: #d5ddef; }
 @media (min-width: 1000px) { body .sx-stats:has(> div:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1000px; } }
+
+/* West Nile / Uganda region blocks */
+.rg-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .rg-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rg-stats > div { padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--border); border-left: 5px solid #f5b301; box-shadow: var(--shadow-sm); }
+.rg-stats b { display: block; font-family: var(--font-display, inherit); font-size: 1.35rem; color: var(--navy); line-height: 1.2; }
+.rg-stats span { display: block; margin-top: 4px; font-size: .84rem; color: var(--muted); }
+.rg-districts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; justify-content: center; }
+.rg-districts span { font-weight: 700; color: var(--navy); margin-right: 4px; }
+.rg-districts b { font-weight: 600; font-size: .82rem; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--navy); }
+.rg-districts b:last-child { background: var(--navy); color: #f5b301; border-color: var(--navy); }
+.foot-loc { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
+.foot-loc i { color: #f5b301; }
+.nav-links .dd-link span { display: block; }
+body .mk-head.mk-head-center { justify-content: center; text-align: center; }
+body .mk-head.mk-head-center > div { max-width: 780px; margin: 0 auto; }
+body .mk-head.mk-head-center .mk-sub { margin-left: auto; margin-right: auto; }

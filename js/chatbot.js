@@ -91,21 +91,11 @@
   const intents = [
     { k: [" hello", " hi ", " hey ", " hiya", "good morning", "good afternoon", "good evening", "greetings"], a: () =>
       ["Hello! 👋 I'm the EF-Lab Assistant. I can help you find a course, an AI tool, a project guide or a service, get technical support or request a quote. What do you need today?"] },
-    { k: ["thank", "thanks", "asante", "webale"], a: () => ["You're welcome! Anything else I can help with?"] },
-    { k: ["ai tool", "chatgpt", "gemini", "copilot", "claude", "perplexity", "canva", "notebooklm", "grammarly", "prompt"], a: () => [
-      `Our <b>AI tools directory</b> explains what each tool does, whether it's free, and how to use it — assistants, research, design, video, coding, data, education and productivity.${btn("energy.html#smart-energy", "Open the AI tools directory")}`,
-      ["Courses", "Our services"]] },
-    { k: ["innovation hub", "west nile", "arua", "adjumani", "koboko", "nebbi", "yumbe", "moyo", "physical lab", "sponsor", "donate", "volunteer", "partner"], a: () => [
-      `The <b>Erifusion Innovation Hub</b> is our plan for a physical technology and training lab in West Nile, serving its 12 districts, Arua City and beyond. You can partner, sponsor, donate equipment or mentor.${btn("innovation-hub.html", "See the vision")}`,
+    { k: ["west nile", "arua", "adjumani", "koboko", "nebbi", "yumbe", "moyo", "zombo", "pakwach", "uganda", "where are you based", "invest", "investor", "partner", "partnership"], a: () => [
+      `Erifusion Lab is based in <b>West Nile, Uganda</b>, and delivers energy projects across Uganda and the region. We partner with investors and developers through co-development, engineering &amp; delivery, technical due diligence and energy-as-a-service.${btn("investors.html", "Investors & partners")}`,
       ["Talk to an engineer"]] },
-    { k: ["project idea", "project guide", "submit", "showcase", "final year project", "school project", "my project"], a: () => [
-      `We have step-by-step <b>project guides</b> — solar, electronics, AI chatbots, websites, smart agriculture and data — and you can submit your own project for the showcase.${btn("projects.html", "See project guides")}`,
-      ["Courses"]] },
     { k: ["newsletter", "digest", "subscribe", "updates", "article"], a: () => [
-      `Subscribe to the free <b>Weekly Technology Digest</b> and read our articles in ${link("research.html#insights", "Research & Insights")}.${btn("research.html#digest", "Subscribe")}`] },
-    { k: ["website", "web develop", "web design", "web app", "science", "electronics", "physics", "math", "data analys"], a: () => [
-      `See ${link("science.html", "Science & Engineering")} — courses, project guides and services for electronics, programming, websites and data analysis.${btn("science.html#services", "Web, data & electronics services")}`,
-      ["Get a quote", "Courses"]] },
+      `Read our energy insights in ${link("research.html#insights", "Research & analytics")}.${btn("research.html#insights", "Read insights")}`] },
     { k: ["price", "cost", "how much", "quote", "quotation", " charge", " fee", "budget", " rate", "afford"], a: () => [
       `Every quote is tailored to your scope, size and location — so we don't publish fixed prices. Tell us what you need and we'll send a clear, fixed-scope quote. The consultation is free.${btn("support.html?type=project", "Request a quote")}`,
       ["Talk to an engineer", "Our services"]] },
@@ -139,7 +129,7 @@
       `You can reach us at ${link("mailto:" + MAIL, esc(MAIL))}${window.EF_CONTACT.whatsapp ? `, on ${link("https://wa.me/" + window.EF_CONTACT.whatsapp, "WhatsApp (" + esc(window.EF_CONTACT.phone) + ")")}` : ""}, or send a detailed request through the ${link("support.html", "support form")} — it goes straight to our team. We work with clients both remotely and on-site.`,
       ["Talk to an engineer", "Technical support"]] },
     { k: ["software", "tool", "support for", "do you use", "do you work with"], a: () => [
-      `We work with 70 energy engineering, data and AI tools — from HOMER Pro, PVsyst, ETAP and PowerFactory to MATLAB, Power BI and Python.${btn("tools.html", "Browse software we support")}`,
+      `We use industry-standard energy engineering and analytics software for simulation, power-system studies and data analysis.${btn("services.html", "See our services")}`,
       ["Our services", "Free videos"]] },
     { k: ["service", "what do you do", "offer", "help with", "capabilit"], a: () => [
       `Here's what we do:<ul>${GROUPS.map((g) => `<li>${link(window.EF_GROUP_HREF(g), esc(g.name))}</li>`).join("")}</ul>Which one interests you?`,
@@ -156,7 +146,7 @@
   const chipAction = {
     repair: () => bot(`For repairs, tell us the equipment, brand/model and the fault. We'll advise if it can be fixed remotely or needs a workshop / site visit.${btn("support.html?type=repair", "Request a repair")}`),
     onsite: () => bot(`Book an engineer visit, installation or commissioning here:${btn("support.html?type=onsite", "Request on-site support")}`),
-    estimator: () => bot(`Our free estimator sizes PV, battery and inverter in seconds:${btn("tools.html#solar-calc", "Open the solar estimator")}`),
+    estimator: () => bot(`Our free estimator sizes PV, battery and inverter in seconds:${btn("solar-designer.html", "Open the solar designer")}`),
     demo: () => bot(`Choose the product and a preferred date — we'll schedule a live demo.${btn("support.html?type=demo", "Request a demo")}`),
     trainreg: () => bot(`Our lessons are free on YouTube:${btn("videos.html", "Watch free videos")}`)
   };
