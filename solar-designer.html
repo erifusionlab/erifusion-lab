@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.flutterwave.com https://*.flutterwave.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.flutterwave.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://power.larc.nasa.gov https://archive-api.open-meteo.com https://geocoding-api.open-meteo.com https://*.supabase.co wss://*.supabase.co https://formsubmit.co https://*.flutterwave.com https://*.f4b-flutterwave.com https://challenges.cloudflare.com; frame-src https://*.flutterwave.com https://*.f4b-flutterwave.com https://formsubmit.co https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar System Designer — Size a Complete Solar System | Erifusion Lab (EF)</title>
+  <meta name="description" content="Free online solar system designer: choose your location, get NASA POWER or ERA5 sunshine data, enter your appliances and get a complete solar system: panels, battery, inverter, charge controller and protection." />
+  <meta name="theme-color" content="#f1f3f6" />
+  <meta property="og:title" content="Solar System Designer — Erifusion Lab (EF)" />
+  <meta property="og:description" content="Free online solar system designer: choose your location, get NASA POWER or ERA5 sunshine data, enter your appliances and get a complete solar system: panels, battery, inverter, charge controller and protection." />
+  <meta property="og:image" content="assets/img/logo-og.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/compact.css" />
+  <link rel="stylesheet" href="css/sectors.css" />
+  <link rel="stylesheet" href="css/hub.css?v=20261222c" />
+</head>
+<body data-page="solar">
+<main>
+  <section class="page-hero" data-circuit="page">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i>/</i><span>Solar system designer</span></nav>
+      <h1>Design your <span class="grad">complete solar system</span></h1>
+      <p class="lead">Pick your location, choose NASA or ERA5 sunshine data, list your appliances — and get the panels, battery, inverter, charge controller and protection you need, with graphs. Free, in under five minutes.</p>
+    </div>
+  </section>
+
+  <section class="section" id="designer">
+    <div class="container"><div id="solarDesigner"></div></div>
+  </section>
+
+  <section class="section alt" id="complete-system">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">What is a complete solar system?</p><h2>Every part matters — we design them to work as one.</h2><p>A solar system is only as reliable as its weakest component. We size, select and install each part to match your load, your site and your budget.</p></div>
+      <div class="wwd-grid">
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-solar-panel"></i></span><h3>Solar panels</h3><p>Monocrystalline modules convert sunlight into DC electricity. Sized from your daily energy and your site's peak sun hours.</p></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-microchip"></i></span><h3>Charge controller (MPPT)</h3><p>Tracks the panels' maximum power point and charges the battery safely — up to 30% more energy than PWM.</p></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-car-battery"></i></span><h3>Battery bank</h3><p>Stores energy for the night and cloudy days. LiFePO4 lasts 6,000+ cycles; lead-acid is cheaper upfront but wears faster.</p></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-plug"></i></span><h3>Inverter</h3><p>Turns DC into clean 230 V AC for your appliances. Sized for your peak demand and motor starting currents.</p></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-shield-halved"></i></span><h3>Protection</h3><p>Fuses, DC isolators, breakers and surge protection keep people and equipment safe from faults and lightning.</p></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-grip-lines"></i></span><h3>Cables &amp; earthing</h3><p>Correctly sized UV-rated cables limit voltage drop; a proper earth system protects the whole installation.</p></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-table-cells-large"></i></span><h3>Mounting structure</h3><p>Roof or ground racking at the right tilt and orientation, built for wind loads and decades of sun.</p></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-gauge-high"></i></span><h3>Monitoring</h3><p>See production, consumption and battery health on your phone — and get alerts before small problems grow.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner reveal">
+      <div><h2>Want it engineered and installed?</h2><p>We turn this estimate into a full design — site survey, simulations, drawings, quotation and installation.</p></div>
+      <a href="support.html?sector=energy&amp;type=project" class="btn btn-dark">Request a site survey <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+</main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/academy-config.js" defer></script>
+  <script src="js/hub.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/solar-designer.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

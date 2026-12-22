@@ -1,0 +1,281 @@
+/* ==========================================================
+   ERIFUSION LAB — Complete Solar System Designer (solar-designer.html)
+   1. Location  → search (Open-Meteo geocoding), GPS or coordinates
+   2. Sun data  → NASA POWER (22-year climatology) or Open-Meteo (ERA5,
+                  last 12 months): monthly peak sun hours (kWh/m²/day)
+   3. Load      → appliance list → daily energy + 24-hour profile
+   4. Sizing    → PV array, panels, battery, inverter, charge controller,
+                  protection — with charts. Results are indicative.
+   ========================================================== */
+(() => {
+  "use strict";
+  const root = document.getElementById("solarDesigner");
+  if (!root) return;
+  const $ = (s) => root.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n, d = 1) => (isFinite(n) ? Number(n).toLocaleString(undefined, { maximumFractionDigits: d }) : "–");
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  /* ---------- state ---------- */
+  const S = { loc: null, src: "nasa", psh: null, srcLabel: "", loads: [] };
+
+  /* time-of-use → which hours an appliance runs */
+  const USE = {
+    day: { t: "Daytime (8am–5pm)", h: [8, 9, 10, 11, 12, 13, 14, 15, 16] },
+    evening: { t: "Evening (6pm–11pm)", h: [18, 19, 20, 21, 22] },
+    night: { t: "Night (7pm–6am)", h: [19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5] },
+    morning: { t: "Morning (6am–9am)", h: [6, 7, 8] },
+    allday: { t: "All day (24 h)", h: [...Array(24).keys()] }
+  };
+  const PRESETS = {
+    home: [["LED bulbs", 10, 8, 5, "evening"], ["TV & decoder", 80, 1, 5, "evening"], ["Fridge", 150, 1, 10, "allday"], ["Phone charging", 10, 4, 3, "evening"], ["Laptop", 60, 1, 4, "day"], ["Fans", 60, 2, 6, "day"], ["Wi-Fi router", 12, 1, 24, "allday"]],
+    shop: [["Lighting", 20, 10, 10, "day"], ["Display fridge", 300, 2, 12, "allday"], ["Till & computer", 120, 2, 10, "day"], ["Fans", 60, 3, 8, "day"], ["Security lights", 30, 4, 11, "night"]],
+    school: [["Classroom lighting", 15, 40, 4, "day"], ["Computer lab", 100, 20, 6, "day"], ["Projectors", 300, 3, 5, "day"], ["Printers", 400, 2, 2, "day"], ["Dormitory lights", 15, 40, 5, "evening"], ["Security lights", 30, 8, 11, "night"]],
+    clinic: [["Lighting", 15, 20, 10, "day"], ["Vaccine fridge", 100, 2, 24, "allday"], ["Lab equipment", 500, 1, 6, "day"], ["Computers", 100, 4, 8, "day"], ["Sterilizer", 2000, 1, 1, "day"], ["Night lighting", 15, 10, 11, "night"]],
+    office: [["Lighting", 18, 20, 9, "day"], ["Computers", 100, 10, 9, "day"], ["Printer & copier", 400, 2, 2, "day"], ["Network & server", 200, 1, 24, "allday"], ["Fans", 60, 6, 8, "day"]]
+  };
+
+  /* ---------- UI ---------- */
+  root.innerHTML = `
+  <div class="sd-steps">
+    <section class="sd-card" id="sdStep1">
+      <h3><span class="sd-n">1</span> Where is the system?</h3>
+      <p class="sd-hint">Search your town, use your phone's location or type coordinates. We use it to get the real sunshine for your site.</p>
+      <div class="sd-row"><input type="search" id="sdQ" placeholder="e.g. Arua, Kampala, Nairobi, Berlin…" aria-label="Search a town or city" /><button class="btn btn-primary btn-sm" id="sdFind" type="button"><i class="fa-solid fa-magnifying-glass"></i> Search</button><button class="btn btn-ghost btn-sm" id="sdGps" type="button"><i class="fa-solid fa-location-crosshairs"></i> My location</button></div>
+      <div class="sd-results" id="sdRes"></div>
+      <details class="sd-manual"><summary>Enter coordinates instead</summary>
+        <div class="sd-row"><input type="number" step="0.0001" id="sdLat" placeholder="Latitude e.g. 3.02" aria-label="Latitude" /><input type="number" step="0.0001" id="sdLon" placeholder="Longitude e.g. 30.91" aria-label="Longitude" /><button class="btn btn-ghost btn-sm" id="sdSetLL" type="button">Use these</button></div></details>
+      <p class="sd-loc" id="sdLoc"><i class="fa-solid fa-location-dot"></i> No location chosen yet.</p>
+    </section>
+
+    <section class="sd-card" id="sdStep2">
+      <h3><span class="sd-n">2</span> Choose the solar data source</h3>
+      <div class="sd-src">
+        <label><input type="radio" name="sdSrc" value="nasa" checked /> <span><b>NASA POWER</b><small>22-year satellite climatology — the long-term average for your site. Recommended.</small></span></label>
+        <label><input type="radio" name="sdSrc" value="meteo" /> <span><b>Open-Meteo (ERA5)</b><small>Copernicus ERA5 reanalysis for the last 12 months — the most recent real year.</small></span></label>
+      </div>
+      <button class="btn btn-primary btn-sm" id="sdGet" type="button" disabled><i class="fa-solid fa-sun"></i> Get solar data</button>
+      <p class="sd-status" id="sdStat" role="status"></p>
+      <div id="sdSunChart"></div>
+    </section>
+
+    <section class="sd-card" id="sdStep3">
+      <h3><span class="sd-n">3</span> What will the system power?</h3>
+      <p class="sd-hint">Start from a template, then edit the watts, quantity and hours to match your building.</p>
+      <div class="sd-presets">${Object.keys(PRESETS).map((k) => `<button type="button" class="chip" data-preset="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}<button type="button" class="chip" data-preset="clear">Clear all</button></div>
+      <div class="sd-table-wrap"><table class="sd-table">
+        <thead><tr><th>Appliance</th><th>Power (W)</th><th>Qty</th><th>Hours/day</th><th>When used</th><th>Wh/day</th><th></th></tr></thead>
+        <tbody id="sdRows"></tbody></table></div>
+      <button class="btn btn-ghost btn-sm" id="sdAdd" type="button"><i class="fa-solid fa-plus"></i> Add appliance</button>
+      <div class="sd-kpis" id="sdLoadKpi"></div>
+      <div id="sdLoadChart"></div>
+    </section>
+
+    <section class="sd-card" id="sdStep4">
+      <h3><span class="sd-n">4</span> System settings</h3>
+      <div class="sd-grid">
+        <label>System type<select id="sdType"><option value="offgrid">Off-grid (solar + battery)</option><option value="hybrid">Hybrid (solar + battery + grid)</option><option value="ongrid">On-grid (no battery)</option></select></label>
+        <label>Design month<select id="sdMonth"><option value="worst">Worst month (safest, off-grid)</option><option value="avg">Annual average</option></select></label>
+        <label>Panel size (W)<select id="sdPanel"><option>400</option><option>450</option><option selected>550</option><option>600</option><option>650</option></select></label>
+        <label>Battery type<select id="sdBat"><option value="lfp">Lithium (LiFePO4) — 90% usable</option><option value="lead">Lead-acid / gel — 50% usable</option></select></label>
+        <label>Days of backup<select id="sdAut"><option value="1">1 day</option><option value="1.5">1.5 days</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
+        <label>System voltage<select id="sdVolt"><option value="auto">Automatic</option><option value="12">12 V</option><option value="24">24 V</option><option value="48">48 V</option></select></label>
+      </div>
+      <button class="btn btn-primary" id="sdCalc" type="button"><i class="fa-solid fa-calculator"></i> Design my solar system</button>
+    </section>
+  </div>
+  <section class="sd-card sd-out" id="sdOut" hidden></section>`;
+
+  /* ---------- helpers ---------- */
+  const status = (m, bad) => { const p = $("#sdStat"); p.textContent = m; p.classList.toggle("bad", !!bad); };
+  const setLoc = (lat, lon, name) => {
+    S.loc = { lat: +(+lat).toFixed(4), lon: +(+lon).toFixed(4), name: name || `${(+lat).toFixed(3)}, ${(+lon).toFixed(3)}` };
+    $("#sdLoc").innerHTML = `<i class="fa-solid fa-location-dot"></i> <b>${esc(S.loc.name)}</b> <small>(${S.loc.lat}, ${S.loc.lon})</small>`;
+    $("#sdRes").innerHTML = ""; $("#sdGet").disabled = false; S.psh = null; $("#sdSunChart").innerHTML = ""; status("");
+  };
+
+  /* SVG bar chart; opts.line = second series drawn as a line */
+  function chart(vals, labels, o = {}) {
+    const W = 720, H = 260, P = { l: 48, r: 14, t: 18, b: 34 };
+    const all = vals.concat(o.line || []); const max = Math.max(1e-9, ...all) * 1.15;
+    const iw = W - P.l - P.r, ih = H - P.t - P.b, bw = iw / vals.length;
+    const y = (v) => P.t + ih - (v / max) * ih;
+    let g = "";
+    for (let i = 0; i <= 4; i++) { const v = (max / 4) * i, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" class="sd-gl"/><text x="${P.l - 6}" y="${yy + 4}" text-anchor="end" class="sd-ax">${fmt(v, v < 10 ? 1 : 0)}</text>`; }
+    const bars = vals.map((v, i) => `<rect x="${P.l + i * bw + bw * 0.15}" y="${y(v)}" width="${bw * 0.7}" height="${Math.max(0, P.t + ih - y(v))}" rx="3" class="${o.hi && o.hi(i) ? "sd-bar hi" : "sd-bar"}"><title>${esc(labels[i])}: ${fmt(v, 2)} ${esc(o.unit || "")}</title></rect>`).join("");
+    const lab = labels.map((t, i) => (vals.length > 12 && i % 2) ? "" : `<text x="${P.l + i * bw + bw / 2}" y="${H - 12}" text-anchor="middle" class="sd-ax">${esc(t)}</text>`).join("");
+    const line = o.line ? `<polyline class="sd-line" points="${o.line.map((v, i) => `${P.l + i * bw + bw / 2},${y(v)}`).join(" ")}"/>${o.line.map((v, i) => `<circle cx="${P.l + i * bw + bw / 2}" cy="${y(v)}" r="3" class="sd-dot"><title>${esc(labels[i])}: ${fmt(v, 2)}</title></circle>`).join("")}` : "";
+    const leg = o.legend ? `<div class="sd-leg">${o.legend.map(([c, t]) => `<span><i class="${c}"></i>${esc(t)}</span>`).join("")}</div>` : "";
+    return `<figure class="sd-chart"><figcaption>${esc(o.title || "")}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title || "chart")}">${g}${bars}${line}${lab}<text x="12" y="${P.t + ih / 2}" transform="rotate(-90 12 ${P.t + ih / 2})" text-anchor="middle" class="sd-ax">${esc(o.unit || "")}</text></svg>${leg}</figure>`;
+  }
+
+  /* ---------- Step 1: location ---------- */
+  async function search() {
+    const q = $("#sdQ").value.trim(); if (q.length < 2) return;
+    $("#sdRes").innerHTML = `<p class="sd-hint">Searching…</p>`;
+    try {
+      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
+      const d = await r.json();
+      const list = d.results || [];
+      $("#sdRes").innerHTML = list.length ? list.map((x, i) => `<button type="button" data-i="${i}"><i class="fa-solid fa-location-dot"></i> ${esc(x.name)}${x.admin1 ? ", " + esc(x.admin1) : ""} — ${esc(x.country || "")}</button>`).join("") : `<p class="sd-hint">No place found. Try a nearby bigger town or enter coordinates.</p>`;
+      $("#sdRes").onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const x = list[+b.dataset.i]; setLoc(x.latitude, x.longitude, `${x.name}${x.country ? ", " + x.country : ""}`); };
+    } catch (e) { $("#sdRes").innerHTML = `<p class="sd-hint bad">Search is unavailable right now. Please enter coordinates.</p>`; }
+  }
+  $("#sdFind").onclick = search;
+  $("#sdQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); search(); } });
+  $("#sdGps").onclick = () => {
+    if (!navigator.geolocation) return status("Your browser cannot share its location. Search your town instead.", true);
+    $("#sdLoc").textContent = "Getting your location…";
+    navigator.geolocation.getCurrentPosition((p) => setLoc(p.coords.latitude, p.coords.longitude, "My location"),
+      () => { $("#sdLoc").innerHTML = `<i class="fa-solid fa-location-dot"></i> Location permission was refused — search your town instead.`; }, { timeout: 15000 });
+  };
+  $("#sdSetLL").onclick = () => {
+    const la = +$("#sdLat").value, lo = +$("#sdLon").value;
+    if (!$("#sdLat").value || !$("#sdLon").value || Math.abs(la) > 90 || Math.abs(lo) > 180) return alertBox("Enter a latitude between -90 and 90 and a longitude between -180 and 180.");
+    setLoc(la, lo);
+  };
+  function alertBox(m) { $("#sdLoc").innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${esc(m)}`; }
+
+  /* ---------- Step 2: solar data ---------- */
+  async function getSun() {
+    if (!S.loc) return;
+    S.src = root.querySelector('input[name="sdSrc"]:checked').value;
+    $("#sdGet").disabled = true; status("Downloading solar data…");
+    try {
+      let psh;
+      if (S.src === "nasa") {
+        const r = await fetch(`https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=${S.loc.lon}&latitude=${S.loc.lat}&format=JSON`);
+        const d = await r.json();
+        const p = d.properties && d.properties.parameter && d.properties.parameter.ALLSKY_SFC_SW_DWN;
+        if (!p) throw new Error("no data");
+        psh = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"].map((k) => +p[k]);
+        S.srcLabel = "NASA POWER — 22-year climatology (all-sky surface irradiance)";
+      } else {
+        const end = new Date(Date.now() - 6 * 864e5), start = new Date(end.getTime() - 364 * 864e5);
+        const iso = (x) => x.toISOString().slice(0, 10);
+        const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${S.loc.lat}&longitude=${S.loc.lon}&start_date=${iso(start)}&end_date=${iso(end)}&daily=shortwave_radiation_sum&timezone=auto`);
+        const d = await r.json();
+        if (!d.daily) throw new Error("no data");
+        const sum = Array(12).fill(0), cnt = Array(12).fill(0);
+        d.daily.time.forEach((t, i) => { const v = d.daily.shortwave_radiation_sum[i]; if (v == null) return; const m = +t.slice(5, 7) - 1; sum[m] += v / 3.6; cnt[m]++; });
+        psh = sum.map((s, m) => (cnt[m] ? s / cnt[m] : NaN));
+        S.srcLabel = `Open-Meteo — ERA5 reanalysis, ${iso(start)} to ${iso(end)}`;
+      }
+      if (psh.some((v) => !isFinite(v) || v < 0)) throw new Error("incomplete");
+      S.psh = psh;
+      const avg = psh.reduce((a, b) => a + b, 0) / 12, min = Math.min(...psh);
+      status(`Solar data loaded: average ${fmt(avg, 2)} and worst month ${fmt(min, 2)} peak sun hours per day.`);
+      $("#sdSunChart").innerHTML = chart(psh, MONTHS, { title: `Monthly solar resource — ${S.loc.name}`, unit: "kWh/m²/day", hi: (i) => psh[i] === min, legend: [["lg-bar", "Peak sun hours"], ["lg-hi", "Worst month"]] }) + `<p class="sd-src-note">Source: ${esc(S.srcLabel)}.</p>`;
+    } catch (e) { status("Could not download solar data. Check your internet connection or try the other source.", true); }
+    $("#sdGet").disabled = false;
+  }
+  $("#sdGet").onclick = getSun;
+
+  /* ---------- Step 3: loads ---------- */
+  const rowHTML = (l, i) => `<tr data-i="${i}">
+    <td><input type="text" value="${esc(l.n)}" data-k="n" aria-label="Appliance name" /></td>
+    <td><input type="number" min="0" step="1" value="${l.w}" data-k="w" aria-label="Power in watts" /></td>
+    <td><input type="number" min="0" step="1" value="${l.q}" data-k="q" aria-label="Quantity" /></td>
+    <td><input type="number" min="0" max="24" step="0.5" value="${l.h}" data-k="h" aria-label="Hours per day" /></td>
+    <td><select data-k="u" aria-label="When used">${Object.entries(USE).map(([k, v]) => `<option value="${k}"${k === l.u ? " selected" : ""}>${v.t}</option>`).join("")}</select></td>
+    <td class="sd-wh">${fmt(l.w * l.q * l.h, 0)}</td>
+    <td><button type="button" class="sd-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
+  const renderRows = () => { $("#sdRows").innerHTML = S.loads.map(rowHTML).join(""); loadSummary(); };
+
+  /* 24-hour profile: each appliance spreads its daily hours over its time window */
+  function profile() {
+    const prof = Array(24).fill(0);
+    S.loads.forEach((l) => {
+      const hrs = USE[l.u].h, n = Math.min(l.h, 24);
+      if (!n || !l.w || !l.q) return;
+      if (n >= hrs.length) { const f = n / hrs.length; hrs.forEach((h) => { prof[h] += l.w * l.q * Math.min(1, f); }); const extra = n - hrs.length; if (extra > 0) USE.allday.h.filter((h) => !hrs.includes(h)).slice(0, Math.ceil(extra)).forEach((h, k) => { prof[h] += l.w * l.q * Math.min(1, extra - k); }); }
+      else { hrs.slice(0, Math.ceil(n)).forEach((h, k) => { prof[h] += l.w * l.q * Math.min(1, n - k); }); }
+    });
+    return prof;
+  }
+  function loadSummary() {
+    const daily = S.loads.reduce((a, l) => a + l.w * l.q * l.h, 0);
+    const prof = profile(), peak = Math.max(0, ...prof);
+    const connected = S.loads.reduce((a, l) => a + l.w * l.q, 0);
+    const night = prof.reduce((a, v, h) => a + ((h < 7 || h >= 18) ? v : 0), 0);
+    S.calc = { daily, peak, connected, night, prof };
+    $("#sdLoadKpi").innerHTML = `<div><b>${fmt(daily / 1000, 2)} kWh</b><span>energy per day</span></div><div><b>${fmt(peak / 1000, 2)} kW</b><span>peak demand</span></div><div><b>${fmt(connected / 1000, 2)} kW</b><span>total connected load</span></div><div><b>${fmt(daily ? night / daily * 100 : 0, 0)}%</b><span>used at night</span></div>`;
+    $("#sdLoadChart").innerHTML = daily ? chart(prof.map((v) => v / 1000), [...Array(24).keys()].map((h) => String(h).padStart(2, "0") + "h"), { title: "Your 24-hour load profile", unit: "kW", legend: [["lg-bar", "Load demand"]] }) : "";
+  }
+  $("#sdRows").addEventListener("input", (e) => {
+    const tr = e.target.closest("tr"), k = e.target.dataset.k; if (!tr || !k) return;
+    const l = S.loads[+tr.dataset.i]; l[k] = k === "n" || k === "u" ? e.target.value : Math.max(0, +e.target.value || 0);
+    if (k === "h") l.h = Math.min(24, l.h);
+    tr.querySelector(".sd-wh").textContent = fmt(l.w * l.q * l.h, 0); loadSummary();
+  });
+  $("#sdRows").addEventListener("change", (e) => { if (e.target.dataset.k === "u") loadSummary(); });
+  $("#sdRows").addEventListener("click", (e) => { const b = e.target.closest(".sd-del"); if (!b) return; S.loads.splice(+b.closest("tr").dataset.i, 1); renderRows(); });
+  $("#sdAdd").onclick = () => { S.loads.push({ n: "New appliance", w: 100, q: 1, h: 2, u: "day" }); renderRows(); };
+  root.querySelector(".sd-presets").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-preset]"); if (!b) return;
+    S.loads = b.dataset.preset === "clear" ? [] : PRESETS[b.dataset.preset].map(([n, w, q, h, u]) => ({ n, w, q, h, u }));
+    renderRows();
+  });
+  S.loads = PRESETS.home.map(([n, w, q, h, u]) => ({ n, w, q, h, u })); renderRows();
+
+  /* ---------- Step 4: sizing ---------- */
+  const STD_INV = [0.5, 1, 1.5, 2, 3, 3.5, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100];
+  const STD_MPPT = [10, 20, 30, 40, 50, 60, 80, 100, 150, 200, 250];
+  const up = (v, list) => list.find((x) => x >= v) || Math.ceil(v);
+  $("#sdCalc").onclick = () => {
+    const out = $("#sdOut");
+    if (!S.psh) { out.hidden = false; out.innerHTML = `<p class="sd-warn"><i class="fa-solid fa-triangle-exclamation"></i> First choose a location and click <b>Get solar data</b> (steps 1–2).</p>`; out.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const c = S.calc; if (!c || !c.daily) { out.hidden = false; out.innerHTML = `<p class="sd-warn"><i class="fa-solid fa-triangle-exclamation"></i> Add at least one appliance in step 3.</p>`; return; }
+    const type = $("#sdType").value, panelW = +$("#sdPanel").value, bat = $("#sdBat").value, aut = +$("#sdAut").value;
+    const avg = S.psh.reduce((a, b) => a + b, 0) / 12, worst = Math.min(...S.psh);
+    const pshD = $("#sdMonth").value === "worst" ? worst : avg;
+    const PR = type === "ongrid" ? 0.8 : 0.72;            // performance ratio incl. temperature, dust, wiring, battery losses
+    const kWp = c.daily / 1000 / (pshD * PR);
+    const nPan = Math.max(1, Math.ceil(kWp * 1000 / panelW)), arrayW = nPan * panelW;
+    const sysV = $("#sdVolt").value !== "auto" ? +$("#sdVolt").value : (c.daily < 1500 && c.peak < 1200 ? 12 : c.daily < 5000 && c.peak < 3000 ? 24 : 48);
+    const dod = bat === "lfp" ? 0.9 : 0.5, invEff = 0.93;
+    const batE = type === "offgrid" ? c.daily * aut : type === "hybrid" ? c.night * aut : 0;  // Wh to store
+    const batKWh = batE / (dod * invEff) / 1000, batAh = batKWh * 1000 / sysV;
+    const invKW = up(Math.max(c.peak * 1.25, c.connected * 0.6) / 1000, STD_INV);
+    const needA = arrayW / sysV * 1.25;                        // charge current incl. 25% safety margin
+    const nMppt = Math.max(1, Math.ceil(needA / 150));          // split above 150 A into parallel controllers
+    const mpptA = up(needA / nMppt, STD_MPPT);
+    const mpptTxt = (nMppt > 1 ? nMppt + " × " : "") + mpptA + " A";
+    const prodM = S.psh.map((p, m) => arrayW / 1000 * p * PR * DAYS[m]);
+    const demM = DAYS.map((d) => c.daily / 1000 * d);
+    const yearProd = prodM.reduce((a, b) => a + b, 0), yearDem = demM.reduce((a, b) => a + b, 0);
+    /* average-day solar curve (bell shape over 6am–6pm) vs load */
+    const shape = [...Array(24).keys()].map((h) => Math.max(0, Math.sin(Math.PI * (h + 0.5 - 6) / 12))); const st = shape.reduce((a, b) => a + b, 0);
+    const solarDay = shape.map((s) => arrayW / 1000 * avg * PR * s / st);
+    const summary = `${S.loc.name}: ${fmt(c.daily / 1000, 2)} kWh/day load, ${nPan} × ${panelW} W panels (${fmt(arrayW / 1000, 2)} kWp), ${type === "ongrid" ? "no battery" : fmt(batKWh, 1) + " kWh battery"}, ${invKW} kW inverter`;
+    out.hidden = false;
+    out.innerHTML = `
+      <h3><i class="fa-solid fa-solar-panel"></i> Your complete solar system</h3>
+      <p class="sd-hint">${esc(S.loc.name)} · ${type === "offgrid" ? "Off-grid" : type === "hybrid" ? "Hybrid" : "On-grid"} · designed on ${fmt(pshD, 2)} peak sun hours (${$("#sdMonth").value === "worst" ? "worst month" : "annual average"}) · ${esc(S.srcLabel)}</p>
+      <div class="sd-res">
+        <div class="sd-big"><i class="fa-solid fa-solar-panel"></i><b>${fmt(arrayW / 1000, 2)} kWp</b><span>Solar array: <strong>${nPan} × ${panelW} W</strong> panels</span></div>
+        ${type !== "ongrid" ? `<div class="sd-big"><i class="fa-solid fa-car-battery"></i><b>${fmt(batKWh, 1)} kWh</b><span>Battery bank: <strong>${fmt(batAh, 0)} Ah @ ${sysV} V</strong> ${bat === "lfp" ? "LiFePO4" : "lead-acid"}</span></div>` : ""}
+        <div class="sd-big"><i class="fa-solid fa-plug"></i><b>${invKW} kW</b><span>${type === "ongrid" ? "Grid-tied inverter" : type === "hybrid" ? "Hybrid inverter" : "Off-grid inverter"} (pure sine wave)</span></div>
+        ${type !== "ongrid" ? `<div class="sd-big"><i class="fa-solid fa-microchip"></i><b>${mpptTxt}</b><span>MPPT charge controller${nMppt > 1 ? "s" : ""} @ ${sysV} V</span></div>` : ""}
+        <div class="sd-big"><i class="fa-solid fa-bolt"></i><b>${fmt(yearProd, 0)} kWh</b><span>Solar energy per year (${fmt(yearProd / yearDem * 100, 0)}% of your demand)</span></div>
+      </div>
+      ${chart(demM, MONTHS, { title: "Monthly energy: solar production vs your demand", unit: "kWh/month", line: prodM, legend: [["lg-bar", "Your demand"], ["lg-line", "Solar production"]] })}
+      ${chart(c.prof.map((v) => v / 1000), [...Array(24).keys()].map((h) => String(h).padStart(2, "0") + "h"), { title: "Average day: load vs solar generation", unit: "kW", line: solarDay, legend: [["lg-bar", "Load"], ["lg-line", "Solar output"]] })}
+      <h4>Complete bill of components</h4>
+      <ul class="sd-bom">
+        <li><b>Solar panels</b> ${nPan} × ${panelW} W monocrystalline modules (${fmt(arrayW / 1000, 2)} kWp)</li>
+        <li><b>Mounting structure</b> roof or ground racking, angled about ${Math.max(10, Math.round(Math.abs(S.loc.lat)))}° facing the ${S.loc.lat >= 0 ? "south" : "north"}</li>
+        ${type !== "ongrid" ? `<li><b>Charge controller</b> ${mpptTxt} MPPT at ${sysV} V${nMppt > 1 ? ", each on its own PV sub-array" : ""} (or built into a hybrid inverter)</li><li><b>Battery bank</b> ${fmt(batKWh, 1)} kWh — ${fmt(batAh, 0)} Ah at ${sysV} V, ${bat === "lfp" ? "LiFePO4 with BMS" : "deep-cycle lead-acid/gel"}, ${aut} day(s) backup</li>` : ""}
+        <li><b>Inverter</b> ${invKW} kW ${type === "ongrid" ? "grid-tied" : type === "hybrid" ? "hybrid" : "off-grid"} pure sine wave</li>
+        <li><b>DC protection</b> PV string fuses, DC isolator, DC surge protection (SPD)${type !== "ongrid" ? ", battery fuse/breaker" : ""}</li>
+        <li><b>AC protection</b> AC breaker, AC SPD, changeover/ATS ${type === "hybrid" ? "for grid backup" : "if a generator is used"}</li>
+        <li><b>Cables &amp; earthing</b> UV-rated PV cable, battery cables, earth rod and lightning protection</li>
+        <li><b>Monitoring</b> Wi-Fi/GSM inverter monitoring so you can see every kWh</li>
+      </ul>
+      <p class="sd-note"><i class="fa-solid fa-circle-info"></i> Indicative sizing using a performance ratio of ${PR} and ${Math.round(dod * 100)}% usable battery capacity. A professional design also checks shading, roof space, cable voltage drop, string voltages and local regulations.</p>
+      <div class="hero-btns" style="margin:14px 0 0"><a class="btn btn-primary" href="support.html?sector=energy&amp;type=project" data-add="Solar design: ${esc(summary)}" data-go="support.html?sector=energy&amp;type=project"><i class="fa-solid fa-compass-drafting"></i> Get a professional design &amp; quote</a><button type="button" class="btn btn-ghost" id="sdPrint"><i class="fa-solid fa-print"></i> Print / save as PDF</button></div>`;
+    out.querySelector("#sdPrint").onclick = () => window.print();
+    out.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+})();

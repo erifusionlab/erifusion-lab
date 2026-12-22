@@ -54,6 +54,7 @@ window.EF_CONTACT = {
     { href: "index.html", label: "Home", full: "Home", pages: ["home"], mobileOnly: true },
     { href: "energy.html", label: "Energy", full: "Energy &amp; Sustainability", pages: ["energy"] },
     { href: "ai.html", label: "AI for Energy", full: "AI for Energy · AI Tools", pages: ["ai", "ai-tools", "products"] },
+    { href: "solar-designer.html", label: "Solar Designer", full: "Solar system designer (free tool)", pages: ["solar"] },
     { href: "services.html", label: "Design &amp; Consulting", full: "Design &amp; Consultancy services", pages: ["services"] },
     { href: "research.html", label: "Research", full: "Research &amp; Insights", pages: ["research", "tools"] },
     { href: "videos.html", label: "Free Videos", full: "Free videos on YouTube", pages: ["videos"] },
@@ -113,7 +114,7 @@ window.EF_CONTACT = {
         ${SOCIAL.length ? `<p class="foot-follow">Follow Erifusion Lab</p><div class="foot-social">${SOCIAL.map((x) => `<a href="${esc(C[x.k])}" target="_blank" rel="noopener" aria-label="Erifusion Lab on ${x.n}" title="${x.n}"><i class="fa-brands ${x.icon}"></i></a>`).join("")}</div>` : ""}
       </div>
       <div><h5>Watch free</h5><a href="videos.html">All free videos</a><a href="https://www.youtube.com/playlist?list=PLBg2xOsCwLcw" target="_blank" rel="noopener">Solar PV Design Masterclass</a><a href="https://www.youtube.com/playlist?list=PLJzOfM98F_po" target="_blank" rel="noopener">Solar in 60 Seconds (Shorts)</a><a href="https://www.youtube.com/playlist?list=PLTI2sDC9y2rI" target="_blank" rel="noopener">Solar Power Made Simple</a><a href="https://www.youtube.com/playlist?list=PLeRJ8jW7G_Lg" target="_blank" rel="noopener">Electricity Made Simple</a><a href="${esc(C.youtube)}" target="_blank" rel="noopener">YouTube channel</a></div>
-      <div><h5>Explore</h5><a href="energy.html">Energy &amp; sustainability</a><a href="ai.html">AI for energy</a><a href="energy.html#design-lab">Energy design lab</a><a href="energy.html#meter">Virtual energy meter</a><a href="research.html#insights">Articles &amp; insights</a><a href="ai-tools.html">AI tools</a><a href="science.html">Science &amp; engineering</a><a href="innovation-hub.html">Innovation Hub</a></div>
+      <div><h5>Explore</h5><a href="solar-designer.html">Solar system designer</a><a href="energy.html">Energy &amp; sustainability</a><a href="ai.html">AI for energy</a><a href="energy.html#design-lab">Energy design lab</a><a href="energy.html#meter">Virtual energy meter</a><a href="research.html#insights">Articles &amp; insights</a><a href="ai-tools.html">AI tools</a><a href="science.html">Science &amp; engineering</a><a href="innovation-hub.html">Innovation Hub</a></div>
       <div><h5>We design, consult &amp; research</h5><a href="support.html?sector=energy&amp;type=project">Energy system design</a><a href="energy.html#services">Energy consultancy</a><a href="research.html#services">Energy research &amp; data</a><a href="ai.html#services">AI for energy</a><a href="support.html?type=project">Energy audits</a><a href="support.html">Technical support</a></div>
       <div><h5>Company</h5><a href="index.html">Home</a><a href="about.html">About us</a><a href="about.html#faq">FAQ</a><a href="services.html">All services</a><a href="tools.html">Software &amp; tools</a><a href="support.html">Contact</a></div>
     </div>
