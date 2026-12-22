@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.flutterwave.com https://*.flutterwave.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.flutterwave.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://formsubmit.co https://*.flutterwave.com https://*.f4b-flutterwave.com https://challenges.cloudflare.com; frame-src https://*.flutterwave.com https://*.f4b-flutterwave.com https://formsubmit.co https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support & Quotes | Erifusion Lab (EF)</title>
+  <meta name="description" content="Request remote technical support, repairs, on-site visits, product demos, training or a project quote from Erifusion Lab (EF)." />
+  <meta name="theme-color" content="#f1f3f6" />
+  <meta property="og:title" content="Support & Quotes — Erifusion Lab (EF)" />
+  <meta property="og:description" content="Request remote technical support, repairs, on-site visits, product demos, training or a project quote from Erifusion Lab (EF)." />
+  <meta property="og:image" content="assets/img/logo-og.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/compact.css" />
+  <link rel="stylesheet" href="css/sectors.css" />
+</head>
+<body data-page="support">
+<main>
+  <section class="page-hero" data-circuit="page">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i>/</i><span>Support</span></nav>
+      <h1>How can we <span class="grad">help?</span></h1>
+      <p class="lead">Energy, AI &amp; technology, science &amp; engineering, courses or research — choose your area, tell us what you need and the right specialist will respond.</p>
+      <div class="contact-strip">
+        <a class="cs-card" href="mailto:erifusionlab@gmail.com"><i class="fa-solid fa-envelope"></i><div><b>Email us</b><span>erifusionlab@gmail.com</span></div></a>
+        <a class="cs-card" href="https://whatsapp.com/channel/0029VbE5sNEGpLHPON29pQ1I" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><div><b>Follow our WhatsApp channel</b><span>Free kits, tips &amp; updates</span></div></a>
+        <button type="button" class="cs-card" data-open-chat><i class="fa-solid fa-comments"></i><div><b>Chat with EF-Lab</b><span>Instant answers, any time</span></div></button>
+        <a class="cs-card" href="#supportForm"><i class="fa-solid fa-headset"></i><div><b>Remote support</b><span>Phone, video or remote monitoring</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container support-grid">
+      <form class="card wizard" id="supportForm" novalidate>
+        <ol class="stepper">
+          <li data-s="1" class="on"><span>1</span>Request</li><li data-s="2"><span>2</span>Details</li><li data-s="3"><span>3</span>Contact</li><li data-s="4"><span>4</span>Review</li>
+        </ol>
+        <div class="wz-bar"><i id="wzBar"></i></div>
+        <div id="wzMain">
+          <!-- STEP 1: what do you need -->
+          <div class="wz-step" data-step="1">
+            <div><h3>What do you need?</h3><p class="wz-sub">Start with the sector — each answer narrows the next.</p></div>
+            <div class="fgrid">
+              <label class="full">Sector *<select id="s-sector"></select><small class="hint" id="sectorHint"></small></label>
+              <label class="full" id="f-type" hidden>Request type *<select id="s-type"></select><small class="hint" id="typeHint"></small></label>
+              <label id="f-area" hidden>System / area *<select id="s-area"></select></label>
+              <label id="f-equip" hidden>Equipment *<select id="s-equip"></select></label>
+              <label id="f-group" hidden>Service area *<select id="s-group"></select></label>
+              <label id="f-service" hidden>Service *<select id="s-service"></select></label>
+              <label id="f-product" hidden>Product *<select id="s-product"></select></label>
+              <label id="f-track" hidden>Training track<select id="s-track"></select></label>
+              <label id="f-course" hidden>Course *<select id="s-course"></select></label>
+              <label id="f-field" hidden>Field of research *<select id="s-field"></select></label>
+              <label id="f-encfg" hidden>System configuration *<select id="s-encfg"></select><small class="hint" id="cfgHint"></small></label>
+              <label id="f-purpose" hidden>Which energy system is it for? *<select id="s-purpose"></select></label>
+              <label id="f-study" hidden>Type of study *<select id="s-study"></select></label>
+              <label id="f-topic" hidden>Topic *<select id="s-topic"></select></label>
+              <label class="other-wrap" id="f-other" hidden>Please specify<input type="text" id="s-other" maxlength="120" placeholder="Tell us what it is" /></label>
+            </div>
+          </div>
+
+          <!-- STEP 2: details -->
+          <div class="wz-step" data-step="2" hidden>
+            <div><h3>Details</h3><p class="wz-sub" id="detailSub">A few quick choices help us respond faster.</p></div>
+            <div class="alert" id="safety" hidden><i class="fa-solid fa-triangle-exclamation"></i><span id="safetyText"></span></div>
+            <div class="fgrid">
+              <!-- energy project details -->
+              <label class="g-en" hidden>Main technology<select id="s-entech"></select></label>
+              <label class="g-en" hidden>Site type<select id="s-ensite"></select></label>
+              <label class="g-en" hidden>Grid availability<select id="s-engrid"></select></label>
+              <label class="g-en" hidden>Electrical supply<select id="s-enphase"></select></label>
+              <label class="g-en g-enbatt" hidden>Battery preference<select id="s-enbatt"></select></label>
+              <label class="g-en" hidden>Inverter preference<select id="s-eninv"></select></label>
+              <label class="g-en" hidden>Scope of work<select id="s-enscope"></select></label>
+              <label class="g-en" hidden>Current energy use<input type="text" id="s-enuse" maxlength="80" placeholder="e.g. 450 kWh/month or UGX 300,000/month" /></label>
+              <label class="g-en full" hidden><span id="enResLabel">Site details</span><input type="text" id="s-enres" maxlength="160" /></label>
+              <div class="field full g-en" hidden><span>Equipment needed <small>(tick all that apply)</small></span><div class="checks" id="c-enequip"></div></div>
+              <!-- AI & ML project details (ids kept from the former web form) -->
+              <label class="g-web" hidden>What do you want AI to do?<select id="s-webkind"></select></label>
+              <label class="g-web" hidden>Data you have<select id="s-webstyle"></select></label>
+              <label class="g-web" hidden>How much history?<select id="s-webpages"></select></label>
+              <label class="g-web" hidden>Deliver results as<select id="s-webdomain"></select></label>
+              <label class="g-web" hidden>Number of sites<select id="s-webbrand"></select></label>
+              <label class="g-web" hidden>After delivery<select id="s-webmanage"></select></label>
+              <div class="field full g-web" hidden><span>Features you need <small>(tick all that apply)</small></span><div class="checks" id="c-webfeat"></div></div>
+              <label class="g-weburl full" hidden>Monitoring portal or system link <small>(if any)</small><input type="url" id="s-weburl" maxlength="200" placeholder="https://" /></label>
+              <label class="g-fix" hidden>Problem *<select id="s-issue"></select></label>
+              <label class="g-fix" hidden>Brand<select id="s-brand"></select></label>
+              <label class="g-fix" hidden><span>Model <small>(optional)</small></span><input type="text" id="s-model" maxlength="80" placeholder="e.g. SPF 5000 ES" /></label>
+              <label class="g-fix" hidden>When did it start?<select id="s-since"><option value="">Select…</option><option>Today</option><option>In the last few days</option><option>More than a week ago</option><option>It comes and goes</option><option>Not a fault — new work</option></select></label>
+              <label class="g-fix" hidden>Urgency<select id="s-priority"><option>Low — when convenient</option><option selected>Normal</option><option>High — affecting work</option><option>Critical — system down</option></select><small class="hint" id="prioHint"></small></label>
+              <label class="g-remote" hidden>Remote connection<select id="s-remote"><option value="">Select…</option><option>AnyDesk / TeamViewer</option><option>Video call (Zoom / Google Meet)</option><option>Phone call</option><option>Not sure — please advise</option></select></label>
+              <label class="g-size" hidden><span id="sizeLabel">Project size</span><select id="s-size"></select></label>
+              <label class="g-stage" hidden>Current stage<select id="s-stage"><option value="">Select…</option><option>Proposal / planning</option><option>Data collection</option><option>Data analysis</option><option>Writing / reporting</option><option>Review / revision</option></select></label>
+              <label class="g-stage" hidden>Data available<select id="s-data"><option value="">Select…</option><option>No data yet</option><option>Raw data available</option><option>Cleaned data available</option><option>Partial analysis done</option></select></label>
+              <label class="g-stage" hidden>Your level<select id="s-rslevel"></select></label>
+              <label class="g-stage" hidden>Model development needed?<select id="s-rsmodel"></select></label>
+              <label class="g-stage" hidden>How soon do you need it?<select id="s-rsdeadline"></select></label>
+              <label class="g-stage" hidden>Preferred software<select id="s-soft"><option>No preference</option><option>SPSS</option><option>Stata</option><option>R</option><option>Python</option><option>MATLAB</option><option>Excel</option><option>NVivo</option><option>HOMER / PVsyst</option></select></label>
+              <label class="g-budget" hidden>Budget range<select id="s-budget"><option value="">Prefer not to say</option><option>Under $500</option><option>$500 – $2,000</option><option>$2,000 – $10,000</option><option>$10,000 – $50,000</option><option>Over $50,000</option></select></label>
+              <label class="g-budget" hidden>Timeline / deadline<select id="s-timeline"><option value="">Flexible</option><option>Urgent — under 2 weeks</option><option>Within 1 month</option><option>1 – 3 months</option><option>3+ months</option></select></label>
+              <label class="g-train" hidden>Participants<select id="s-people"><option>1 person</option><option>2 – 5</option><option>6 – 15</option><option>16 – 30</option><option>More than 30</option></select></label>
+              <label class="g-train" hidden>Training mode<select id="s-mode"><option>No preference</option><option>Online</option><option>In-person</option><option>On-site at our organisation</option></select></label>
+              <label class="g-train" hidden>Your level<select id="s-aclevel"></select></label>
+              <label class="g-train" hidden>Training for<select id="s-acfor"></select></label>
+              <label class="g-train" hidden>Certificate needed?<select id="s-accert"></select></label>
+              <label class="g-train" hidden>Preferred start<select id="s-start"><option>As soon as possible</option><option>Within 1 month</option><option>1 – 3 months</option><option>Flexible</option></select></label>
+              <label class="g-demo" hidden>Attendees<select id="s-attend"><option>Just me</option><option>2 – 3 people</option><option>4 – 10 people</option><option>More than 10</option></select></label>
+              <label class="g-date" hidden>Preferred date &amp; time<input type="datetime-local" id="s-date" /></label>
+              <label class="g-loc" hidden>Country<select id="s-country"><option value="">Select…</option><option>Uganda</option><option>Kenya</option><option>Tanzania</option><option>Rwanda</option><option>Burundi</option><option>South Sudan</option><option>DR Congo</option><option>Ethiopia</option><option>Other country</option></select></label>
+              <label class="g-loc" hidden>Town / site<input type="text" id="s-location" maxlength="100" placeholder="Town, district or site name" /></label>
+              <label class="full">Subject *<input type="text" id="s-subject" maxlength="120" /><small class="hint">Filled in from your choices — edit if you like.</small></label>
+              <label class="full">Describe what you need *<textarea id="s-desc" rows="5" maxlength="3000"></textarea><span class="char" id="descCount">0 / 3000</span></label>
+              <div class="field full">
+                <span>Photos &amp; files <small>(optional — up to 5 images or PDFs, 10 MB total)</small></span>
+                <label class="drop" id="drop" for="s-upload">
+                  <input type="file" id="s-upload" accept="image/*,application/pdf" multiple hidden />
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <b>Drag photos here or <u>browse</u></b>
+                  <small>Equipment labels, error screens, damage, site photos or documents. Large photos are resized automatically.</small>
+                </label>
+                <div class="thumbs" id="thumbs"></div>
+              </div>
+              <div class="field full"><span>Items added from other pages</span><div class="wz-cart" id="wzCart"></div></div>
+            </div>
+            <div class="tip" id="tip" hidden><i class="fa-solid fa-lightbulb"></i><span id="tipText"></span></div>
+          </div>
+
+          <!-- STEP 3: contact -->
+          <div class="wz-step" data-step="3" hidden>
+            <div><h3>Your contact details</h3><p class="wz-sub">We'll reply using your preferred method.</p></div>
+            <div class="fgrid">
+              <label>Full name *<input type="text" id="s-name" maxlength="80" autocomplete="name" /></label>
+              <label>Email *<input type="email" id="s-email" maxlength="120" autocomplete="email" /></label>
+              <label>Phone<input type="tel" id="s-phone" maxlength="30" autocomplete="tel" placeholder="+256 …" /></label>
+              <label>Company / organisation<input type="text" id="s-org" maxlength="100" autocomplete="organization" /></label>
+              <label>I am a<select id="s-client"><option>Individual</option><option>Student / researcher</option><option>Small business</option><option>Company</option><option>NGO / development partner</option><option>School / university</option><option>Hospital / clinic</option><option>Energy company / utility</option><option>Mini-grid operator</option><option>Government agency</option></select></label>
+              <label>Preferred contact<select id="s-contact"><option>Email</option><option>Phone call</option></select></label>
+              <label>Best time to reach you<select id="s-time"><option>Any time</option><option>Morning (8am – 12pm)</option><option>Afternoon (12pm – 5pm)</option><option>Evening (5pm – 8pm)</option></select></label>
+              <label>How did you hear about us?<select id="s-source"><option value="">Select…</option><option>Google search</option><option>Social media (TikTok, Instagram, Facebook, YouTube)</option><option>WhatsApp channel</option><option>Friend / referral</option><option>Event or training</option><option>Returning client</option><option>Other</option></select></label>
+              <label class="consent full"><input type="checkbox" id="s-consent" /> I agree that Erifusion Lab may contact me about this request.</label>
+            </div>
+            <input type="text" id="s-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </div>
+
+          <!-- STEP 4: review -->
+          <div class="wz-step" data-step="4" hidden>
+            <div><h3>Review &amp; submit</h3><p class="wz-sub">Check everything looks right. Click a step above to edit.</p></div>
+            <dl class="review" id="review"></dl>
+          </div>
+
+          <p class="form-err" id="wzErr" role="alert"></p>
+          <div class="wz-nav">
+            <button type="button" class="btn btn-ghost" id="wzBack" hidden><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-primary spacer" id="wzNext">Continue <i class="fa-solid fa-arrow-right"></i></button>
+            <button type="submit" class="btn btn-primary spacer" id="wzSubmit" hidden><i class="fa-solid fa-paper-plane"></i> Submit request</button>
+          </div>
+        </div>
+        <div class="wz-done" id="wzDone" hidden></div>
+      </form>
+
+      <aside class="side">
+        <div class="card summary">
+          <h4><i class="fa-solid fa-clipboard-list"></i> Your request</h4>
+          <dl id="liveSummary"><p class="sum-empty">Your choices will appear here.</p></dl>
+          <p class="sum-route" id="route" hidden></p>
+        </div>
+        <div class="card">
+          <h4><i class="fa-solid fa-route"></i> What happens next</h4>
+          <ol class="how">
+            <li><div><b>We review</b>Your request reaches our engineers by email.</div></li>
+            <li><div><b>We contact you</b>To clarify details or start remote diagnosis.</div></li>
+            <li><div><b>We resolve or quote</b>Fix remotely, book a visit, or send a clear quote.</div></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section alt" id="support-hub">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Technical support</p><h2>Support across <span class="grad">every department.</span></h2></div>
+      <div class="sup-grid" data-support-hub></div>
+    </div>
+  </section>
+  <div style="height:30px"></div>
+</main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/academy-config.js" defer></script>
+  <script src="js/hub.js" defer></script>
+  <script src="js/lab.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/sectors.js" defer></script>
+  <script src="js/support.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

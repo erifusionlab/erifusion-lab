@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.flutterwave.com https://*.flutterwave.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.flutterwave.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://formsubmit.co https://*.flutterwave.com https://*.f4b-flutterwave.com https://challenges.cloudflare.com; frame-src https://*.flutterwave.com https://*.f4b-flutterwave.com https://formsubmit.co https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tools & Software | Erifusion Lab (EF)</title>
+  <meta name="description" content="70 energy engineering, energy data and AI tools we work with — HOMER Pro, PVsyst, ETAP, PowerFactory, MATLAB, Power BI, Python and more — plus a free solar estimator and analytics demo." />
+  <meta name="theme-color" content="#f1f3f6" />
+  <meta property="og:title" content="Tools & Software — Erifusion Lab (EF)" />
+  <meta property="og:description" content="70 energy engineering, energy data and AI tools we work with — HOMER Pro, PVsyst, ETAP, PowerFactory, MATLAB, Power BI, Python and more — plus a free solar estimator and analytics demo." />
+  <meta property="og:image" content="assets/img/logo-og.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/compact.css" />
+</head>
+<body data-page="tools">
+<main>
+  <section class="page-hero" data-circuit="page">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i>/</i><a href="energy.html">Energy</a><i>/</i><span>Tools</span></nav>
+      <h1>Tools &amp; <span class="grad">software</span></h1>
+      <p class="lead">The energy engineering, data and AI software we work with — plus free tools to size a solar system and explore your energy data.</p>
+      <div class="subnav"><a href="#software"><i class="fa-solid fa-layer-group"></i> Software we support</a><a href="#solar-calc"><i class="fa-solid fa-solar-panel"></i> Solar estimator</a><a href="#analytics"><i class="fa-solid fa-chart-line"></i> Analytics demo</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="software">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Software we support</p><h2>Industry tools. <span class="grad">Expert hands.</span></h2><p>We design projects, run the simulations, write the technical reports and support you remotely — every tool explained in one line.</p></div>
+      <div class="sw-support reveal">
+        <div><i class="fa-solid fa-headset"></i><b>Remote support</b><span>Screen-share help, any time zone</span></div>
+        <div><i class="fa-solid fa-diagram-project"></i><b>Project design</b><span>Models, simulations &amp; drawings built for you</span></div>
+        <div><i class="fa-solid fa-file-lines"></i><b>Technical reports</b><span>Feasibility, design &amp; yield reports</span></div>
+        <div><i class="fa-solid fa-chalkboard-user"></i><b>Training &amp; review</b><span>Hands-on courses &amp; independent checks</span></div>
+      </div>
+      <div class="sw-controls reveal">
+        <div class="sw-filters" id="swFilters" role="tablist"></div>
+        <label class="sw-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="swSearch" placeholder="Search: HOMER, ETAP, Power BI…" aria-label="Search software" /></label>
+      </div>
+      <p class="sw-count" id="swCount" aria-live="polite"></p>
+      <div class="sw-grid" id="swGrid"></div>
+      <div class="center"><button type="button" class="btn btn-ghost sw-more" id="swMore" hidden></button></div>
+      <p class="note center">Software names are trademarks of their owners. EF provides services using these tools and is not affiliated with their vendors.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="solar-calc">
+    <div class="container">
+      <div class="calc reveal">
+        <div class="calc-head">
+          <div><p class="eyebrow">Free tool</p><h3>Solar system estimator</h3><p>An indicative size in seconds. To know your electricity bill and size the battery, inverter and MPPT, open the full <a class="link" href="energy.html#design-lab">Energy Design Lab</a>.</p></div>
+          <div class="presets" id="presets" role="group" aria-label="Load presets">
+            <button type="button" data-kwh="6" data-peak="2">Home</button><button type="button" data-kwh="18" data-peak="5">Shop / office</button>
+            <button type="button" data-kwh="45" data-peak="12">Clinic</button><button type="button" data-kwh="80" data-peak="20">School</button><button type="button" data-kwh="250" data-peak="60">Factory</button>
+          </div>
+        </div>
+        <div class="calc-body">
+          <form class="calc-form" id="calcForm">
+            <label>Daily energy use <span><output id="o-kwh">18</output> kWh/day</span><input type="range" id="c-kwh" min="1" max="500" step="1" value="18" /></label>
+            <label>Peak load <span><output id="o-peak">5</output> kW</span><input type="range" id="c-peak" min="0.5" max="150" step="0.5" value="5" /></label>
+            <label>Peak sun hours <span><output id="o-psh">5.2</output> h/day</span><input type="range" id="c-psh" min="3" max="7" step="0.1" value="5.2" /></label>
+            <div class="row2">
+              <label>System type<select id="c-type"><option value="hybrid">Hybrid (solar + battery + grid)</option><option value="offgrid">Off-grid (solar + battery)</option><option value="grid">Grid-tied (no battery)</option></select></label>
+              <label>Panel size<select id="c-wp"><option value="450">450 Wp</option><option value="550" selected>550 Wp</option><option value="620">620 Wp</option></select></label>
+            </div>
+            <label id="autoWrap">Days of autonomy <span><output id="o-auto">1</output> day(s)</span><input type="range" id="c-auto" min="0.5" max="3" step="0.5" value="1" /></label>
+          </form>
+          <div class="calc-out" aria-live="polite">
+            <div class="kpi"><span>PV array</span><b id="r-kwp">–</b><small id="r-panels">–</small></div>
+            <div class="kpi"><span>Battery bank</span><b id="r-batt">–</b><small id="r-battu">–</small></div>
+            <div class="kpi"><span>Inverter</span><b id="r-inv">–</b><small>continuous rating</small></div>
+            <div class="kpi"><span>Annual solar energy</span><b id="r-yield">–</b><small id="r-co2">–</small></div>
+            <p class="note">Assumes 75% performance ratio, LiFePO₄ at 80% usable depth, inverter at 125% of peak load. Indicative only.</p>
+            <button type="button" class="btn btn-primary btn-block" id="calcSend"><i class="fa-solid fa-paper-plane"></i> Request a detailed design</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="analytics">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Data lab</p><h2>See your data <span class="grad">in seconds.</span></h2><p>Explore sample energy data — or upload your own CSV.</p></div>
+      <div class="demo reveal">
+        <div class="demo-head">
+          <div><h3><i class="fa-solid fa-chart-line"></i> Live analytics demo</h3><p id="demoCaption">Sample data for a small solar-plus-grid site.</p></div>
+          <div class="demo-controls">
+            <label>Metric <select id="demoMetric"></select></label>
+            <label class="toggle"><input type="checkbox" id="demoForecast" checked /> <span>6-month forecast</span></label>
+            <label class="btn btn-ghost btn-sm upload"><i class="fa-solid fa-file-csv"></i> Upload CSV<input type="file" id="demoFile" accept=".csv,text/csv" hidden /></label>
+            <button type="button" class="btn btn-ghost btn-sm" id="demoTableBtn" aria-pressed="false"><i class="fa-solid fa-table"></i> Table</button>
+          </div>
+        </div>
+        <div class="demo-kpis" id="demoKpis"></div>
+        <div class="demo-legend" id="demoLegend"></div>
+        <div class="chart-wrap" id="chartWrap"><canvas id="demoChart" role="img" aria-label="Line chart of the selected metric with forecast"></canvas></div>
+        <div class="table-wrap" id="demoTable" hidden></div>
+        <p class="note"><i class="fa-solid fa-lock"></i> Your file stays in your browser — nothing is uploaded. Forecast is a simple linear trend.</p>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="container cta-inner reveal">
+      <div><h2>Need a study or model built?</h2><p>We run HOMER, PVsyst, ETAP, MATLAB and more for you.</p></div>
+      <a href="support.html?type=project" class="btn btn-dark">Request a study <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+  <div style="height:90px"></div>
+</main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/academy-config.js" defer></script>
+  <script src="js/hub.js" defer></script>
+  <script src="js/lab.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

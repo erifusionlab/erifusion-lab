@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.flutterwave.com https://*.flutterwave.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.flutterwave.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://formsubmit.co https://*.flutterwave.com https://*.f4b-flutterwave.com https://challenges.cloudflare.com; frame-src https://*.flutterwave.com https://*.f4b-flutterwave.com https://formsubmit.co https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erifusion Lab (EF) | Energy Design, Consultancy, Research &amp; AI for Energy</title>
+  <meta name="description" content="Erifusion Lab designs energy systems, provides energy consultancy and research, and applies AI to energy. Free energy video lessons on YouTube." />
+  <meta name="theme-color" content="#f1f3f6" />
+  <meta property="og:title" content="Erifusion Lab (EF) — Fusing Technology. Transforming Today." />
+  <meta property="og:description" content="Energy design, consultancy and research — and how AI can make energy smarter. Free lessons on YouTube." />
+  <meta property="og:image" content="assets/img/logo-og.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Erifusion Lab (EF)", "slogan": "Fusing Technology. Transforming Today.",
+    "email": "erifusionlab@gmail.com",
+    "sameAs": ["https://www.facebook.com/share/19wJ7wpFrc/", "https://whatsapp.com/channel/0029VbE5sNEGpLHPON29pQ1I", "https://www.tiktok.com/@erifusion.lab", "https://www.youtube.com/@erifusionlab", "https://www.instagram.com/erifusion_lab/"], "description": "Energy system design, energy consultancy, energy research and AI for energy. Free energy lessons on YouTube." }
+  </script>
+  <link rel="stylesheet" href="css/compact.css" />
+  <link rel="stylesheet" href="css/sectors.css" />
+  <link rel="stylesheet" href="css/hub.css" />
+</head>
+<body data-page="home">
+<main>
+  <!-- 1. HERO (existing background kept) -->
+  <section class="mk-hero" data-circuit="market">
+    <div class="container mk-hero-grid">
+      <div class="mk-intro">
+        <p class="mk-kicker"><span class="dot"></span> Energy · AI for Energy · Design · Consultancy · Research</p>
+        <h1>Smarter energy, <span class="grad">powered by AI.</span></h1>
+        <p class="mk-lead">Erifusion Lab designs energy systems, gives independent energy consultancy and carries out energy research — and shows how artificial intelligence can make power cheaper, cleaner and more reliable. Learn with us for free on YouTube.</p>
+        <div class="hero-btns">
+          <a href="services.html" class="btn btn-primary"><i class="fa-solid fa-compass-drafting"></i> Design &amp; consultancy</a>
+          <a href="videos.html" class="btn btn-dark"><i class="fa-brands fa-youtube"></i> Watch free videos</a>
+          <a href="support.html?type=general" class="btn btn-ghost"><i class="fa-solid fa-envelope"></i> Talk to us</a>
+        </div>
+        <form class="mk-search" id="mkSearch" role="search" autocomplete="off">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="mkQuery" placeholder="Search energy services, AI tools &amp; articles…" aria-label="Search services, tools and articles" aria-controls="mkResults" aria-expanded="false" />
+          <button type="submit" class="btn btn-primary">Search</button>
+          <div class="mk-results" id="mkResults" role="listbox" hidden></div>
+        </form>
+        <div class="mk-popular">
+          <span>Popular:</span>
+          <button type="button" data-q="Solar">Solar</button>
+          <button type="button" data-q="Battery">Batteries</button>
+          <button type="button" data-q="Forecast">AI forecasting</button>
+          <button type="button" data-q="Audit">Energy audits</button>
+          <button type="button" data-q="Mini-grid">Mini-grids</button>
+        </div>
+      </div>
+
+      <div class="promo" id="promo" aria-roledescription="carousel" aria-label="Featured">
+        <div class="promo-track" id="promoTrack"></div>
+        <div class="promo-ctrl">
+          <button type="button" class="promo-arrow" id="promoPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="promo-dots" id="promoDots" role="tablist"></div>
+          <button type="button" class="promo-arrow" id="promoNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <ul class="mk-trust">
+        <li><i class="fa-solid fa-compass-drafting"></i><div><b>We design</b><span>Solar, storage, mini-grids &amp; e-mobility</span></div></li>
+        <li><i class="fa-solid fa-handshake"></i><div><b>We consult</b><span>Independent, practical advice</span></div></li>
+        <li><i class="fa-solid fa-flask"></i><div><b>We research</b><span>Feasibility, data &amp; energy models</span></div></li>
+        <li><i class="fa-brands fa-youtube"></i><div><b>Free videos</b><span>Learn energy on YouTube</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. WHAT WE DO -->
+  <section class="section mk-sec" id="what-we-do">
+    <div class="container">
+      <div class="mk-head mk-head-center reveal"><div><p class="eyebrow">What we do</p><h2>We design, consult and research — energy first.</h2></div></div>
+      <div class="wwd-grid">
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-compass-drafting"></i></span><h3>Energy system design</h3>
+          <p>Complete, buildable designs with calculations, drawings and a bill of materials.</p>
+          <ul><li>Solar PV &amp; hybrid systems</li><li>Battery storage &amp; backup</li><li>Mini-grids &amp; institutions</li><li>EV charging &amp; battery swap</li></ul>
+          <a href="support.html?sector=energy&amp;type=project">Request a design <i class="fa-solid fa-arrow-right"></i></a></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-handshake"></i></span><h3>Energy consultancy</h3>
+          <p>Independent advice so you buy the right system at the right price — and it keeps working.</p>
+          <ul><li>Energy audits &amp; savings</li><li>Quote &amp; design reviews</li><li>Supplier &amp; equipment choice</li><li>Clean cooking &amp; efficiency</li></ul>
+          <a href="support.html?sector=energy&amp;type=general">Book a consultation <i class="fa-solid fa-arrow-right"></i></a></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-flask"></i></span><h3>Energy research</h3>
+          <p>Evidence you can act on: studies, models and data analysis with clear reports.</p>
+          <ul><li>Feasibility &amp; techno-economics</li><li>Solar resource &amp; load studies</li><li>Energy access &amp; policy research</li><li>Data collection &amp; analysis</li></ul>
+          <a href="research.html">Our research <i class="fa-solid fa-arrow-right"></i></a></article>
+        <article class="wwd"><span class="wwd-ico"><i class="fa-solid fa-brain"></i></span><h3>AI for energy</h3>
+          <p>Using artificial intelligence to predict, monitor and optimise energy systems.</p>
+          <ul><li>Demand &amp; solar forecasting</li><li>Predictive maintenance</li><li>Smart monitoring &amp; alerts</li><li>Energy data dashboards</li></ul>
+          <a href="ai.html">AI in energy <i class="fa-solid fa-arrow-right"></i></a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FREE VIDEOS ON YOUTUBE -->
+  <section class="section alt mk-sec" id="free-videos">
+    <div class="container">
+      <div class="mk-head reveal"><div><p class="eyebrow">Learn free on YouTube</p><h2>Free energy lessons — no sign-up, no payment.</h2></div><a href="videos.html" class="mk-link">All free videos <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div data-yt-free></div>
+      <h3 class="sub-h" style="margin:0 0 12px">New: Solar PV Design Masterclass — one lesson every day</h3>
+      <div class="vl-list" data-yt-lessons></div>
+      <div class="vp-grid" data-yt-playlists="3"></div>
+    </div>
+  </section>
+
+  <!-- 4. AI FOR ENERGY -->
+  <section class="section mk-sec" id="ai-energy">
+    <div class="container">
+      <div class="acad reveal">
+        <div>
+          <p class="eyebrow">AI for energy</p>
+          <h2>How AI makes energy systems smarter.</h2>
+          <p>Every solar system, mini-grid and meter produces data. We use artificial intelligence to turn that data into decisions — so systems are sized right, failures are caught early and less energy is wasted.</p>
+          <div class="hero-btns" style="margin:0"><a class="btn btn-primary" href="ai.html"><i class="fa-solid fa-brain"></i> Explore AI for energy</a><a class="btn btn-ghost" href="support.html?sector=ai&amp;type=demo">Book a demo</a></div>
+        </div>
+        <ul class="acad-steps">
+          <li><i class="fa-solid fa-chart-line"></i><div><b>Forecast demand &amp; solar output</b>Plan generation and storage hour by hour, and cut diesel use.</div></li>
+          <li><i class="fa-solid fa-stethoscope"></i><div><b>Predictive maintenance</b>Spot failing inverters, batteries and pumps before they break.</div></li>
+          <li><i class="fa-solid fa-gauge-high"></i><div><b>Smart monitoring</b>Live data, automatic alerts and monthly performance reports.</div></li>
+          <li><i class="fa-solid fa-sliders"></i><div><b>Optimised design</b>AI-assisted sizing and simulation for better, cheaper systems.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ARTICLES & DISCOVERIES -->
+  <section class="section mk-sec" id="insights">
+    <div class="container">
+      <div class="mk-head reveal"><div><p class="eyebrow">Latest articles &amp; discoveries</p><h2>Learn something new this week.</h2></div><a href="research.html#insights" class="mk-link">Research &amp; insights <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="card-grid" data-articles="3"></div>
+      <h3 class="sub-h" style="margin:30px 0 12px">Science &amp; technology milestones</h3>
+      <ul class="disc" data-discoveries="5"></ul>
+    </div>
+  </section>
+
+  <!-- 6. COMMUNITY -->
+  <section class="section alt mk-sec" id="community">
+    <div class="container">
+      <div class="mk-head reveal"><div><p class="eyebrow">Follow &amp; connect</p><h2>Join us on every platform.</h2></div><a href="videos.html" class="mk-link">Free videos <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="engage">
+        <div data-qotw></div>
+        <div class="news-box">
+          <p class="eyebrow">Weekly Technology Digest</p>
+          <h3>Energy and AI for energy — every week.</h3>
+          <p>One short email: the newest free videos, energy insights and how AI is changing energy. No spam; unsubscribe any time.</p>
+          <form class="news-form" data-mailform="Newsletter subscription" data-ok="Subscribed — thank you! Watch your inbox.">
+            <div class="row2"><input type="text" name="Name" placeholder="Your name" autocomplete="name" aria-label="Your name" /><input type="email" name="Email" placeholder="Email address" autocomplete="email" required aria-label="Email address" /></div>
+            <div class="checks"><span>Interests:</span><label><input type="checkbox" name="Energy" value="yes" checked /> Energy</label><label><input type="checkbox" name="AI for Energy" value="yes" checked /> AI for energy</label><label><input type="checkbox" name="Research" value="yes" checked /> Research</label></div>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-envelope"></i> Subscribe</button>
+            <p class="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+      <div class="soc-band">
+        <div><p class="eyebrow">Official channels</p><h3>YouTube, Facebook, Instagram, TikTok &amp; WhatsApp</h3><p>Free lessons, daily energy tips, Shorts and updates — follow us where you are.</p></div>
+        <div class="soc-row" data-social></div>
+      </div>
+      <div class="feat-list" style="margin-top:18px">
+        <div class="feat"><i class="fa-solid fa-compass-drafting"></i><b>Request a design</b><span>Solar, storage, mini-grid or EV charging — designed for your site.</span><a href="support.html?sector=energy&amp;type=project">Start a design <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="feat"><i class="fa-solid fa-handshake"></i><b>Book a consultation</b><span>Independent advice before you buy, build or expand.</span><a href="support.html?sector=energy&amp;type=general">Book now <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="feat"><i class="fa-solid fa-flask"></i><b>Commission research</b><span>Feasibility studies, energy models and data analysis.</span><a href="support.html?type=research">Get a proposal <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="feat"><i class="fa-solid fa-handshake-angle"></i><b>Partner with us</b><span>NGOs, institutions and companies: let's work on energy access together.</span><a href="support.html?type=general">Talk to us <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES (Erifusion Lab) -->
+  <section class="section mk-sec" id="services">
+    <div class="container">
+      <div class="mk-head reveal">
+        <div><p class="eyebrow">Services &amp; products</p><h2>Design, consultancy, research &amp; AI tools.</h2></div>
+        <div class="mk-tabs" id="mkTabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-kind="all">All</button>
+          <button type="button" role="tab" aria-selected="false" data-kind="service">Services</button>
+          <button type="button" role="tab" aria-selected="false" data-kind="product">Products</button>
+                  </div>
+      </div>
+      <div class="listing-grid" id="listingGrid"></div>
+      <div class="center"><button type="button" class="btn btn-ghost" id="listMore" style="margin-top:28px" hidden></button></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section mk-sec mk-cta-sec">
+    <div class="container cta-inner reveal">
+      <div>
+        <h2>Have a question or an idea?</h2>
+        <p>Ask about a design, a consultation or a research project — we reply quickly.</p>
+      </div>
+      <a href="support.html?type=general" class="btn btn-dark">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+</main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/academy-config.js" defer></script>
+  <script src="js/hub.js" defer></script>
+  <script src="js/lab.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/videos.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/sectors.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>
