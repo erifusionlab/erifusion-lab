@@ -53,10 +53,14 @@ window.EF_CONTACT = {
   const MENU = [
     { href: "index.html", label: "Home", pages: ["home"] },
     { href: "services.html", label: "Solutions", pages: ["services", "energy"] },
-    { href: "solar-designer.html", label: "Solar Planner", pages: ["solar"] },
-    { href: "videos.html", label: "Learn", pages: ["videos"] },
-    { href: "index.html#innovation", label: "Innovation", pages: [] },
-    { href: "research.html", label: "Research", pages: ["research"] },
+    { href: "videos.html", label: "Resources", pages: ["solar", "videos"], dd: [
+      ["solar-designer.html", "fa-sun", "Solar Planner", "Size your solar &amp; battery free"],
+      ["videos.html", "fa-play", "Free courses", "Solar PV Masterclass &amp; more on YouTube"]
+    ] },
+    { href: "research.html", label: "R&amp;D", pages: ["research"], dd: [
+      ["index.html#innovation", "fa-lightbulb", "Innovation", "Creative ideas &amp; smart energy"],
+      ["research.html", "fa-flask", "Research", "Evidence for better energy decisions"]
+    ] },
     { href: "about.html", label: "About", pages: ["about"] },
     { href: "investors.html", label: "Invest & Partner", pages: ["investors"] }
   ];
@@ -87,7 +91,7 @@ window.EF_CONTACT = {
   header.innerHTML = `
     <a href="index.html" class="brand" aria-label="Erifusion Lab home">
       <span class="brand-mark"><img src="assets/img/logo-mark.png" alt="" width="40" height="40" /></span>
-      <span class="brand-text">ERI<b>FUSION</b> <small>LAB</small></span>
+      <span class="brand-stack"><span class="brand-text">ERI<b>FUSION</b> <small>LAB</small></span><span class="brand-slogan">Discover · Innovate · Transform</span></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       ${menuHTML}
@@ -110,6 +114,7 @@ window.EF_CONTACT = {
     <div class="container foot-grid">
       <div class="foot-brand">
         <p class="foot-name">ERI<b>FUSION</b> <small>LAB</small></p>
+        <p class="foot-slogan">Discover · Innovate · Transform</p>
         <p>Energy market development and design. Practical electricity and cooking solutions, starting in West Nile.</p>
         <p class="foot-loc"><i class="fa-solid fa-location-dot"></i> West Nile, Uganda · Serving Uganda &amp; East Africa</p>
         <a href="mailto:${esc(C.email)}" class="foot-mail"><i class="fa-solid fa-envelope"></i> ${esc(C.email)}</a>

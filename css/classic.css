@@ -201,3 +201,9 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 @media(max-width:1100px){.lc-grid>.lc{flex-basis:calc(50% - 9px)}}
 @media(max-width:600px){.lc-grid>.lc{flex-basis:100%}}
 .lc small{margin-bottom:10px}
+
+/* brand slogan under the logo text */
+.brand-stack{display:flex;flex-direction:column;line-height:1.1}
+.brand-slogan{font-family:var(--font-head);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6400;margin-top:3px;white-space:nowrap}
+.foot-slogan{margin:-4px 0 10px;font-family:var(--font-head);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f5b301}
+@media(max-width:380px){.brand-slogan{font-size:.55rem;letter-spacing:.08em}}
