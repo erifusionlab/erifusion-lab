@@ -115,7 +115,7 @@ window.EF_CONTACT = {
       <div class="foot-brand">
         <p class="foot-name">ERI<b>FUSION</b> <small>LAB</small></p>
         <p class="foot-slogan">Discover · Innovate · Transform</p>
-        <p>Energy market development and design. Practical electricity and cooking solutions, starting in West Nile.</p>
+        <p>We design, implement and manage practical electricity and clean cooking solutions, starting in West Nile.</p>
         <p class="foot-loc"><i class="fa-solid fa-location-dot"></i> West Nile, Uganda · Serving Uganda &amp; East Africa</p>
         <a href="mailto:${esc(C.email)}" class="foot-mail"><i class="fa-solid fa-envelope"></i> ${esc(C.email)}</a>
         ${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener" class="foot-mail"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>` : ""}

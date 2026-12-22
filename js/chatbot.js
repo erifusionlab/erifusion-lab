@@ -105,6 +105,9 @@
     { k: ["research", "study", "feasibility", "thesis", "data", "analysis", "forecast", " ai", "artificial", "machine learning", "evidence"], a: () => [
       `We study energy access, clean cooking, power reliability, solar and storage, and data methods such as load forecasting, and we explain what the evidence does and does not show.${btn("research.html", "Our research")}`,
       ["Talk to us"]] },
+    { k: ["implement", "install", "manage", "maintenance", "maintain", "operate", "operation", "build"], a: () => [
+      `We don't stop at design. We <b>study</b> the need, <b>design</b> the system, <b>implement</b> it (procurement, installation with qualified technicians, testing and commissioning) and <b>manage</b> it (operation, monitoring, maintenance and performance reporting).${btn("services.html#how", "How we work")}`,
+      ["Talk to us", "Our solutions"]] },
     { k: ["motto", "slogan", "discover", "transform", "tagline"], a: () => [
       `Our motto is <b>Discover | Innovate | Transform</b>. We <b>discover</b> real energy needs through evidence, <b>innovate</b> with creative and affordable solutions, and <b>transform</b> homes, businesses and communities with clean energy.${btn("index.html#motto", "Our motto")}`] },
     { k: ["innovation", "creativ", "new idea"], a: () => [
@@ -118,7 +121,7 @@
       `You can reach us at ${link("mailto:" + MAIL, esc(MAIL))} or through the ${link("support.html", "contact form")}.`,
       ["Talk to us"]] },
     { k: ["service", "solution", "what do you do", "offer", "help with", "about"], a: () => [
-      `Erifusion Lab develops practical energy solutions and business cases, starting in West Nile:<ul><li>${link("services.html", "Energy solutions")} for homes, businesses and communities</li><li>${link("solar-designer.html", "Free Solar Planner")}</li><li>${link("research.html", "Energy research")}</li><li>${link("investors.html", "Invest & partner")}</li></ul>`,
+      `Erifusion Lab <b>designs, implements and manages</b> practical energy solutions, starting in West Nile:<ul><li>${link("services.html", "Energy solutions")} for homes, businesses and communities</li><li>${link("solar-designer.html", "Free Solar Planner")}</li><li>${link("research.html", "Energy research")}</li><li>${link("investors.html", "Invest & partner")}</li></ul>`,
       ["Solar Planner", "Invest & partner", "Talk to us"]] },
     { k: ["human", "engineer", "person", "agent", "staff", "talk to", "speak", "message", "someone"], a: () => { startFlow(); return null; } }
   ];

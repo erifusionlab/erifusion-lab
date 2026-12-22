@@ -27,7 +27,7 @@
     ["Solutions for businesses", "Section", "services.html#solutions", "fa-store", "business shop mill workshop generator fuel welding processing audit", 6],
     ["Solutions for homes", "Section", "services.html#solutions", "fa-house-chimney", "home household solar system lighting tv fridge cooking stove pumping", 6],
     ["Mini-grids, schools & health facilities", "Section", "services.html#solutions", "fa-tower-broadcast", "mini-grid minigrid community institution school hospital health clinic street lighting security", 6],
-    ["How we work — studies, design & project development", "Section", "services.html", "fa-compass-drafting", "energy study survey load profile feasibility design sizing project development tariff business model pilot", 5],
+    ["How we work — study, design, implement & manage", "Section", "services.html#how", "fa-compass-drafting", "energy study survey load profile feasibility design sizing implement implementation installation install commissioning procurement manage management operation maintenance monitoring repair", 7],
     ["Energy questions answered — FAQ", "Section", "services.html", "fa-circle-question", "faq questions answers size grid investors available", 5],
     ["Solar Planner — size your solar free", "Tool", "solar-designer.html", "fa-sun", "solar planner designer calculator sizing panels battery inverter nasa irradiance load appliances hours kwh estimate", 9],
     ["Free video lessons — Solar PV Design Masterclass", "Page", "videos.html", "fa-play", "free videos youtube lessons learn solar pv design masterclass shorts watch", 8],

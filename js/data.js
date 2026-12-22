@@ -404,7 +404,7 @@ window.EF_PRODUCT_CATS = [
 /* ---------- Home marketplace: promo ads (hero carousel) ---------- */
 window.EF_PROMOS = [
   { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Clean energy to power West Nile.",
-    d: "Practical electricity and clean cooking solutions for homes, businesses and communities, starting in West Nile, Uganda.",
+    d: "We design, implement and manage practical electricity and clean cooking solutions for homes, businesses and communities, starting in West Nile, Uganda.",
     cta: "See our solutions", href: "services.html",
     chips: ["Discover", "Innovate", "Transform"] },
   { icon: "fa-handshake", tone: "gold", eyebrow: "Invest & partner", t: "More power. More people powered.",

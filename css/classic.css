@@ -207,3 +207,6 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .brand-slogan{font-family:var(--font-head);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6400;margin-top:3px;white-space:nowrap}
 .foot-slogan{margin:-4px 0 10px;font-family:var(--font-head);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f5b301}
 @media(max-width:380px){.brand-slogan{font-size:.55rem;letter-spacing:.08em}}
+.cl-steps.cl-steps-5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){.cl-steps.cl-steps-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cl-steps.cl-steps-5{grid-template-columns:1fr}}
