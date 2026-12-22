@@ -627,6 +627,8 @@
     pendingType = qType; // applied once the visitor picks a sector that offers it
     onSector();
   } else onSector();
+  const qGroup = GROUPS.find((g) => g.id === qs.get("group"));
+  if (qGroup && [...el("s-group").options].some((o) => o.value === qGroup.name)) { el("s-group").value = qGroup.name; onGroup(); update(); }
   const qPurpose = qs.get("purpose");
   if (qPurpose && WEB.purpose.includes(qPurpose) && webProject()) { el("s-purpose").value = qPurpose; onPurpose(); update(); }
   count();

@@ -73,14 +73,13 @@
           <div class="svc-head"><span class="cat-ico"><i class="fa-solid ${g.icon}"></i></span></div>
           <h2>${esc(g.name)}</h2>
           <p>${esc(g.short || g.lead)}</p>
-          <a class="btn btn-primary btn-sm" href="support.html?sector=${g.sector}&type=${g.support}" data-add="${esc(g.name)}">${g.support === "remote" ? '<i class="fa-solid fa-headset"></i> Request support' : "Request this service"}</a>
+          <a class="btn btn-primary btn-sm" href="support.html?sector=${g.sector}&type=${g.support}&group=${g.id}" data-add="${esc(g.name)}">${g.support === "remote" ? '<i class="fa-solid fa-headset"></i> Request support' : "Request this service"}</a>
         </div>
-        <ul class="svc-key">${g.items.slice(0, 4).map((x) => `<li><i class="fa-solid fa-check"></i>${esc(x)}</li>`).join("")}</ul>
       </article>`; };
-    $("#svcGroups").innerHTML = onlyCat ? CATS_SHOWN[0].groups.map((id) => groupCard(gById(id))).join("") : SCATS.map((c, i) =>
+    $("#svcGroups").innerHTML = onlyCat ? `<div class="svc-grid">${CATS_SHOWN[0].groups.map((id) => groupCard(gById(id))).join("")}</div>` : SCATS.map((c, i) =>
       `<section class="svc-cat" id="${c.id}">
         <div class="svc-cat-head reveal"><span class="pcat-no">${String(i + 1).padStart(2, "0")}</span><div><h2>${esc(c.name)}</h2><p>${esc(c.d)}</p></div><a class="mk-link" href="${c.page}">Open ${esc(c.name)} <i class="fa-solid fa-arrow-right"></i></a></div>
-        ${c.groups.map((id) => groupCard(gById(id))).join("")}
+        <div class="svc-grid">${c.groups.map((id) => groupCard(gById(id))).join("")}</div>
       </section>`).join("");
     const spy = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (en.isIntersecting) $$("#svcNav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
