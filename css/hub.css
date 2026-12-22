@@ -658,3 +658,42 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
   .sd-tbl-wrap,.sd-chart,.sd-res{break-inside:avoid}
   .sd-res-h{break-before:page}
 }
+
+/* Solar Planner v4: project details, load types, design factors, sizing checks */
+.sd-req{color:#c2410c}
+.sd-grid.sd-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.sd-grid.sd-grid-3{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.sd-grid.sd-grid-3{grid-template-columns:1fr}}
+.sd-grid input.sd-invalid,.sd-grid select.sd-invalid{border-color:#c2410c!important;box-shadow:0 0 0 3px rgba(194,65,12,.15)!important;background:#fff7ed}
+#sdProjWarn{margin:0;font-size:14px}
+.sd-subh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 8px}
+.sd-presets .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sd-empty{margin:4px 0 12px;padding:16px;border:1px dashed var(--border);border-radius:12px;text-align:center;color:var(--text-2);font-size:14px}
+.sd-empty i{color:var(--gold-2,#f5b301);margin-right:6px}
+.sd-types{margin:12px 0 0;font-size:13.5px;color:var(--text-2)}
+.sd-types summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.sd-types ul{margin:8px 0;padding-left:18px;display:grid;gap:4px}
+.sd-table td.sd-c-type{width:118px}
+.sd-checks{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.sd-checks li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5;border-left:4px solid #16a34a;background:#f0fdf4;color:#14532d}
+.sd-checks li.warn{border-color:#d97706;background:#fffbeb;color:#78350f}
+.sd-checks li.tip{border-color:#0a2a63;background:#eef2fb;color:#0a2a63}
+.sd-checks li i{margin-top:3px}
+.sd-tbl td small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+@media print{.sd-checks li{break-inside:avoid}}
+/* phone: name+delete / type+watts+qty / from+to+hours / Wh */
+@media (max-width:860px){
+  .sd-table td.sd-c-type{grid-column:1 / 3!important;grid-row:2;width:auto}
+  .sd-table td.sd-c-w{grid-column:3 / 5!important;grid-row:2}
+  .sd-table td.sd-c-q{grid-column:5 / 7!important;grid-row:2}
+  .sd-table td.sd-c-from{grid-column:1 / 3!important;grid-row:3}
+  .sd-table td.sd-c-to{grid-column:3 / 5!important;grid-row:3}
+  .sd-table td.sd-c-h{grid-column:5 / 7!important;grid-row:3}
+  .sd-table td.sd-wh{grid-column:1 / -1!important;grid-row:4;display:flex;gap:6px;align-items:baseline}
+  .sd-table td.sd-wh::before{margin:0}
+}
+@media (max-width:860px){
+  .sd-table td.sd-c-type{grid-column:1 / 4!important}
+  .sd-table td.sd-c-w{grid-column:4 / 6!important}
+  .sd-table td.sd-c-q{grid-column:6 / 7!important}
+}
