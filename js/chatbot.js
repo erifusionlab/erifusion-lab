@@ -105,8 +105,10 @@
     { k: ["research", "study", "feasibility", "thesis", "data", "analysis", "forecast", " ai", "artificial", "machine learning", "evidence"], a: () => [
       `We study energy access, clean cooking, power reliability, solar and storage, and data methods such as load forecasting, and we explain what the evidence does and does not show.${btn("research.html", "Our research")}`,
       ["Talk to us"]] },
+    { k: ["motto", "slogan", "discover", "transform", "tagline"], a: () => [
+      `Our motto is <b>Discover | Innovate | Transform</b>. We <b>discover</b> real energy needs through evidence, <b>innovate</b> with creative and affordable solutions, and <b>transform</b> homes, businesses and communities with clean energy.${btn("index.html#motto", "Our motto")}`] },
     { k: ["innovation", "creativ", "new idea"], a: () => [
-      `We combine engineering with creativity: smart energy and data, creative system design and new business models such as pay-as-you-go.${btn("index.html#innovation", "Innovation")}`] },
+      `We combine engineering with creativity: smart energy and data, creative system design, new business models such as pay-as-you-go, and free digital tools like our Solar Planner. Ideas we are exploring include solar cold storage, electric cooking and e-boda charging.${btn("index.html#innovation", "Innovation")}`] },
     { k: ["train", "course", "learn", "lesson", "video", "watch", "class", "free"], a: () => [
       `<b>Learn free on YouTube</b>: our <b>Solar PV Design Masterclass</b> and Shorts are 100% free, with no sign-up and no payment.${btn("videos.html", "Watch free videos")}`,
       ["Solar Planner", "Our solutions"]] },

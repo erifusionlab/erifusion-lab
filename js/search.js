@@ -20,6 +20,8 @@
     ["Our energy plan — generation, mini-grids, productive use, clean cooking, efficiency", "Section", "index.html#plan", "fa-bolt", "plan generation solar battery storage hydro mini-grid minigrid trading centre productive use milling cooling pumping clean cooking efficiency audit", 7],
     ["Why energy matters now — market facts", "Section", "index.html#market", "fa-chart-line", "market statistics investment compact shortfall mw access west nile electricity numbers", 6],
     ["Our energy roadmap — now, next, then", "Section", "index.html#roadmap", "fa-route", "roadmap pilot first sites plan timeline", 5],
+    ["Our motto — Discover | Innovate | Transform", "Section", "index.html#motto", "fa-quote-left", "motto slogan discover innovate transform values method", 7],
+    ["How we innovate", "Section", "about.html#innovation", "fa-lightbulb", "innovation innovate creativity creative ideas pilot test data digital", 5],
     ["Innovation & creativity", "Section", "index.html#innovation", "fa-lightbulb", "innovation creativity smart energy ai machine learning forecasting new business models pay as you go research prototype", 6],
     ["Solutions — homes, businesses, institutions & communities", "Page", "services.html", "fa-solar-panel", "solutions services solar battery backup productive use energy audit home solar clean cooking stove water pumping mini-grid school health facility street lighting", 8],
     ["Solutions for businesses", "Section", "services.html#solutions", "fa-store", "business shop mill workshop generator fuel welding processing audit", 6],

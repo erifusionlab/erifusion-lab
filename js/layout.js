@@ -55,6 +55,7 @@ window.EF_CONTACT = {
     { href: "services.html", label: "Solutions", pages: ["services", "energy"] },
     { href: "solar-designer.html", label: "Solar Planner", pages: ["solar"] },
     { href: "videos.html", label: "Learn", pages: ["videos"] },
+    { href: "index.html#innovation", label: "Innovation", pages: [] },
     { href: "research.html", label: "Research", pages: ["research"] },
     { href: "about.html", label: "About", pages: ["about"] },
     { href: "investors.html", label: "Invest & Partner", pages: ["investors"] }
