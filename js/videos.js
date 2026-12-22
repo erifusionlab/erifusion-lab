@@ -19,6 +19,26 @@
     { id: "PLewtiN-AAmQU", t: "Technical Insight", d: "Deeper technical looks at real energy equipment and problems.", n: "Videos", icon: "fa-microscope" }
   ];
 
+  /* Learning paths: the Masterclass is live; the others are coming soon */
+  const COURSES = [
+    { live: true, pl: "PLBg2xOsCwLcw", t: "Solar PV Design Masterclass", d: "From how sunlight becomes electricity to a complete solar PV design.", icon: "fa-solar-panel", level: "Beginner → intermediate",
+      topics: ["Solar energy & sun resource", "Modules & datasheets", "Voltage, current & power", "Series & parallel", "Site assessment"] },
+    { t: "Battery Storage Basics", d: "How batteries store solar energy, and how to choose and size them safely.", icon: "fa-car-battery", level: "Beginner",
+      topics: ["Lithium vs lead-acid", "Ah, Wh and depth of discharge", "Sizing for backup", "Charge controllers", "Battery safety & lifespan"] },
+    { t: "Mini-grids Explained", d: "How shared solar systems power trading centres and villages.", icon: "fa-tower-broadcast", level: "Intermediate",
+      topics: ["Measuring demand", "Generation & storage design", "Distribution & metering", "Tariffs & payments", "Operation & maintenance"] },
+    { t: "Clean Cooking", d: "Cleaner, cheaper and healthier ways to cook at home and in institutions.", icon: "fa-fire-burner", level: "Beginner",
+      topics: ["Improved stoves", "LPG & biogas", "Electric pressure cookers", "Cost comparison", "Health & forests"] },
+    { t: "Productive Use of Energy", d: "Using solar power to earn income: milling, cooling, pumping and processing.", icon: "fa-industry", level: "Beginner",
+      topics: ["Solar milling", "Cold storage", "Solar water pumping", "Welding & workshops", "Simple business cases"] },
+    { t: "Energy Efficiency & Audits", d: "Find where energy and money are lost, and how to save them.", icon: "fa-gauge-high", level: "Beginner",
+      topics: ["Reading your bill & meter", "Efficient appliances", "Simple energy audit", "Load shifting", "Measuring savings"] },
+    { t: "Electricity Basics for Energy Users", d: "The electrical basics every energy user and installer needs.", icon: "fa-plug", level: "Beginner",
+      topics: ["AC vs DC", "Watts, volts & amps", "Cables & breakers", "Earthing & safety", "Using a multimeter"] },
+    { t: "Energy Business & Finance", d: "The money side of energy: costs, payback and business models.", icon: "fa-sack-dollar", level: "Intermediate",
+      topics: ["Costing a system", "Payback & savings", "Pay-as-you-go", "Energy-as-a-service", "Reducing project risk"] }
+  ];
+
   /* Solar PV Design Masterclass — publish times in UTC */
   const LESSONS = [
     { n: 1, id: "E-U5_kLGR8w", t: "Lesson 1 — Introduction to Solar Energy: How Sunlight Becomes Electricity", at: "2026-12-22T17:00:00Z" },
@@ -28,7 +48,7 @@
     { n: 5, id: "pNCA3swsoVE", t: "Lesson 5 — Series vs Parallel Connections Explained", at: "2026-12-26T17:00:00Z" },
     { n: 6, id: "v1wTYL0hWZA", t: "Lesson 6 — Solar Site Assessment: Where Should Your Panels Go?", at: "2026-12-27T17:00:00Z" }
   ];
-  window.EF_VIDEOS = { CH, PLAYLISTS, LESSONS };
+  window.EF_VIDEOS = { CH, PLAYLISTS, LESSONS, COURSES };
 
   const now = Date.now();
   const live = (l) => now >= Date.parse(l.at);
@@ -53,5 +73,18 @@
         <span class="vp-tag">${esc(p.n)}${p.star ? " · New" : ""}</span>
         <b>${esc(p.t)}</b><small>${esc(p.d)}</small>
         <span class="vp-go"><i class="fa-brands fa-youtube"></i> Watch free <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>`).join("");
+  });
+  /* Course cards: [data-courses] */
+  document.querySelectorAll("[data-courses]").forEach((host) => {
+    host.innerHTML = COURSES.map((c, i) => {
+      const inner = `<span class="lc-top"><span class="lc-ico"><i class="fa-solid ${c.icon}"></i></span><span class="lc-tag${c.live ? " on" : ""}">${c.live ? "Available now · free" : "Coming soon"}</span></span>
+        <span class="lc-no">Course ${i + 1} · ${esc(c.level)}</span>
+        <b>${esc(c.t)}</b><small>${esc(c.d)}</small>
+        <ul>${c.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        ${c.live ? `<span class="lc-go"><i class="fa-brands fa-youtube"></i> Watch free on YouTube</span>` : `<span class="lc-go soon"><i class="fa-regular fa-clock"></i> Subscribe to be notified</span>`}`;
+      return c.live
+        ? `<a class="lc lc-live" href="${PL(c.pl)}" target="_blank" rel="noopener">${inner}</a>`
+        : `<a class="lc lc-soon" href="${CH}?sub_confirmation=1" target="_blank" rel="noopener">${inner}</a>`;
+    }).join("");
   });
 })();

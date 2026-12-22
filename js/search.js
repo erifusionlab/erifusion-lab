@@ -31,6 +31,8 @@
     ["Energy questions answered — FAQ", "Section", "services.html", "fa-circle-question", "faq questions answers size grid investors available", 5],
     ["Solar Planner — size your solar free", "Tool", "solar-designer.html", "fa-sun", "solar planner designer calculator sizing panels battery inverter nasa irradiance load appliances hours kwh estimate", 9],
     ["Free video lessons — Solar PV Design Masterclass", "Page", "videos.html", "fa-play", "free videos youtube lessons learn solar pv design masterclass shorts watch", 8],
+    ["Energy basics — watts, kWh, peak sun hours, batteries, inverters, payback", "Section", "videos.html#basics", "fa-graduation-cap", "basics learn watt kwh kilowatt hour peak sun hours load profile battery capacity ah inverter payback", 7],
+    ["Courses — storage, mini-grids, clean cooking, productive use, efficiency, finance", "Section", "videos.html#courses", "fa-book-open", "course courses learning path battery storage mini-grid clean cooking productive use efficiency audit electricity basics business finance coming soon", 7],
     ["Research — energy access, clean cooking, reliability", "Page", "research.html", "fa-flask", "research study evidence data energy access clean cooking power reliability outages solar storage forecasting", 6],
     ["Invest & Partner", "Page", "investors.html", "fa-handshake", "invest investor partner partnership funding capital opportunity risk mini-grid market", 7],
     ["West Nile energy survey", "Page", "survey.html", "fa-clipboard-check", "survey questionnaire energy use spending household business district west nile arua koboko yumbe nebbi adjumani", 7],

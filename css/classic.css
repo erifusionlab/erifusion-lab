@@ -171,3 +171,28 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-link:hover .cl-stretch span{background:#f5b301;color:#00163f;transform:translateX(3px)}
 .cl-stretch:focus-visible{outline:3px solid #f5b301;outline-offset:3px}
 .cl-link h3{padding-right:36px}
+
+/* Learn: course cards */
+.lc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.lc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lc-grid{grid-template-columns:1fr}}
+.lc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;border-radius:16px;background:linear-gradient(160deg,#0a2a63,#00163f);color:#d5ddef;box-shadow:0 12px 28px -18px rgba(0,22,63,.6);transition:transform .2s,box-shadow .2s;text-decoration:none}
+.lc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#f5b301,#ffd25a)}
+.lc:hover{transform:translateY(-5px);box-shadow:0 22px 40px -20px rgba(0,22,63,.7)}
+.lc-live{outline:2px solid #f5b301;outline-offset:-2px}
+.lc-soon{background:linear-gradient(160deg,#1a3566,#0b2350)}
+.lc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lc-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(245,179,1,.14);color:#f5b301;font-size:18px}
+.lc-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#c9d2e6}
+.lc-tag.on{background:#f5b301;color:#00163f}
+.lc-no{font-size:11.5px;color:#9fb0d0;text-transform:uppercase;letter-spacing:.05em}
+.lc b{color:#fff;font-family:var(--font-head);font-size:1.08rem;line-height:1.3}
+.lc small{color:#d5ddef;font-size:.9rem;line-height:1.55}
+.lc ul{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:5px}
+.lc li{position:relative;padding-left:16px;font-size:.86rem;color:#c9d2e6}
+.lc li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#f5b301}
+.lc-go{margin-top:auto;font-weight:700;font-size:.88rem;color:#f5b301}
+.lc-go.soon{color:#9fb0d0}
+.lc-cta{text-align:center;margin-top:24px}
+.lc-cta a b{color:#00163f}
+#basics .cl-grid{margin-top:8px}
