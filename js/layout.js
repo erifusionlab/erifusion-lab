@@ -52,26 +52,26 @@ window.EF_CONTACT = {
      pages = data-page values that highlight this item */
   const MENU = [
     { href: "index.html", label: "Home", pages: ["home"], mobileOnly: true },
-    { href: "energy.html", label: "Solutions", pages: ["energy", "products"], dd: [
-      ["energy.html#technologies", "fa-solar-panel", "Renewable energy", "Solar, wind, hydro &amp; hybrid"],
-      ["energy.html#tech-hybrid", "fa-tower-broadcast", "Microgrids", "Campus, industrial &amp; community"],
-      ["energy.html#tech-storage", "fa-car-battery", "Battery storage", "Backup, peak shaving &amp; BESS"],
-      ["energy.html#transport", "fa-charging-station", "E-mobility", "Charging &amp; battery swap"],
-      ["energy.html#cooking", "fa-fire-burner", "Clean cooking", "Electric &amp; biogas kitchens"],
-      ["energy.html#smart-energy", "fa-microchip", "Smart energy", "Monitoring, forecasting &amp; AI"]
-    ], foot: ["energy.html", "All energy solutions"] },
-    { href: "services.html", label: "Services", pages: ["services"], dd: [
-      ["index.html#consulting", "fa-handshake", "Consulting &amp; feasibility", "Audits, studies &amp; investment case"],
-      ["services.html", "fa-compass-drafting", "Engineering design", "Designs, drawings &amp; BOQs"],
-      ["index.html#delivery", "fa-helmet-safety", "Project delivery", "Procure, build &amp; commission"],
-      ["support.html?type=remote", "fa-screwdriver-wrench", "Operations &amp; maintenance", "Monitoring, O&amp;M &amp; support"],
-      ["research.html", "fa-magnifying-glass-chart", "Research &amp; analytics", "Energy economics, markets &amp; data"],
-      ["products.html", "fa-boxes-stacked", "Products &amp; packages", "Solar, storage &amp; monitoring kits"]
+    { href: "services.html", label: "Services", pages: ["services", "energy", "products"], cols: [
+      ["What we deliver", [
+        ["energy.html#technologies", "fa-solar-panel", "Renewable energy", "Solar, wind, hydro &amp; hybrid"],
+        ["energy.html#tech-hybrid", "fa-tower-broadcast", "Microgrids", "Campus, industrial &amp; community"],
+        ["energy.html#tech-storage", "fa-car-battery", "Battery storage", "Backup, peak shaving &amp; BESS"],
+        ["energy.html#transport", "fa-charging-station", "E-mobility", "Charging &amp; battery swap"],
+        ["energy.html#cooking", "fa-fire-burner", "Clean cooking", "Electric &amp; biogas kitchens"]]],
+      ["How we work", [
+        ["support.html?sector=energy&amp;type=general", "fa-handshake", "Consulting &amp; feasibility", "Audits, studies &amp; investment case"],
+        ["services.html", "fa-compass-drafting", "Engineering design", "Designs, drawings &amp; BOQs"],
+        ["index.html#delivery", "fa-helmet-safety", "Project delivery", "Procure, build &amp; commission"],
+        ["support.html?type=remote", "fa-screwdriver-wrench", "Operations &amp; maintenance", "Monitoring, O&amp;M &amp; support"],
+        ["research.html", "fa-magnifying-glass-chart", "Research &amp; analytics", "Energy economics, markets &amp; data"]]]
     ], foot: ["services.html", "All services"] },
-    { href: "solar-designer.html", label: "Solar Designer", pages: ["solar"] },
+    { href: "solar-designer.html", label: "Solar Planner", pages: ["solar"] },
+    { href: "index.html#innovation", label: "Innovation", pages: [] },
     { href: "investors.html", label: "Investors", pages: ["investors"] },
-    { href: "videos.html", label: "Resources", pages: ["videos", "research"], dd: [
+    { href: "videos.html", label: "Resources", pages: ["videos"], dd: [
       ["videos.html", "fa-play", "Free video lessons", "Solar PV Masterclass on YouTube"],
+      ["solar-designer.html", "fa-solar-panel", "Solar planner", "Size your solar system free"],
       ["research.html#insights", "fa-newspaper", "Insights", "Articles on energy &amp; markets"],
       ["energy.html#calculators", "fa-calculator", "Energy calculators", "Costs, fuels &amp; savings"],
       ["energy.html#design-lab", "fa-sliders", "Energy design lab", "Bills, sizing &amp; payback"]
@@ -92,6 +92,9 @@ window.EF_CONTACT = {
   const menuHTML = MENU.map((m) => {
     const cur = m.pages.includes(page) ? ' active" aria-current="page' : "";
     const top = `<a href="${m.href}" class="nav-top${m.mobileOnly ? " nav-mobile-only" : ""}${cur}"><span class="nl-short">${m.label}</span><span class="nl-full">${m.label}</span></a>`;
+    if (m.cols) return `<div class="nav-item has-dd">${top}<button type="button" class="dd-toggle" aria-expanded="false" aria-label="Show ${m.label} menu"><i class="fa-solid fa-chevron-down"></i></button>
+      <div class="dd dd-mega"><div class="dd-cols">${m.cols.map(([h, links]) => `<div><p class="dd-h">${h}</p>${links.map(([u, ic, t, d]) => `<a class="dd-link" href="${u}"><i class="fa-solid ${ic}"></i><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`).join("")}</div>
+      ${m.foot ? `<a class="dd-foot" href="${m.foot[0]}"><i class="fa-solid fa-bolt"></i> ${m.foot[1]} <i class="fa-solid fa-arrow-right"></i></a>` : ""}</div></div>`;
     if (!m.dd) return top;
     return `<div class="nav-item has-dd">${top}<button type="button" class="dd-toggle" aria-expanded="false" aria-label="Show ${m.label} menu"><i class="fa-solid fa-chevron-down"></i></button>
       <div class="dd dd-two"><div class="dd-grid">${m.dd.map(([h, ic, t, d]) => `<a class="dd-link" href="${h}"><i class="fa-solid ${ic}"></i><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>
@@ -131,10 +134,10 @@ window.EF_CONTACT = {
         ${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener" class="foot-mail"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>` : ""}
         ${SOCIAL.length ? `<div class="foot-social">${SOCIAL.map((x) => `<a href="${esc(C[x.k])}" target="_blank" rel="noopener" aria-label="Erifusion Lab on ${x.n}" title="${x.n}"><i class="fa-brands ${x.icon}"></i></a>`).join("")}</div>` : ""}
       </div>
-      <div><h5>Solutions</h5><a href="energy.html#technologies">Renewable energy</a><a href="energy.html#tech-hybrid">Microgrids</a><a href="energy.html#tech-storage">Battery storage</a><a href="energy.html#transport">E-mobility</a><a href="energy.html#cooking">Clean cooking</a><a href="energy.html#smart-energy">Smart energy</a></div>
-      <div><h5>Services</h5><a href="index.html#consulting">Consulting &amp; feasibility</a><a href="services.html">Engineering design</a><a href="index.html#delivery">Project delivery</a><a href="support.html?type=remote">Operations &amp; maintenance</a><a href="research.html">Research &amp; analytics</a><a href="products.html">Products &amp; packages</a></div>
-      <div><h5>Company</h5><a href="about.html">About us</a><a href="investors.html">Investors &amp; partners</a><a href="about.html#region">West Nile &amp; Uganda</a><a href="about.html#faq">FAQ</a><a href="support.html?sector=energy&amp;type=project">Request a proposal</a></div>
-      <div><h5>Resources</h5><a href="solar-designer.html">Solar designer</a><a href="videos.html">Free video lessons</a><a href="research.html#insights">Insights</a><a href="energy.html#calculators">Energy calculators</a><a href="https://www.youtube.com/@erifusionlab" target="_blank" rel="noopener">YouTube channel</a></div>
+      <div><h5>What we deliver</h5><a href="energy.html#technologies">Renewable energy</a><a href="energy.html#tech-hybrid">Microgrids</a><a href="energy.html#tech-storage">Battery storage</a><a href="energy.html#transport">E-mobility</a><a href="energy.html#cooking">Clean cooking</a><a href="index.html#innovation">Innovation &amp; smart energy</a></div>
+      <div><h5>Services</h5><a href="support.html?sector=energy&amp;type=general">Consulting &amp; feasibility</a><a href="services.html">Engineering design</a><a href="index.html#delivery">Project delivery</a><a href="support.html?type=remote">Operations &amp; maintenance</a><a href="research.html">Research &amp; analytics</a><a href="products.html">Products &amp; packages</a></div>
+      <div><h5>Company</h5><a href="about.html">About us</a><a href="investors.html">Investors &amp; partners</a><a href="about.html#faq">FAQ</a><a href="support.html?sector=energy&amp;type=project">Request a proposal</a></div>
+      <div><h5>Resources</h5><a href="solar-designer.html">Solar planner</a><a href="videos.html">Free video lessons</a><a href="research.html#insights">Insights</a><a href="energy.html#calculators">Energy calculators</a><a href="https://www.youtube.com/@erifusionlab" target="_blank" rel="noopener">YouTube channel</a></div>
     </div>
     <div class="container foot-bottom">
       <p>© ${year} Erifusion Lab (EF). All rights reserved.</p>

@@ -405,7 +405,7 @@ window.EF_PRODUCT_CATS = [
 window.EF_PROMOS = [
   { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Energy projects, engineered to perform.",
     d: "We develop, engineer, deliver and operate solar, microgrid, storage, e-mobility and clean cooking projects for individuals, businesses and investors.",
-    cta: "Explore our solutions", href: "energy.html",
+    cta: "Explore our services", href: "services.html",
     chips: ["Develop", "Engineer", "Deliver", "Operate"] },
   { icon: "fa-handshake", tone: "gold", eyebrow: "Investors & partners", t: "Bring capital. We bring bankable projects.",
     d: "Co-development, engineering and delivery, technical due diligence and energy-as-a-service partnerships.",

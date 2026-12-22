@@ -542,3 +542,7 @@ body :is(.feat) > span:not(.wwd-ico):not(.tech-ico) { color: #d5ddef; }
 body .mk-head.mk-head-center { justify-content: center; text-align: center; }
 body .mk-head.mk-head-center > div { max-width: 780px; margin: 0 auto; }
 body .mk-head.mk-head-center .mk-sub { margin-left: auto; margin-right: auto; }
+.dd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.dd-h { margin: 4px 12px 6px; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink, #8a6400); }
+@media (max-width: 1024px) { .dd-cols { grid-template-columns: 1fr; } }
+.dd-mega .dd-cols { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); } .dd-cols > div { min-width: 0; } @media (max-width: 1024px) { .dd-mega .dd-cols { grid-template-columns: 1fr; } }

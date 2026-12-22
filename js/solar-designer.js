@@ -40,8 +40,8 @@
   root.innerHTML = `
   <div class="sd-steps">
     <section class="sd-card" id="sdStep1">
-      <h3><span class="sd-n">1</span> Where is the system?</h3>
-      <p class="sd-hint">Search your town, use your phone's location or type coordinates. We use it to get the real sunshine for your site.</p>
+      <h3><span class="sd-n">1</span> Your location</h3>
+      <p class="sd-hint">Type your town or use your phone's location.</p>
       <div class="sd-row"><input type="search" id="sdQ" placeholder="e.g. Arua, Kampala, Nairobi, Berlin…" aria-label="Search a town or city" /><button class="btn btn-primary btn-sm" id="sdFind" type="button"><i class="fa-solid fa-magnifying-glass"></i> Search</button><button class="btn btn-ghost btn-sm" id="sdGps" type="button"><i class="fa-solid fa-location-crosshairs"></i> My location</button></div>
       <div class="sd-results" id="sdRes"></div>
       <details class="sd-manual"><summary>Enter coordinates instead</summary>
@@ -50,10 +50,10 @@
     </section>
 
     <section class="sd-card" id="sdStep2">
-      <h3><span class="sd-n">2</span> Choose the solar data source</h3>
+      <h3><span class="sd-n">2</span> Get your sunshine</h3>
       <div class="sd-src">
-        <label><input type="radio" name="sdSrc" value="nasa" checked /> <span><b>NASA POWER</b><small>22-year satellite climatology — the long-term average for your site. Recommended.</small></span></label>
-        <label><input type="radio" name="sdSrc" value="meteo" /> <span><b>Open-Meteo (ERA5)</b><small>Copernicus ERA5 reanalysis for the last 12 months — the most recent real year.</small></span></label>
+        <label><input type="radio" name="sdSrc" value="nasa" checked /> <span><b>NASA (recommended)</b><small>Long-term average sunshine from satellites.</small></span></label>
+        <label><input type="radio" name="sdSrc" value="meteo" /> <span><b>Last 12 months</b><small>Recent sunshine data (Open-Meteo ERA5).</small></span></label>
       </div>
       <button class="btn btn-primary btn-sm" id="sdGet" type="button" disabled><i class="fa-solid fa-sun"></i> Get solar data</button>
       <p class="sd-status" id="sdStat" role="status"></p>
@@ -61,8 +61,8 @@
     </section>
 
     <section class="sd-card" id="sdStep3">
-      <h3><span class="sd-n">3</span> What will the system power?</h3>
-      <p class="sd-hint">Start from a template, then edit the watts, quantity and hours to match your building.</p>
+      <h3><span class="sd-n">3</span> Your appliances</h3>
+      <p class="sd-hint">Pick a template, then adjust the appliances and hours.</p>
       <div class="sd-presets">${Object.keys(PRESETS).map((k) => `<button type="button" class="chip" data-preset="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}<button type="button" class="chip" data-preset="clear">Clear all</button></div>
       <div class="sd-table-wrap"><table class="sd-table">
         <thead><tr><th>Appliance</th><th>Power (W)</th><th>Qty</th><th>Hours/day</th><th>When used</th><th>Wh/day</th><th></th></tr></thead>
@@ -73,7 +73,7 @@
     </section>
 
     <section class="sd-card" id="sdStep4">
-      <h3><span class="sd-n">4</span> System settings</h3>
+      <h3><span class="sd-n">4</span> Your system</h3>
       <div class="sd-grid">
         <label>System type<select id="sdType"><option value="offgrid">Off-grid (solar + battery)</option><option value="hybrid">Hybrid (solar + battery + grid)</option><option value="ongrid">On-grid (no battery)</option></select></label>
         <label>Design month<select id="sdMonth"><option value="worst">Worst month (safest, off-grid)</option><option value="avg">Annual average</option></select></label>
@@ -82,7 +82,7 @@
         <label>Days of backup<select id="sdAut"><option value="1">1 day</option><option value="1.5">1.5 days</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
         <label>System voltage<select id="sdVolt"><option value="auto">Automatic</option><option value="12">12 V</option><option value="24">24 V</option><option value="48">48 V</option></select></label>
       </div>
-      <button class="btn btn-primary" id="sdCalc" type="button"><i class="fa-solid fa-calculator"></i> Design my solar system</button>
+      <button class="btn btn-primary" id="sdCalc" type="button"><i class="fa-solid fa-calculator"></i> Show my solar plan</button>
     </section>
   </div>
   <section class="sd-card sd-out" id="sdOut" hidden></section>`;
