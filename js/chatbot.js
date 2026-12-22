@@ -79,8 +79,8 @@
     { k: ["invest", "investor", "partner", "partnership", "fund", "capital", "opportunity"], a: () => [
       `Energy demand in <b>West Nile</b> is rising fast and supply is unreliable. We find towns and businesses with real demand, measure it, structure the system and business model, and pilot with partners before scaling.${btn("investors.html", "Invest & partner")}`,
       ["Talk to us", "Our solutions"]] },
-    { k: ["west nile", "arua", "adjumani", "koboko", "nebbi", "yumbe", "moyo", "zombo", "pakwach", "obongi", "terego", "maracha", "uganda", "where are you based", "location", "where are you"], a: () => [
-      `Erifusion Lab is based in <b>West Nile, Uganda</b>, and serves Uganda and East Africa. Our first focus is practical electricity and clean cooking solutions in West Nile.${btn("about.html", "About us")}`,
+    { k: ["west nile", "arua", "adjumani", "koboko", "nebbi", "yumbe", "moyo", "zombo", "pakwach", "office", "adjumani office", "obongi", "terego", "maracha", "uganda", "where are you based", "location", "where are you"], a: () => [
+      `Our office is in <b>Adjumani, West Nile, Uganda</b>, and we serve Uganda and East Africa. Our first focus is practical electricity and clean cooking solutions in West Nile.${btn("about.html", "About us")}`,
       ["Our solutions", "Energy survey"]] },
     { k: ["survey", "questionnaire", "have your say"], a: () => [
       `Our <b>West Nile energy survey</b> takes a few minutes. Households, businesses and institutions tell us how they use and pay for energy, which helps us see where new solutions are most needed.${btn("survey.html", "Take the survey")}`] },

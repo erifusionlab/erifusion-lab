@@ -220,3 +220,19 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 @media(max-width:380px){.nav .brand-slogan{font-size:6.5px;letter-spacing:.04em}}
 .nav .brand-slogan{width:0;min-width:100%;white-space:nowrap}
 @media(max-width:760px){.nav .brand-slogan{font-size:6px;letter-spacing:.02em}}
+
+/* footer: office column with Uganda map */
+.footer .foot-grid{grid-template-columns:1.7fr 1fr 1fr 1.3fr!important;align-items:start}
+@media(max-width:980px){.footer .foot-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:560px){.footer .foot-grid{grid-template-columns:1fr!important}}
+.foot-office .foot-map{display:block;width:100%;max-width:190px;height:auto;margin:4px 0 8px}
+.fm-land{fill:rgba(255,255,255,.08);stroke:#f5b301;stroke-width:1.6;stroke-linejoin:round}
+.fm-lake{fill:rgba(96,165,250,.28);stroke:none}
+.fm-city{fill:#c9d2e6}
+.fm-lbl{font:600 10px var(--font-body,Inter,sans-serif);fill:#c9d2e6}
+.fm-adj{font-weight:800;font-size:11.5px;fill:#fff}
+.fm-pin{fill:#f5b301;stroke:#00163f;stroke-width:1}
+.fm-ring{fill:none;stroke:#f5b301;stroke-width:1.5;opacity:.7;transform-box:fill-box;transform-origin:center;animation:fmPing 2.4s ease-out infinite}
+@keyframes fmPing{from{transform:scale(.5);opacity:.9}to{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fm-ring{animation:none}}
+.foot-addr{margin:0;color:#c9d2e6;font-size:.88rem}.foot-addr b{color:#fff}.foot-addr i{color:#f5b301}

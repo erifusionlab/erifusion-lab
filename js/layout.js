@@ -116,13 +116,14 @@ window.EF_CONTACT = {
         <p class="foot-name">ERI<b>FUSION</b> <small>LAB</small></p>
         <p class="foot-slogan">Discover · Innovate · Transform</p>
         <p>We design, implement and manage practical electricity and clean cooking solutions, starting in West Nile.</p>
-        <p class="foot-loc"><i class="fa-solid fa-location-dot"></i> West Nile, Uganda · Serving Uganda &amp; East Africa</p>
+        <p class="foot-loc"><i class="fa-solid fa-location-dot"></i> Office in Adjumani, West Nile · Serving Uganda &amp; East Africa</p>
         <a href="mailto:${esc(C.email)}" class="foot-mail"><i class="fa-solid fa-envelope"></i> ${esc(C.email)}</a>
         ${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener" class="foot-mail"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>` : ""}
         ${SOCIAL.length ? `<div class="foot-social">${SOCIAL.map((x) => `<a href="${esc(C[x.k])}" target="_blank" rel="noopener" aria-label="Erifusion Lab on ${x.n}" title="${x.n}"><i class="fa-brands ${x.icon}"></i></a>`).join("")}</div>` : ""}
       </div>
       <div><h5>Explore</h5><a href="services.html">Solutions</a><a href="research.html">Research</a><a href="videos.html">Free video lessons</a><a href="solar-designer.html">Solar planner</a><a href="survey.html">Energy survey</a></div>
       <div><h5>Company</h5><a href="investors.html">Invest &amp; Partner</a><a href="about.html">About us</a><a href="support.html?sector=energy&amp;type=project">Contact us</a></div>
+      <div class="foot-office"><h5>Our office</h5><svg class="foot-map" viewBox="0 0 230 236" role="img" aria-label="Map of Uganda showing our office in Adjumani"><polygon class="fm-land" points="58.4,36.4 71.2,24.4 86.0,29.6 102.0,32.0 112.0,35.6 131.6,24.4 144.0,20.8 164.8,26.0 183.6,7.2 202.0,29.2 208.0,52.0 222.0,78.0 220.0,110.0 206.0,131.2 188.0,152.0 180.8,172.0 180.0,216.0 124.0,216.0 92.0,216.0 56.0,216.8 42.8,218.4 30.0,230.0 7.2,231.2 8.0,200.0 12.8,174.0 20.0,158.0 22.4,142.8 32.0,132.0 52.0,114.0 76.0,90.0 64.0,82.0 54.0,72.0 60.0,56.0 58.4,36.4"/><polygon class="fm-lake" points="94.0,216.0 180.0,216.0 180.8,172.0 168.0,168.0 152.0,160.8 140.0,170.0 128.0,166.0 116.0,172.0 108.0,178.0 98.0,190.0 94.0,216.0"/><circle class="fm-city" cx="127.2" cy="162.0" r="3"/><text class="fm-lbl" x="133.2" y="166.0">Kampala</text><circle class="fm-ring" cx="95.6" cy="40.8" r="9"/><path class="fm-pin" d="M95.6 41.8 c-5 -7 -8 -10 -8 -14 a8 8 0 0 1 16 0 c0 4 -3 7 -8 14z"/><circle cx="95.6" cy="27.799999999999997" r="3" fill="#00163f"/><text class="fm-lbl fm-adj" x="106.6" y="30.799999999999997">Adjumani</text></svg><p class="foot-addr"><i class="fa-solid fa-location-dot"></i> <b>Adjumani</b>, West Nile, Uganda</p></div>
     </div>
     <div class="container foot-bottom">
       <p>© ${year} Erifusion Lab (EF). All rights reserved.</p>
