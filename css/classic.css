@@ -200,3 +200,4 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .lc-grid>.lc{flex:0 1 calc(25% - 14px)}
 @media(max-width:1100px){.lc-grid>.lc{flex-basis:calc(50% - 9px)}}
 @media(max-width:600px){.lc-grid>.lc{flex-basis:100%}}
+.lc small{margin-bottom:10px}

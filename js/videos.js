@@ -84,7 +84,6 @@
       const inner = `<span class="lc-top"><span class="lc-ico"><i class="fa-solid ${c.icon}"></i></span><span class="lc-tag${c.live ? " on" : ""}">${c.live ? "Available now · free" : "Coming soon"}</span></span>
         <span class="lc-no">Course ${i + 1} · ${esc(c.level)}</span>
         <b>${esc(c.t)}</b><small>${esc(c.d)}</small>
-        <ul>${c.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
         ${c.live ? `<span class="lc-go"><i class="fa-brands fa-youtube"></i> Watch free on YouTube</span>` : `<span class="lc-go soon"><i class="fa-regular fa-clock"></i> Subscribe to be notified</span>`}`;
       return c.live
         ? `<a class="lc lc-live" href="${PL(c.pl)}" target="_blank" rel="noopener">${inner}</a>`
