@@ -91,7 +91,7 @@ window.EF_CONTACT = {
   header.innerHTML = `
     <a href="index.html" class="brand" aria-label="Erifusion Lab home">
       <span class="brand-mark"><img src="assets/img/logo-mark.png" alt="" width="40" height="40" /></span>
-      <span class="brand-stack"><span class="brand-text">ERI<b>FUSION</b> <small>LAB</small></span><span class="brand-slogan">Discover · Innovate · Transform</span></span>
+      <span class="brand-stack"><span class="brand-text">ERI<b>FUSION</b> <small>LAB</small></span><span class="brand-slogan"><span>Discover</span><i>·</i><span>Innovate</span><i>·</i><span>Transform</span></span></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       ${menuHTML}
