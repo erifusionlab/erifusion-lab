@@ -407,8 +407,8 @@ window.EF_PROMOS = [
     d: "We develop, engineer, deliver and operate solar, microgrid, storage, e-mobility and clean cooking projects for individuals, businesses and investors.",
     cta: "Explore our services", href: "services.html",
     chips: ["Develop", "Engineer", "Deliver", "Operate"] },
-  { icon: "fa-handshake", tone: "gold", eyebrow: "Investors & partners", t: "Bring capital. We bring bankable projects.",
-    d: "Co-development, engineering and delivery, technical due diligence and energy-as-a-service partnerships.",
+  { icon: "fa-handshake", tone: "gold", eyebrow: "Investors & partners", t: "Partner with us.",
+    d: "Investment conversations and partnerships for energy work starting in West Nile.",
     cta: "Partner with us", href: "investors.html",
     chips: ["Co-development", "EPC", "Due diligence", "EaaS"] },
   { icon: "fa-solar-panel", tone: "gold", eyebrow: "Renewable energy", t: "Solar, wind & hydro you can bank on.",
@@ -479,7 +479,7 @@ window.EF_NEEDS = [
 
 /* ---------- FAQ (About page + site search) ---------- */
 window.EF_FAQ = [
-  { q: "Do you partner with investors and developers?", a: "Yes. We co-develop projects, act as engineering and delivery partner, carry out technical due diligence and deliver energy-as-a-service models. See the Investors & partners page or send us the opportunity." },
+  { q: "Do you partner with investors and developers?", a: "We are an early-stage initiative and welcome investors and partners. See the Partner with us page." },
   { q: "How does a project start?", a: "Send a request through the support page. We hold a free discovery call, then send a scoped quote with deliverables, timeline and cost." },
   { q: "Do you offer remote technical support?", a: "Yes. We troubleshoot electrical, solar, inverter, electronics and IT issues by phone, video or remote desktop, and arrange on-site visits when needed." },
   { q: "Do you install hardware or only design?", a: "Both. We design, supervise installation, assemble panels, deploy IoT devices, and test and commission systems." },
