@@ -697,3 +697,10 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
   .sd-table td.sd-c-w{grid-column:4 / 6!important}
   .sd-table td.sd-c-q{grid-column:6 / 7!important}
 }
+/* Steps layout: project details on the left; location with the sunshine chart below it on the right */
+@media (min-width:901px){
+  .sd-steps #sdStep0{grid-column:1;grid-row:1 / span 2}
+  .sd-steps #sdStep1{grid-column:2;grid-row:1}
+  .sd-steps #sdStep2{grid-column:2;grid-row:2}
+  .sd-steps #sdStep0 .sd-grid.sd-grid-3{grid-template-columns:1fr}
+}

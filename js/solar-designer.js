@@ -256,7 +256,7 @@
     const night = prof.reduce((a, v, h) => a + ((h < 7 || h >= 18) ? v : 0), 0);
     S.calc = { daily, peak, peakVA, surgeW, connected, night, prof };
     const has = daily > 0;
-    $("#sdEmpty").hidden = S.loads.length > 0;
+    $("#sdEmpty").hidden = S.loads.length > 0; root.querySelector(".sd-table-wrap").hidden = !S.loads.length;
     $("#sdLoadKpi").hidden = !has; $("#sdLoadChart").hidden = !has;
     $("#sdLoadKpi").innerHTML = has ? `<div><b>${fmt(daily / 1000, 2)} kWh</b><span>energy per day</span></div><div><b>${fmt(peak / 1000, 2)} kW</b><span>peak running demand</span></div><div><b>${fmt(surgeW / 1000, 2)} kW</b><span>starting surge (motors)</span></div><div><b>${fmt(daily ? night / daily * 100 : 0, 0)}%</b><span>used at night</span></div>` : "";
     $("#sdLoadChart").innerHTML = has ? chart(prof.map((v) => v / 1000), [...Array(24).keys()].map((h) => String(h).padStart(2, "0") + "h"), { title: "Your 24-hour load profile", unit: "kW", legend: [["lg-bar", "Load demand"]] }) : "";
