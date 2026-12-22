@@ -572,3 +572,34 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
   .sd-table td.sd-wh { grid-column: 1 / -1; grid-row: 3; }
 }
 .sd-table td.sd-c-use { width: 120px; }
+
+/* Solar Planner v3: From → To time columns */
+.sd-table td.sd-c-from, .sd-table td.sd-c-to { width: 92px; min-width: 0; }
+.sd-table td.sd-c-h { width: 76px; }
+@media (max-width: 860px) {
+  .sd-table tr { grid-template-columns: 1fr .7fr 1fr 1fr !important; grid-template-areas: none !important; }
+  .sd-table td.sd-c-name { grid-column: 1 / 4 !important; grid-row: 1; }
+  .sd-table td.sd-c-del { grid-column: 4 / 5; grid-row: 1; }
+  .sd-table td:nth-child(2) { grid-column: 1; grid-row: 2; grid-area: auto; }
+  .sd-table td:nth-child(3) { grid-column: 2; grid-row: 2; grid-area: auto; }
+  .sd-table td.sd-c-from { grid-column: 3; grid-row: 2; grid-area: auto; }
+  .sd-table td.sd-c-to { grid-column: 4; grid-row: 2; grid-area: auto; }
+  .sd-table td.sd-c-h { grid-column: 1 / 3; grid-row: 3; grid-area: auto; }
+  .sd-table td.sd-wh { grid-column: 3 / 5 !important; grid-row: 3; grid-area: auto; align-self: end; padding-bottom: 8px; }
+  .sd-table td.sd-c-h input { max-width: 90px; }
+}
+@media (max-width: 860px) {
+  .sd-table tr { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .sd-table td.sd-c-name { grid-column: 1 / 6 !important; grid-row: 1; }
+  .sd-table td.sd-c-del { grid-column: 6 / 7 !important; grid-row: 1; }
+  .sd-table td:nth-child(2) { grid-column: 1 / 3 !important; grid-row: 2; }
+  .sd-table td:nth-child(3) { grid-column: 3 / 5 !important; grid-row: 2; }
+  .sd-table td.sd-c-h { grid-column: 5 / 7 !important; grid-row: 2; }
+  .sd-table td.sd-c-from { grid-column: 1 / 3 !important; grid-row: 3; }
+  .sd-table td.sd-c-to { grid-column: 3 / 5 !important; grid-row: 3; }
+  .sd-table td.sd-wh { grid-column: 5 / 7 !important; grid-row: 3; display: block; padding-bottom: 0; }
+  .sd-table td.sd-wh::before { margin-bottom: 8px; }
+  .sd-table td.sd-c-h input { max-width: none; }
+  .sd-table td select { padding-right: 18px !important; background-position: right 4px center; }
+}
+@media (max-width: 860px) { .sd-table td.sd-c-from select, .sd-table td.sd-c-to select { padding: 6px 2px 6px 6px !important; font-size: 13px !important; letter-spacing: -.01em; } }

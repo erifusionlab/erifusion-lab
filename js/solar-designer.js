@@ -21,19 +21,19 @@
   const S = { loc: null, src: "nasa", psh: null, srcLabel: "", loads: [] };
 
   /* time-of-use → which hours an appliance runs */
-  const USE = {
-    day: { t: "Day", h: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] },
-    night: { t: "Night", h: [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5] },
-    both: { t: "Both", h: [...Array(24).keys()] }
-  };
-  /* templates: 5 common appliances each — [name, watts, quantity, hours/day, when used] */
+  /* time window helpers: an appliance runs From → To (24-hour clock; same hour = all day) */
+  const HH = (h) => String(h).padStart(2, "0") + ":00";
+  const span = (f, t) => ((t - f + 24) % 24) || 24;
+  const windowHours = (f, t) => Array.from({ length: span(f, t) }, (_, k) => (f + k) % 24);
+  /* templates: 5 common appliances each — [name, watts, quantity, from, to, hours/day] */
   const PRESETS = {
-    home: [["LED bulbs", 10, 6, 5, "night"], ["TV & decoder", 80, 1, 5, "night"], ["Fridge", 150, 1, 24, "both"], ["Phone charging", 10, 3, 3, "night"], ["Fan", 60, 1, 6, "day"]],
-    shop: [["Lighting", 20, 6, 10, "day"], ["Display fridge", 300, 1, 24, "both"], ["Till & computer", 120, 1, 10, "day"], ["Fan", 60, 2, 8, "day"], ["Security lights", 30, 2, 11, "night"]],
-    school: [["Classroom lights", 15, 20, 4, "day"], ["Computers", 100, 10, 6, "day"], ["Projector", 300, 1, 5, "day"], ["Dormitory lights", 15, 20, 5, "night"], ["Security lights", 30, 4, 11, "night"]],
-    clinic: [["Lighting", 15, 10, 10, "day"], ["Vaccine fridge", 100, 1, 24, "both"], ["Lab equipment", 500, 1, 6, "day"], ["Computers", 100, 2, 8, "day"], ["Night lighting", 15, 6, 11, "night"]],
-    office: [["Lighting", 18, 10, 9, "day"], ["Computers", 100, 5, 9, "day"], ["Printer", 400, 1, 2, "day"], ["Wi-Fi & network", 50, 1, 24, "both"], ["Fans", 60, 3, 8, "day"]]
+    home: [["LED bulbs", 10, 6, 18, 23, 5], ["TV & decoder", 80, 1, 18, 23, 5], ["Fridge", 150, 1, 0, 0, 10], ["Phone charging", 10, 3, 19, 22, 3], ["Fan", 60, 1, 12, 18, 6]],
+    shop: [["Lighting", 20, 6, 8, 18, 10], ["Display fridge", 300, 1, 0, 0, 12], ["Till & computer", 120, 1, 8, 18, 10], ["Fan", 60, 2, 10, 18, 8], ["Security lights", 30, 2, 19, 6, 11]],
+    school: [["Classroom lights", 15, 20, 8, 12, 4], ["Computers", 100, 10, 9, 15, 6], ["Projector", 300, 1, 9, 14, 5], ["Dormitory lights", 15, 20, 18, 23, 5], ["Security lights", 30, 4, 19, 6, 11]],
+    clinic: [["Lighting", 15, 10, 8, 18, 10], ["Vaccine fridge", 100, 1, 0, 0, 24], ["Lab equipment", 500, 1, 9, 15, 6], ["Computers", 100, 2, 8, 16, 8], ["Night lighting", 15, 6, 19, 6, 11]],
+    office: [["Lighting", 18, 10, 8, 17, 9], ["Computers", 100, 5, 8, 17, 9], ["Printer", 400, 1, 10, 12, 2], ["Wi-Fi & network", 50, 1, 0, 0, 24], ["Fans", 60, 3, 9, 17, 8]]
   };
+  const fromPreset = ([n, w, q, f, t, h]) => ({ n, w, q, f, t, h });
 
   /* ---------- UI ---------- */
   root.innerHTML = `
@@ -61,10 +61,10 @@
 
     <section class="sd-card" id="sdStep3">
       <h3><span class="sd-n">3</span> Your appliances</h3>
-      <p class="sd-hint">Pick a template, then change the appliances and hours. <b>When used:</b> Day = 6am–6pm · Night = 6pm–6am · Both = day and night (24 hours).</p>
+      <p class="sd-hint">Pick a template, then set each appliance and the time it is used (<b>From → To</b>). The graph follows your times exactly. Hours fill in automatically; lower them for appliances that switch on and off, like a fridge.</p>
       <div class="sd-presets">${Object.keys(PRESETS).map((k) => `<button type="button" class="chip" data-preset="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}<button type="button" class="chip" data-preset="clear">Clear all</button></div>
       <div class="sd-table-wrap"><table class="sd-table">
-        <thead><tr><th>Appliance</th><th>Power (W)</th><th>Qty</th><th>Hours/day</th><th>When used</th><th>Wh/day</th><th></th></tr></thead>
+        <thead><tr><th>Appliance</th><th>Power (W)</th><th>Qty</th><th>From</th><th>To</th><th>Hours/day</th><th>Wh/day</th><th></th></tr></thead>
         <tbody id="sdRows"></tbody></table></div>
       <button class="btn btn-ghost btn-sm" id="sdAdd" type="button"><i class="fa-solid fa-plus"></i> Add appliance</button>
       <div class="sd-kpis" id="sdLoadKpi"></div>
@@ -101,7 +101,7 @@
     const iw = W - P.l - P.r, ih = H - P.t - P.b, bw = iw / vals.length;
     const y = (v) => P.t + ih - (v / max) * ih;
     let g = "";
-    for (let i = 0; i <= 4; i++) { const v = (max / 4) * i, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" class="sd-gl"/><text x="${P.l - 6}" y="${yy + 4}" text-anchor="end" class="sd-ax">${fmt(v, v < 10 ? 1 : 0)}</text>`; }
+    for (let i = 0; i <= 4; i++) { const v = (max / 4) * i, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" class="sd-gl"/><text x="${P.l - 6}" y="${yy + 4}" text-anchor="end" class="sd-ax">${fmt(v, max < 2 ? 2 : v < 10 ? 1 : 0)}</text>`; }
     const bars = vals.map((v, i) => `<rect x="${P.l + i * bw + bw * 0.15}" y="${y(v)}" width="${bw * 0.7}" height="${Math.max(0, P.t + ih - y(v))}" rx="3" class="${o.hi && o.hi(i) ? "sd-bar hi" : "sd-bar"}"><title>${esc(labels[i])}: ${fmt(v, 2)} ${esc(o.unit || "")}</title></rect>`).join("");
     const lab = labels.map((t, i) => (vals.length > 12 && i % 2) ? "" : `<text x="${P.l + i * bw + bw / 2}" y="${H - 12}" text-anchor="middle" class="sd-ax">${esc(t)}</text>`).join("");
     const line = o.line ? `<polyline class="sd-line" points="${o.line.map((v, i) => `${P.l + i * bw + bw / 2},${y(v)}`).join(" ")}"/>${o.line.map((v, i) => `<circle cx="${P.l + i * bw + bw / 2}" cy="${y(v)}" r="3" class="sd-dot"><title>${esc(labels[i])}: ${fmt(v, 2)}</title></circle>`).join("")}` : "";
@@ -176,20 +176,21 @@
     <td data-label="Appliance" class="sd-c-name"><input type="text" value="${esc(l.n)}" data-k="n" aria-label="Appliance name" /></td>
     <td data-label="Watts"><input type="number" min="0" step="1" value="${l.w}" data-k="w" aria-label="Power in watts" /></td>
     <td data-label="Qty"><input type="number" min="0" step="1" value="${l.q}" data-k="q" aria-label="Quantity" /></td>
-    <td data-label="Hours"><input type="number" min="0" max="24" step="0.5" value="${l.h}" data-k="h" aria-label="Hours per day" /></td>
-    <td data-label="When" class="sd-c-use"><select data-k="u" aria-label="When used">${Object.entries(USE).map(([k, v]) => `<option value="${k}"${k === l.u ? " selected" : ""}>${v.t}</option>`).join("")}</select></td>
+    <td data-label="From" class="sd-c-from"><select data-k="f" aria-label="Used from">${[...Array(24).keys()].map((h) => `<option value="${h}"${h === l.f ? " selected" : ""}>${HH(h)}</option>`).join("")}</select></td>
+    <td data-label="To" class="sd-c-to"><select data-k="t" aria-label="Used until">${[...Array(24).keys()].map((h) => `<option value="${h}"${h === l.t ? " selected" : ""}>${h === 0 ? "24:00" : HH(h)}</option>`).join("")}</select></td>
+    <td data-label="Hours" class="sd-c-h"><input type="number" min="0" max="${span(l.f, l.t)}" step="0.5" value="${l.h}" data-k="h" aria-label="Hours per day" /></td>
     <td class="sd-wh" data-label="Wh/day">${fmt(l.w * l.q * l.h, 0)}</td>
     <td class="sd-c-del"><button type="button" class="sd-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
   const renderRows = () => { $("#sdRows").innerHTML = S.loads.map(rowHTML).join(""); loadSummary(); };
 
-  /* 24-hour profile: each appliance spreads its daily hours over its time window */
+  /* 24-hour profile: each appliance runs inside its From → To window;
+     if it runs fewer hours than the window, its energy is spread evenly across it */
   function profile() {
     const prof = Array(24).fill(0);
     S.loads.forEach((l) => {
-      const hrs = (USE[l.u] || USE.day).h, n = Math.min(l.h, 24);
-      if (!n || !l.w || !l.q) return;
-      if (n >= hrs.length) { const f = n / hrs.length; hrs.forEach((h) => { prof[h] += l.w * l.q * Math.min(1, f); }); const extra = n - hrs.length; if (extra > 0) USE.both.h.filter((h) => !hrs.includes(h)).slice(0, Math.ceil(extra)).forEach((h, k) => { prof[h] += l.w * l.q * Math.min(1, extra - k); }); }
-      else { hrs.slice(0, Math.ceil(n)).forEach((h, k) => { prof[h] += l.w * l.q * Math.min(1, n - k); }); }
+      if (!l.h || !l.w || !l.q) return;
+      const hrs = windowHours(l.f, l.t), duty = Math.min(1, l.h / hrs.length);
+      hrs.forEach((h) => { prof[h] += l.w * l.q * duty; });
     });
     return prof;
   }
@@ -204,19 +205,23 @@
   }
   $("#sdRows").addEventListener("input", (e) => {
     const tr = e.target.closest("tr"), k = e.target.dataset.k; if (!tr || !k) return;
-    const l = S.loads[+tr.dataset.i]; l[k] = k === "n" || k === "u" ? e.target.value : Math.max(0, +e.target.value || 0);
-    if (k === "h") l.h = Math.min(24, l.h);
+    const l = S.loads[+tr.dataset.i];
+    if (k === "n") l.n = e.target.value;
+    else if (k === "f" || k === "t") {
+      l[k] = +e.target.value; l.h = span(l.f, l.t);
+      const hi = tr.querySelector('[data-k="h"]'); hi.max = l.h; hi.value = l.h;
+    } else l[k] = Math.max(0, +e.target.value || 0);
+    if (k === "h") l.h = Math.min(span(l.f, l.t), l.h);
     tr.querySelector(".sd-wh").textContent = fmt(l.w * l.q * l.h, 0); loadSummary();
   });
-  $("#sdRows").addEventListener("change", (e) => { if (e.target.dataset.k === "u") loadSummary(); });
   $("#sdRows").addEventListener("click", (e) => { const b = e.target.closest(".sd-del"); if (!b) return; S.loads.splice(+b.closest("tr").dataset.i, 1); renderRows(); });
-  $("#sdAdd").onclick = () => { S.loads.push({ n: "New appliance", w: 100, q: 1, h: 2, u: "day" }); renderRows(); };
+  $("#sdAdd").onclick = () => { S.loads.push({ n: "New appliance", w: 100, q: 1, f: 18, t: 20, h: 2 }); renderRows(); };
   root.querySelector(".sd-presets").addEventListener("click", (e) => {
     const b = e.target.closest("[data-preset]"); if (!b) return;
-    S.loads = b.dataset.preset === "clear" ? [] : PRESETS[b.dataset.preset].map(([n, w, q, h, u]) => ({ n, w, q, h, u }));
+    S.loads = b.dataset.preset === "clear" ? [] : PRESETS[b.dataset.preset].map(fromPreset);
     renderRows();
   });
-  S.loads = PRESETS.home.map(([n, w, q, h, u]) => ({ n, w, q, h, u })); renderRows();
+  S.loads = PRESETS.home.map(fromPreset); renderRows();
 
   /* ---------- Step 4: sizing ---------- */
   const STD_INV = [0.5, 1, 1.5, 2, 3, 3.5, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100];
