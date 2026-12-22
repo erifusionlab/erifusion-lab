@@ -22,7 +22,7 @@
   const SECTORS = [
     { id: "energy", name: "Energy", d: "Power, e-mobility & clean cooking — grid, generators, solar, wind, hydro, batteries, inverters, electrical",
       types: { project: "New energy project / design / quote", onsite: "Installation or site visit", remote: "Remote technical support", repair: "Repair (inverter, battery, electronics…)", demo: "Energy product demo" } },
-    { id: "ai", name: "AI & Technology", d: "AI consultancy and automation, chatbots, forecasting, predictive maintenance, dashboards and IoT",
+    { id: "ai", name: "Smart Energy & AI", d: "Forecasting, predictive maintenance, energy dashboards, smart grids and IoT for energy systems",
       types: { project: "New AI / automation project", remote: "AI, data, dashboard or model support", demo: "AI product demo" } },
     { id: "science", name: "Science & Engineering", d: "Web and app development, data analytics, electronics and engineering design",
       types: { project: "Website, app, data or electronics project", remote: "Web, software or electronics support" } },

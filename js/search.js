@@ -23,13 +23,13 @@
     ["Virtual energy meter — prepaid units, kWh & bill", "Tool", "energy.html#meter", "fa-gauge-high", "meter virtual smart meter prepaid units token yaka kwh credit bill tariff appliances consumption electricity", 6],
     ["Energy design lab — live calculators", "Tool", "energy.html#design-lab", "fa-calculator", "design demo calculator load demand bill electricity bill tariff price country solar battery inverter mppt charge controller string sizing", 6],
     ["Know your electricity bill — by country", "Tool", "energy.html#lab-bill", "fa-file-invoice-dollar", "electricity bill tariff price per kwh umeme uedcl yaka kenya power tanesco reg zesco eskom purc nerc cost units", 6],
-    ["AI & Technology — AI, ML, Python, IoT & robotics", "Page", "ai.html", "fa-brain", "ai artificial intelligence generative chatgpt prompt prompting machine learning python iot robotics automation agriculture business education forecasting predictive maintenance energy ai", 9],
+    ["Smart energy & analytics — AI applied to energy", "Page", "energy.html#smart-energy", "fa-brain", "ai artificial intelligence generative chatgpt prompt prompting machine learning python iot robotics automation agriculture business education forecasting predictive maintenance energy ai", 9],
     ["Science & Engineering — electronics, programming, web & data", "Page", "science.html", "fa-atom", "science engineering electrical electronics circuits computer science programming web development website maths mathematics physics data science analytics design", 9],
-    ["AI tools directory — ChatGPT, Gemini, Canva & more", "Page", "ai-tools.html", "fa-toolbox", "ai tools directory chatgpt gemini copilot claude perplexity canva firefly runway capcut cursor notebooklm grammarly notion free paid", 9],
+    ["AI tools directory — ChatGPT, Gemini, Canva & more", "Page", "energy.html#smart-energy", "fa-toolbox", "ai tools directory chatgpt gemini copilot claude perplexity canva firefly runway capcut cursor notebooklm grammarly notion free paid", 9],
     ["Design software we support — HOMER, PVsyst, MATLAB/Simulink, Python, EPLAN, AutoCAD Electrical", "Page", "energy.html#design-software", "fa-laptop-code", "design software homer pvsyst matlab simulink python eplan autocad electrical etap powerfactory dialux revit solidworks remote support technical report reports project design simulation model", 10],
     ["Verify a certificate — check an Erifusion Lab / EF Academy certificate ID", "Page", "verify.html", "fa-award", "verify certificate check certificate id qr code genuine authentic course completion academy diploma", 10],
     ["Idea Lab — idea generator & innovation challenges", "Page", "idea-lab.html", "fa-wand-magic-sparkles", "idea ideas generator creativity creative innovation challenge challenges invent invention design thinking toolkit", 9],
-    ["AI prompt library — copy-ready prompts", "Section", "ai-tools.html#prompts", "fa-keyboard", "prompt prompts library chatgpt template copy students teachers business farmers", 7],
+    ["AI prompt library — copy-ready prompts", "Section", "energy.html#smart-energy#prompts", "fa-keyboard", "prompt prompts library chatgpt template copy students teachers business farmers", 7],
     ["Engineering calculators — Ohm's law, energy cost, LED, battery", "Tool", "science.html#calculators", "fa-calculator", "calculator ohm ohms law voltage current resistance power energy cost kwh led resistor battery runtime ah", 8],
     ["Practical projects — step-by-step guides", "Page", "projects.html", "fa-screwdriver-wrench", "projects project guides build practical solar irrigation chatbot website arduino electronics data submit showcase", 8],
     ["Submit a project or article", "Section", "projects.html#submit", "fa-upload", "submit project article contribute write publish showcase community", 5],
@@ -56,8 +56,8 @@
 
   (W.EF_TRENDS || []).forEach((x) => add({ t: x.t, type: "Trend", sub: x.d, k: x.f + " " + x.why + " new future emerging trending technology", href: (x.dept === "energy" ? "energy.html" : "science.html") + "#trends", icon: x.icon, w: 3 }));
   (W.EF_CHALLENGES || []).forEach((c) => add({ t: c.t, type: "Challenge", sub: c.p, k: c.goal + " innovation challenge", href: "idea-lab.html#" + c.id, icon: c.icon, w: 4 }));
-  (W.EF_PROMPTS || []).forEach((p) => add({ t: "Prompt: " + p.t, type: "AI prompt", sub: p.who, k: p.p, href: "ai-tools.html#prompts", icon: "fa-keyboard", w: 2 }));
-  (W.EF_AI_TOOLS || []).forEach((t) => add({ t: t.n + " — AI tool", type: "AI tool", sub: t.d, k: t.by + " " + t.cat + " " + t.f.join(" ") + " " + t.use, href: "ai-tools.html?cat=" + t.cat, icon: "fa-robot", w: 4 }));
+  (W.EF_PROMPTS || []).forEach((p) => add({ t: "Prompt: " + p.t, type: "AI prompt", sub: p.who, k: p.p, href: "energy.html#smart-energy#prompts", icon: "fa-keyboard", w: 2 }));
+  (W.EF_AI_TOOLS || []).forEach((t) => add({ t: t.n + " — AI tool", type: "AI tool", sub: t.d, k: t.by + " " + t.cat + " " + t.f.join(" ") + " " + t.use, href: "energy.html#smart-energy?cat=" + t.cat, icon: "fa-robot", w: 4 }));
   (W.EF_PROJECTS || []).forEach((p) => add({ t: p.t, type: "Project guide", sub: p.lvl + " · " + p.time + " · " + p.d, k: p.parts.join(" ") + " project build", href: "projects.html#" + p.id, icon: p.icon, w: 4 }));
   (W.EF_ARTICLES || []).forEach((a) => add({ t: a.t, type: "Article", sub: a.d, href: "research.html#insights", icon: a.icon, w: 3 }));
   (W.EF_EXPERTISE || []).forEach((x) => add({ t: x.t, type: "Expertise", sub: x.d, href: x.href, icon: x.icon, w: 7 }));

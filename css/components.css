@@ -522,3 +522,4 @@ body .svc-group.svc-slim .cat-ico { background: rgba(245,179,1,.14); color: #f5b
 body .trend .trend-why, body .trend .trend-why b { color: #d5ddef; }
 body .trend .trend-why b { color: #f5b301; }
 body .svc-group.svc-slim::after { background: linear-gradient(90deg, #f5b301 0%, #ffd45c 100%); }
+body .feat > span, body .feat span:not(.wwd-ico) { color: #d5ddef; }

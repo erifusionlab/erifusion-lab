@@ -160,7 +160,7 @@ window.EF_SERVICE_GROUPS = [
 /* ---------- Sectors (service pages, support form) ---------- */
 window.EF_SECTORS = [
   { id: "energy", page: "energy.html", icon: "fa-solar-panel", name: "Energy", d: "Power, transport & clean cooking" },
-  { id: "ai", page: "ai.html", icon: "fa-brain", name: "AI & Technology", d: "AI, automation, data, IoT & energy AI" },
+  { id: "ai", page: "energy.html#smart-energy", icon: "fa-brain", name: "Smart Energy & AI", d: "Forecasting, monitoring, data and AI for energy systems" },
   { id: "science", page: "science.html", icon: "fa-atom", name: "Science & Engineering", d: "Electronics, software, web & data" },
   { id: "research", page: "research.html", icon: "fa-flask", name: "Research & Insights", d: "Research, data, models & articles" }
 ];
@@ -363,7 +363,7 @@ window.EF_INDUSTRIES = [
   { icon: "fa-school", n: "Schools & universities", d: "Solar for campuses, energy labs, research collaboration and energy training." },
   { icon: "fa-tractor", n: "Agriculture & agribusiness", d: "Solar water pumping, irrigation, cold storage and pump-failure prediction." },
   { icon: "fa-tower-cell", n: "Telecom & remote sites", d: "Hybrid solar–diesel power, battery health monitoring and fuel savings." },
-  { icon: "fa-hand-holding-heart", n: "NGOs & development partners", d: "Energy-access projects, feasibility studies, impact data and M&E." },
+  { icon: "fa-sack-dollar", n: "Investors & developers", d: "Project co-development, technical due diligence, engineering and delivery." },
   { icon: "fa-landmark", n: "Government & regulators", d: "Energy policy studies, planning models and public-building efficiency." },
   { icon: "fa-house", n: "Homes & individuals", d: "Home solar sizing, backup power, inverter repair and energy training." }
 ];
@@ -393,20 +393,24 @@ window.EF_PRODUCTS = [
 /* ---------- Categories (used by the main menu, Home and section pages) ---------- */
 window.EF_SERVICE_CATS = [
   { id: "cat-energy", sector: "energy", page: "energy.html", icon: "fa-solar-panel", name: "Energy", d: "Power, transport & e-mobility, clean cooking, renewables, storage, efficiency, installation and support", groups: ["renewables", "storage", "emobility", "cleancooking", "efficiency", "energy", "hardware", "support"] },
-  { id: "cat-ai", sector: "ai", page: "ai.html", icon: "fa-brain", name: "AI & Technology", d: "Forecasting, predictive maintenance, energy dashboards, smart grids and data support", groups: ["forecasting", "maintenance", "energydata", "smartgrid", "aisupport"] },
+  { id: "cat-ai", sector: "ai", page: "energy.html#smart-energy", icon: "fa-brain", name: "Smart Energy & Analytics", d: "Forecasting, predictive maintenance, energy dashboards and smart grids", groups: ["forecasting", "maintenance", "energydata", "smartgrid", "aisupport"] },
   { id: "cat-research", sector: "research", page: "research.html", icon: "fa-flask", name: "Research", d: "Energy research, data analysis, model development and research support", groups: ["research", "models", "ressupport"] }
 ];
 window.EF_PRODUCT_CATS = [
   { id: "cat-energy", icon: "fa-solar-panel", name: "Energy Monitoring & IoT", d: "Monitoring platforms and smart energy kits" },
-  { id: "cat-ai", icon: "fa-brain", name: "AI & Technology", d: "Forecasting, predictive maintenance, dashboards and AI assistants" }
+  { id: "cat-ai", icon: "fa-brain", name: "Smart Energy & Analytics", d: "Forecasting, predictive maintenance and energy dashboards" }
 ];
 
 /* ---------- Home marketplace: promo ads (hero carousel) ---------- */
 window.EF_PROMOS = [
-  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Sustainable energy, delivered end to end.",
-    d: "We consult, design and implement complete sustainable energy solutions — for institutions, businesses and communities.",
-    cta: "Explore our solutions", href: "index.html#solutions",
-    chips: ["Consulting", "Design", "Implementation", "O&M"] },
+  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Energy projects, engineered to perform.",
+    d: "We develop, engineer, deliver and operate solar, storage, e-mobility and clean cooking projects for businesses and investors.",
+    cta: "Explore our solutions", href: "energy.html",
+    chips: ["Develop", "Engineer", "Deliver", "Operate"] },
+  { icon: "fa-handshake", tone: "gold", eyebrow: "Investors & partners", t: "Bring capital. We bring bankable projects.",
+    d: "Co-development, engineering and delivery, technical due diligence and energy-as-a-service partnerships.",
+    cta: "Partner with us", href: "investors.html",
+    chips: ["Co-development", "EPC", "Due diligence", "EaaS"] },
   { icon: "fa-play", tone: "gold", eyebrow: "Free on YouTube", t: "Solar PV Design Masterclass — free.",
     d: "A new lesson every day on the Erifusion Lab YouTube channel. No sign-up, no payment — just press play.", cta: "Watch free videos", href: "videos.html",
     chips: ["Free", "Solar PV", "Shorts", "New daily"] },
@@ -420,10 +424,10 @@ window.EF_PROMOS = [
     d: "Electric boda bodas, tuk-tuks and buses cost 3–5 times less per km. We plan the chargers, swap stations and solar behind them.", cta: "Explore e-mobility", href: "energy.html#transport",
     chips: ["E-boda", "Charging", "Battery swap", "Solar hubs"] },
   { icon: "fa-fire-burner", tone: "navy", eyebrow: "Clean cooking", t: "Cook with power, not charcoal.",
-    d: "Electric pressure cookers, biogas and LPG for homes, schools and hospitals — cheaper meals, no smoke.", cta: "Explore clean cooking", href: "energy.html#cooking",
+    d: "Electric, biogas and LPG cooking for commercial and institutional kitchens — lower fuel costs, no smoke.", cta: "Explore clean cooking", href: "energy.html#cooking",
     chips: ["eCooking", "Biogas", "LPG", "Institutions"] },
-  { icon: "fa-brain", tone: "blue", eyebrow: "AI for energy", t: "Predict demand. Prevent breakdowns.",
-    d: "Machine learning that forecasts load and solar output, and spots failing inverters, batteries and pumps before they stop.", cta: "Explore AI & Technology", href: "ai.html#energy-ai",
+  { icon: "fa-microchip", tone: "blue", eyebrow: "Smart energy", t: "Predict demand. Prevent breakdowns.",
+    d: "Machine learning that forecasts load and solar output, and spots failing inverters, batteries and pumps before they stop.", cta: "Explore smart energy", href: "energy.html#smart-energy",
     chips: ["Forecasting", "Predictive maintenance", "Dashboards", "Smart grids"] },
   { icon: "fa-flask", tone: "blue", eyebrow: "Energy research", t: "From raw energy data to defensible results.",
     d: "Feasibility studies, energy-system models and data analysis — with publication-ready tables, figures and reports.", cta: "Discuss my research", href: "support.html?type=research",
@@ -480,13 +484,14 @@ window.EF_NEEDS = [
   { icon: "fa-car-battery", t: "Get reliable backup", d: "Batteries, inverters & hybrids", href: "energy.html#storage" },
   { icon: "fa-motorcycle", t: "Go electric on the road", d: "E-bodas, EV charging & swap stations", href: "energy.html#transport" },
   { icon: "fa-fire-burner", t: "Cook cleaner & cheaper", d: "Electric, biogas & LPG cooking", href: "energy.html#cooking" },
-  { icon: "fa-brain", t: "Predict & prevent failures", d: "AI forecasting & maintenance", href: "ai.html" },
+  { icon: "fa-brain", t: "Predict & prevent failures", d: "AI forecasting & maintenance", href: "energy.html#smart-energy" },
   { icon: "fa-flask", t: "Study or model energy", d: "Feasibility, data & models", href: "research.html" },
   { icon: "fa-play", t: "Learn energy free", d: "Free video lessons on YouTube", href: "videos.html" }
 ];
 
 /* ---------- FAQ (About page + site search) ---------- */
 window.EF_FAQ = [
+  { q: "Do you partner with investors and developers?", a: "Yes. We co-develop projects, act as engineering and delivery partner, carry out technical due diligence and deliver energy-as-a-service models. See the Investors & partners page or send us the opportunity." },
   { q: "How does a project start?", a: "Send a request through the support page. We hold a free discovery call, then send a scoped quote with deliverables, timeline and cost." },
   { q: "Do you offer remote technical support?", a: "Yes. We troubleshoot electrical, solar, inverter, electronics and IT issues by phone, video or remote desktop, and arrange on-site visits when needed." },
   { q: "Do you install hardware or only design?", a: "Both. We design, supervise installation, assemble panels, deploy IoT devices, and test and commission systems." },
@@ -520,7 +525,7 @@ window.EF_PACKAGES = [
 /* ---------- Home: areas of expertise ---------- */
 window.EF_EXPERTISE = [
   { icon: "fa-solar-panel", t: "Energy", d: "Power, transport & clean cooking", href: "energy.html" },
-  { icon: "fa-brain", t: "AI & Technology", d: "AI, ML, IoT, robotics & automation", href: "ai.html" },
+  { icon: "fa-brain", t: "Smart energy", d: "Forecasting, monitoring & AI analytics", href: "energy.html#smart-energy" },
   { icon: "fa-atom", t: "Science & Engineering", d: "Electronics, programming, web & data", href: "science.html" },
   { icon: "fa-compass-drafting", t: "Design & Consultancy", d: "Energy system design & independent advice", href: "services.html" },
   { icon: "fa-flask", t: "Research", d: "Energy data, studies & models", href: "research.html" }

@@ -52,10 +52,10 @@ window.EF_CONTACT = {
      pages = data-page values that highlight this item */
   const MENU = [
     { href: "index.html", label: "Home", full: "Home", pages: ["home"], mobileOnly: true },
-    { href: "energy.html", label: "Energy", full: "Energy &amp; Sustainability", pages: ["energy"] },
-    { href: "ai.html", label: "AI for Energy", full: "AI for Energy · AI Tools", pages: ["ai", "ai-tools", "products"] },
+    { href: "energy.html", label: "Energy Solutions", full: "Energy solutions", pages: ["energy", "ai", "ai-tools", "products"] },
     { href: "solar-designer.html", label: "Solar Designer", full: "Solar system designer (free tool)", pages: ["solar"] },
     { href: "services.html", label: "Design &amp; Consulting", full: "Design &amp; Consultancy services", pages: ["services"] },
+    { href: "investors.html", label: "Investors", full: "Investors &amp; partners", pages: ["investors"] },
     { href: "research.html", label: "Research", full: "Research &amp; Insights", pages: ["research", "tools"] },
     { href: "videos.html", label: "Free Videos", full: "Free videos on YouTube", pages: ["videos"] },
     { href: "about.html", label: "About", full: "About us", pages: ["about"], mobileOnly: true }
@@ -63,7 +63,6 @@ window.EF_CONTACT = {
   /* Section tabs: pages that share one menu item get a tab strip in their page header,
      so related pages feel like one section. */
   const SECTION_TABS = [
-    [["ai.html", "AI &amp; Technology", "ai", "fa-brain"], ["ai-tools.html", "AI tools directory", "ai-tools", "fa-toolbox"], ["products.html", "AI products", "products", "fa-boxes-stacked"]],
     [["idea-lab.html", "Idea Lab", "ideas", "fa-wand-magic-sparkles"], ["projects.html", "Project guides", "projects", "fa-screwdriver-wrench"], ["innovation-hub.html", "Innovation Hub", "hub", "fa-lightbulb"]],
     [["research.html", "Articles &amp; research", "research", "fa-newspaper"], ["tools.html", "Software &amp; tools", "tools", "fa-layer-group"]]
   ];
@@ -108,15 +107,15 @@ window.EF_CONTACT = {
     <div class="container foot-grid">
       <div class="foot-brand">
         <p class="foot-name">ERI<b>FUSION</b> <small>LAB</small></p>
-        <p>Energy system design, consultancy and research — and how artificial intelligence can make energy cheaper, cleaner and more reliable. Learn with us free on YouTube.</p>
+        <p>Energy engineering and project development company. We develop, design, deliver and operate renewable energy, storage, e-mobility and clean cooking projects — for businesses, developers and investors.</p>
         <a href="mailto:${esc(C.email)}" class="foot-mail"><i class="fa-solid fa-envelope"></i> ${esc(C.email)}</a>
         ${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener" class="foot-mail"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>` : ""}
         ${SOCIAL.length ? `<p class="foot-follow">Follow Erifusion Lab</p><div class="foot-social">${SOCIAL.map((x) => `<a href="${esc(C[x.k])}" target="_blank" rel="noopener" aria-label="Erifusion Lab on ${x.n}" title="${x.n}"><i class="fa-brands ${x.icon}"></i></a>`).join("")}</div>` : ""}
       </div>
       <div><h5>Watch free</h5><a href="videos.html">All free videos</a><a href="https://www.youtube.com/playlist?list=PLBg2xOsCwLcw" target="_blank" rel="noopener">Solar PV Design Masterclass</a><a href="https://www.youtube.com/playlist?list=PLJzOfM98F_po" target="_blank" rel="noopener">Solar in 60 Seconds (Shorts)</a><a href="https://www.youtube.com/playlist?list=PLTI2sDC9y2rI" target="_blank" rel="noopener">Solar Power Made Simple</a><a href="https://www.youtube.com/playlist?list=PLeRJ8jW7G_Lg" target="_blank" rel="noopener">Electricity Made Simple</a><a href="${esc(C.youtube)}" target="_blank" rel="noopener">YouTube channel</a></div>
-      <div><h5>Explore</h5><a href="solar-designer.html">Solar system designer</a><a href="energy.html">Energy &amp; sustainability</a><a href="ai.html">AI for energy</a><a href="energy.html#design-lab">Energy design lab</a><a href="energy.html#meter">Virtual energy meter</a><a href="research.html#insights">Articles &amp; insights</a><a href="ai-tools.html">AI tools</a><a href="science.html">Science &amp; engineering</a><a href="innovation-hub.html">Innovation Hub</a></div>
-      <div><h5>We design, consult &amp; research</h5><a href="support.html?sector=energy&amp;type=project">Energy system design</a><a href="energy.html#services">Energy consultancy</a><a href="research.html#services">Energy research &amp; data</a><a href="ai.html#services">AI for energy</a><a href="support.html?type=project">Energy audits</a><a href="support.html">Technical support</a></div>
-      <div><h5>Company</h5><a href="index.html">Home</a><a href="about.html">About us</a><a href="about.html#faq">FAQ</a><a href="services.html">All services</a><a href="tools.html">Software &amp; tools</a><a href="support.html">Contact</a></div>
+      <div><h5>Explore</h5><a href="solar-designer.html">Solar system designer</a><a href="energy.html">Energy &amp; sustainability</a><a href="energy.html#smart-energy">Smart energy &amp; analytics</a><a href="energy.html#design-lab">Energy design lab</a><a href="energy.html#meter">Virtual energy meter</a><a href="research.html#insights">Articles &amp; insights</a><a href="science.html">Science &amp; engineering</a><a href="innovation-hub.html">Innovation Hub</a></div>
+      <div><h5>What we do</h5><a href="support.html?sector=energy&amp;type=project">Energy system design</a><a href="energy.html#services">Energy consultancy</a><a href="research.html#services">Energy research &amp; data</a><a href="energy.html#smart-energy">Smart energy &amp; analytics</a><a href="support.html?type=project">Energy audits</a><a href="support.html">Technical support</a></div>
+      <div><h5>Company</h5><a href="index.html">Home</a><a href="about.html">About us</a><a href="investors.html">Investors &amp; partners</a><a href="about.html#faq">FAQ</a><a href="services.html">All services</a><a href="tools.html">Software &amp; tools</a><a href="support.html">Contact</a></div>
     </div>
     <div class="container foot-bottom">
       <p>© ${year} Erifusion Lab (EF). All rights reserved.</p>

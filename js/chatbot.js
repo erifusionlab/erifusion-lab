@@ -93,7 +93,7 @@
       ["Hello! 👋 I'm the EF-Lab Assistant. I can help you find a course, an AI tool, a project guide or a service, get technical support or request a quote. What do you need today?"] },
     { k: ["thank", "thanks", "asante", "webale"], a: () => ["You're welcome! Anything else I can help with?"] },
     { k: ["ai tool", "chatgpt", "gemini", "copilot", "claude", "perplexity", "canva", "notebooklm", "grammarly", "prompt"], a: () => [
-      `Our <b>AI tools directory</b> explains what each tool does, whether it's free, and how to use it — assistants, research, design, video, coding, data, education and productivity.${btn("ai-tools.html", "Open the AI tools directory")}`,
+      `Our <b>AI tools directory</b> explains what each tool does, whether it's free, and how to use it — assistants, research, design, video, coding, data, education and productivity.${btn("energy.html#smart-energy", "Open the AI tools directory")}`,
       ["Courses", "Our services"]] },
     { k: ["innovation hub", "west nile", "arua", "adjumani", "koboko", "nebbi", "yumbe", "moyo", "physical lab", "sponsor", "donate", "volunteer", "partner"], a: () => [
       `The <b>Erifusion Innovation Hub</b> is our plan for a physical technology and training lab in West Nile, serving its 12 districts, Arua City and beyond. You can partner, sponsor, donate equipment or mentor.${btn("innovation-hub.html", "See the vision")}`,
@@ -122,7 +122,7 @@
       [groupAnswer("renewables", `Design it live in our ${link("energy.html#design-lab", "Energy Design Lab")} — know your electricity bill, then size solar, battery, inverter and MPPT.<br>`), ["Solar estimator", "Technical support", "Get a quote"]] },
     { k: ["research", "feasibility", "study", "thesis", "dissertation", "survey", "proposal", "grant", "consult", "lcoe", "spss", "stata", "data analysis", "analyse my data", "analyze my data", "statistic", "regression", "questionnaire", "methodology", "publication", "journal", "simulation", "nvivo"], a: () => [groupAnswer("research"), ["Get a quote", "Talk to an engineer"]] },
     { k: ["predictive", "maintenance", "failure", "anomaly", "theft", "battery health"], a: () =>
-      [groupAnswer("maintenance", `See ${link("ai.html", "AI & Technology")}.<br>`), ["Get a quote", "Products"]] },
+      [groupAnswer("maintenance", `See ${link("energy.html#smart-energy", "Smart energy & analytics")}.<br>`), ["Get a quote", "Products"]] },
     { k: ["data", "dashboard", "power bi", "analysis", "analytics", " ai", "artificial", "machine learning", "forecast", "monitoring", "smart meter", "automation"], a: () =>
       [groupAnswer("forecasting", `Try the ${link("research.html#analytics", "live analytics demo")} with your own CSV.<br>`), ["Get a quote", "Products", "Free videos"]] },
     { k: ["train", "course", "learn", " class", "teach", "certificate", "academy", "workshop"], a: () => [

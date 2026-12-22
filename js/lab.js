@@ -115,7 +115,7 @@ window.EF_PROMPTS = [
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const deptName = { energy: "Energy", ai: "AI & Technology", science: "Science & Engineering" };
+  const deptName = { energy: "Energy", ai: "Smart Energy & AI", science: "Science & Engineering" };
   const PROJ = window.EF_PROJECTS || [];
 
   /* Innovation challenges */

@@ -12,7 +12,7 @@ window.EF_DEPARTMENTS = [
     d: "Every form of energy — electricity, heat, cooking, transport fuels, bioenergy, oil & gas, hydrogen, nuclear and geothermal — plus efficiency, policy and the technologies of the future.",
     topics: ["Introduction to Renewable Energy", "Solar Photovoltaic Systems", "Solar System Design and Installation", "Battery Storage Technologies", "Energy Management and Efficiency", "Electricity Generation and Distribution", "Thermal Energy: Heating, Cooling and Drying", "Clean Cooking and Bioenergy", "Transport Energy and E-Mobility", "Oil, Gas and Petroleum Fundamentals", "Hydrogen and Future Fuels", "Nuclear and Geothermal Energy", "Smart Grids", "Energy Modelling with HOMER and EnergyPLAN", "Energy Policy, Economics and Carbon Markets", "Sustainable Energy and Climate Change", "Biomass, Hydropower, Wind and Geothermal Energy"],
     projects: ["home-solar", "solar-light", "solar-irrigation", "solar-cold-box", "solar-dryer", "biogas", "briquettes", "pv-monitor", "energy-dashboard", "energy-analysis"] },
-  { id: "ai", page: "ai.html", icon: "fa-brain", tone: "navy",
+  { id: "ai", page: "energy.html#smart-energy", icon: "fa-brain", tone: "navy",
     t: "Artificial Intelligence & Technology",
     d: "Practical AI and emerging technology — generative AI, prompting, machine learning, Python, IoT and robotics — applied to real work.",
     topics: ["Introduction to Artificial Intelligence", "Generative AI", "ChatGPT and Prompt Engineering", "AI Tools for Productivity", "Introduction to Machine Learning", "Python Programming", "Internet of Things (IoT)", "Robotics and Automation", "AI for Agriculture", "AI for Business", "AI for Education and Research"],

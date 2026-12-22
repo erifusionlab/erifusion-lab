@@ -2,92 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.flutterwave.com https://*.flutterwave.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.flutterwave.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://formsubmit.co https://*.flutterwave.com https://*.f4b-flutterwave.com https://challenges.cloudflare.com; frame-src https://*.flutterwave.com https://*.f4b-flutterwave.com https://formsubmit.co https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Tools Directory | Erifusion Lab (EF)</title>
-  <meta name="description" content="A searchable directory of useful AI tools — assistants, research, design, video, programming, data analysis, education and productivity — with features, free or paid options, practical uses and official links." />
-  <meta name="theme-color" content="#f1f3f6" />
-  <meta property="og:title" content="AI Tools Directory — Erifusion Lab (EF)" />
-  <meta property="og:description" content="A searchable directory of useful AI tools — assistants, research, design, video, programming, data analysis, education and productivity — with features, free or paid options, practical uses and official links." />
-  <meta property="og:image" content="assets/img/logo-og.jpg" />
-  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/components.css?v=20261222m" />
-  <link rel="stylesheet" href="css/compact.css" />
-  <link rel="stylesheet" href="css/sectors.css" />
-  <link rel="stylesheet" href="css/hub.css?v=20261222e" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content="0; url=energy.html#smart-energy" />
+  <link rel="canonical" href="energy.html#smart-energy" />
+  <title>Moved — Smart energy &amp; analytics | Erifusion Lab</title>
 </head>
-<body data-page="ai-tools">
-<main>
-  <section class="page-hero" data-circuit="page">
-    <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i>/</i><a href="ai.html">AI &amp; Technology</a><i>/</i><span>AI Tools</span></nav>
-      <p class="eyebrow">AI tools directory</p>
-      <h1>Find the right <span class="grad">AI tool.</span></h1>
-      <p class="lead">What each tool does, its main features, whether it's free, and how you can use it for study, work or business — with a link to the official website.</p>
-    </div>
-  </section>
-
-  <section class="section" id="directory">
-    <div class="container">
-      <div class="filter-bar">
-        <label class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="toolQuery" placeholder="Search tools, e.g. “presentation”, “Python”, “research”" aria-label="Search AI tools" /></label>
-        <select id="toolPrice" aria-label="Filter by price">
-          <option value="">Any price</option>
-          <option value="free">Free only</option>
-          <option value="free-any">Has a free option</option>
-          <option value="paid">Paid only</option>
-        </select>
-        <span class="filter-count" id="toolCount" aria-live="polite"></span>
-      </div>
-      <div class="chips" id="toolCats" role="toolbar" aria-label="Categories"></div>
-      <div class="card-grid" id="aiDirectory"></div>
-      <p class="note-sm">Prices and features change often — check the official website before you pay. Erifusion Lab is not affiliated with these companies. Never paste private or confidential data into a public AI tool.</p>
-    </div>
-  </section>
-
-  <section class="section alt" id="prompts">
-    <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Prompt library</p><h2>Ready-made prompts <span class="grad">that work.</span></h2><p>Pick one, copy it, and replace the <mark>[brackets]</mark> with your details. Works with ChatGPT, Gemini, Copilot, Claude and others.</p></div>
-      <div data-prompts></div>
-    </div>
-  </section>
-
-  <section class="section" id="use-well">
-    <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Use AI well</p><h2>Five rules for <span class="grad">safe, useful AI.</span></h2></div>
-      <div class="feat-list">
-        <div class="feat"><i class="fa-solid fa-circle-check"></i><b>Verify facts</b><span>AI can be confidently wrong. Check names, numbers and sources.</span></div>
-        <div class="feat"><i class="fa-solid fa-user-lock"></i><b>Protect privacy</b><span>Don't share passwords, personal records or client data.</span></div>
-        <div class="feat"><i class="fa-solid fa-keyboard"></i><b>Prompt clearly</b><span>Give context, a task, an example and the format you want.</span></div>
-        <div class="feat"><i class="fa-solid fa-scale-balanced"></i><b>Be honest</b><span>Follow your school's or employer's rules on AI use, and say when you used it.</span></div>
-      </div>
-      <div class="sec-actions"><a class="btn btn-primary" href="research.html#insights"><i class="fa-solid fa-book-open"></i> Read: prompt engineering basics</a></div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="container cta-inner reveal">
-      <div><h2>Want AI working inside your business?</h2><p>We set up AI assistants, automations and staff training — practical and safe.</p></div>
-      <a href="support.html?sector=ai&amp;type=project" class="btn btn-dark">Talk to us <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-  </section>
-  <div style="height:90px"></div>
-</main>
-
-  <script src="js/data.js" defer></script>
-  <script src="js/academy-config.js" defer></script>
-  <script src="js/hub.js" defer></script>
-  <script src="js/lab.js" defer></script>
-  <script src="js/layout.js" defer></script>
-  <script src="js/search.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/sectors.js" defer></script>
-  <script src="js/chatbot.js" defer></script>
+<body style="font-family:sans-serif;background:#f1f3f6;color:#00163f;padding:40px">
+  <p>AI for energy is now part of our energy solutions. <a href="energy.html#smart-energy">Go to Smart energy &amp; analytics</a>.</p>
 </body>
 </html>
