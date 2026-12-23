@@ -52,7 +52,7 @@
     { n: 4, id: "2924pohqrXA", t: "Lesson 4 — Voltage, Current & Power for Solar PV (I-V Curve, MPP)", at: "2026-12-25T17:00:00Z" },
     { n: 5, id: "pNCA3swsoVE", t: "Lesson 5 — Series vs Parallel Connections Explained", at: "2026-12-26T17:00:00Z" },
     { n: 6, id: "v1wTYL0hWZA", t: "Lesson 6 — Solar Site Assessment: Where Should Your Panels Go?", at: "2026-12-27T17:00:00Z" },
-    { n: 7, id: "", t: "Lesson 7 — Solar PV System Sizing: How Many Solar Panels Do You Need?", at: "2026-12-28T17:00:00Z" }
+    { n: 7, id: "csrfLLKxfIY", t: "Lesson 7 — Solar PV System Sizing: How Many Solar Panels Do You Need?", at: "2026-12-28T17:00:00Z" }
   ];
   window.EF_VIDEOS = { CH, PLAYLISTS, LESSONS, COURSES };
 
