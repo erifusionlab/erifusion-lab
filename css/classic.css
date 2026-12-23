@@ -274,3 +274,6 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-grid.cl-compact p{font-size:.88rem;line-height:1.5;margin:0}
 @media(max-width:1000px){.cl-grid.c4.cl-compact{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.cl-grid.c4.cl-compact{grid-template-columns:1fr}}
+/* market stat cards link to their sources */
+.cl-srccard .cl-srcline{margin-top:10px;font-size:.78rem;font-weight:600;color:#f5b301;letter-spacing:.02em}
+.cl-srccard .cl-stat{padding-right:36px}
