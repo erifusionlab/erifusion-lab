@@ -11,7 +11,7 @@
 
   /* Playlists on the channel */
   const PLAYLISTS = [
-    { id: "PLBg2xOsCwLcw", t: "Solar PV Design Masterclass", d: "Free step-by-step course: from load assessment to a complete solar PV design.", n: "6 lessons", icon: "fa-solar-panel", star: true },
+    { id: "PLBg2xOsCwLcw", t: "Solar PV Design Masterclass", d: "Free step-by-step course: from load assessment to a complete solar PV design.", n: "7 lessons", icon: "fa-solar-panel", star: true },
     { id: "PLJzOfM98F_po", t: "Solar in 60 Seconds", d: "Quick Shorts — one solar idea, mistake or tip per minute.", n: "Shorts", icon: "fa-bolt" },
     { id: "PLTI2sDC9y2rI", t: "Solar Power Made Simple", d: "A plain-language full course on how solar systems work.", n: "Full course", icon: "fa-sun" },
     { id: "PLeRJ8jW7G_Lg", t: "Electricity Made Simple", d: "The electrical basics every energy user and installer needs.", n: "Video series", icon: "fa-plug" },
@@ -51,7 +51,8 @@
     { n: 3, id: "Bgl0IflLF7Q", t: "Lesson 3 — Inside a Solar Module + How to Read Its Datasheet", at: "2026-12-24T17:00:00Z" },
     { n: 4, id: "2924pohqrXA", t: "Lesson 4 — Voltage, Current & Power for Solar PV (I-V Curve, MPP)", at: "2026-12-25T17:00:00Z" },
     { n: 5, id: "pNCA3swsoVE", t: "Lesson 5 — Series vs Parallel Connections Explained", at: "2026-12-26T17:00:00Z" },
-    { n: 6, id: "v1wTYL0hWZA", t: "Lesson 6 — Solar Site Assessment: Where Should Your Panels Go?", at: "2026-12-27T17:00:00Z" }
+    { n: 6, id: "v1wTYL0hWZA", t: "Lesson 6 — Solar Site Assessment: Where Should Your Panels Go?", at: "2026-12-27T17:00:00Z" },
+    { n: 7, id: "", t: "Lesson 7 — Solar PV System Sizing: How Many Solar Panels Do You Need?", at: "2026-12-28T17:00:00Z" }
   ];
   window.EF_VIDEOS = { CH, PLAYLISTS, LESSONS, COURSES };
 
@@ -61,7 +62,11 @@
 
   /* Lesson list: [data-yt-lessons] */
   document.querySelectorAll("[data-yt-lessons]").forEach((host) => {
-    host.innerHTML = LESSONS.map((l) => live(l)
+    host.innerHTML = LESSONS.map((l) => live(l) && !l.id
+      ? `<a class="vl vl-live" href="${PL(PLAYLISTS[0].id)}" target="_blank" rel="noopener">
+          <span class="vl-thumb vl-num">${l.n}</span>
+          <span class="vl-txt"><b>${esc(l.t)}</b><small><i class="fa-brands fa-youtube"></i> Watch free on YouTube</small></span></a>`
+      : live(l)
       ? `<a class="vl vl-live" href="https://www.youtube.com/watch?v=${esc(l.id)}&list=${PLAYLISTS[0].id}" target="_blank" rel="noopener">
           <span class="vl-thumb"><img src="https://i.ytimg.com/vi/${esc(l.id)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" /><i class="fa-solid fa-play"></i></span>
           <span class="vl-txt"><b>${esc(l.t)}</b><small><i class="fa-brands fa-youtube"></i> Watch free on YouTube</small></span></a>`
