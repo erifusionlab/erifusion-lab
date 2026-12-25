@@ -284,3 +284,11 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-center-boxes .cl-srccard .cl-stat{padding:18px 0 0;white-space:nowrap}
 .cl-center-boxes .cl-grid article li{padding-left:0}
 .cl-center-boxes .cl-grid article li:before{display:none}
+
+/* investor page extras */
+.cl-intro{max-width:760px;margin:-4px auto 26px;text-align:center;color:var(--text-2,#3d4a66);line-height:1.65}
+.cl-tags{list-style:none;padding:0;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cl-tags li{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid rgba(0,22,63,.14);color:#00163f;font-weight:600;font-size:.92rem;box-shadow:0 6px 16px -12px rgba(0,22,63,.5)}
+.cl-legal{max-width:900px;margin:-50px auto 50px;padding:0 20px;text-align:center;font-size:.78rem;line-height:1.55;color:#6b7590}
+.cl-center-boxes .cl-subh{text-align:center;margin-top:34px}
+.cl-center-boxes .cl-grid article.cl-link h3{padding:0 30px}

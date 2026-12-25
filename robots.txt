@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /academy-admin.html
+Allow: /
+
+Sitemap: https://www.erifusionlab.com/sitemap.xml
