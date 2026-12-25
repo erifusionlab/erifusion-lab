@@ -403,9 +403,9 @@ window.EF_PRODUCT_CATS = [
 
 /* ---------- Home marketplace: promo ads (hero carousel) ---------- */
 window.EF_PROMOS = [
-  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Your hub for clean energy.",
-    d: "Solar power, mini-grids and clean cooking for homes, businesses and communities, designed, built and managed with care, starting in West Nile, Uganda.",
-    cta: "See our solutions", href: "services.html",
+  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Your integrated energy hub.",
+    d: "Renewable energy, project development, energy access, clean cooking, energy economics and markets, connected and delivered with care, starting in West Nile, Uganda.",
+    cta: "Explore our services", href: "services.html#expertise",
     chips: ["Discover", "Innovate", "Transform"] },
   { icon: "fa-handshake", tone: "gold", eyebrow: "Invest & partner", t: "More power. More people powered.",
     d: "Demand is rising fast and supply is unreliable. Join us in assessing the first sites and building the first pilot.",

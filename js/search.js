@@ -16,6 +16,8 @@
 
   // pages & key sections (current site)
   [
+    ["Our services — integrated energy hub", "Page", "services.html#expertise", "fa-layer-group", "services expertise renewable energy solar wind hydro biomass biogas hybrid project development feasibility design procurement commissioning operation maintenance energy access mini-grid electrification productive use e-mobility clean cooking lpg stoves ecooking energy economics markets market efficiency financial modelling lcoe tariff investment appraisal cost benefit policy regulation efficiency audit data ai gis forecasting training capacity", 9],
+    ["Energy economics & markets", "Service", "services.html#expertise", "fa-chart-line", "economics energy economics markets market efficiency tariff tariffs financial model lcoe cost of energy investment appraisal cost-benefit policy regulation affordability", 8],
     ["Home — clean energy for West Nile", "Page", "./", "fa-house", "home start main erifusion lab west nile uganda energy plan", 4],
     ["Our energy plan — generation, mini-grids, productive use, clean cooking, efficiency", "Section", "./#plan", "fa-bolt", "plan generation solar battery storage hydro mini-grid minigrid trading centre productive use milling cooling pumping clean cooking efficiency audit", 7],
     ["Why energy matters now — market facts", "Section", "./#market", "fa-chart-line", "market statistics investment compact shortfall mw access west nile electricity numbers", 6],

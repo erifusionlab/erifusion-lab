@@ -292,3 +292,7 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-legal{max-width:900px;margin:-50px auto 50px;padding:0 20px;text-align:center;font-size:.78rem;line-height:1.55;color:#6b7590}
 .cl-center-boxes .cl-subh{text-align:center;margin-top:34px}
 .cl-center-boxes .cl-grid article.cl-link h3{padding:0 30px}
+.cl-grid article .cl-fa{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(245,179,1,.14);color:#f5b301;font-size:1.15rem;margin-bottom:12px}
+.cl-areas article>p{color:#ffd25a;font-weight:600;margin:0 0 8px}
+.cl-areas article ul{margin-top:4px}
+.cl-btns.cl-center{justify-content:center;text-align:center;margin-top:28px}
