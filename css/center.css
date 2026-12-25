@@ -122,3 +122,70 @@
   .promo-art .r1{width:96px;height:96px}
   .promo-art .r2{width:112px;height:112px}
 }
+
+/* ---------- IntelliGrid loads: templates, library, checks, totals ---------- */
+.ig-tplbar,.ig-tplh,.ig-tpld,.ig-lib,.ig-checks{text-align:center}
+.ig-undo,.ig-addrow{justify-content:center}
+.ig-lib select{text-align:center;text-align-last:center;max-width:100%}
+.ig-checks ul{list-style:none;padding-left:0}
+.ig-ltable tfoot th,.ig-ltable tfoot th.ig-num{text-align:center}
+@media(min-width:861px){.ig-ltable td select[data-l="priority"]{min-width:124px}}
+/* phones: each load is a tidy labelled card */
+@media(max-width:860px){
+  .ig-app .ig-ltable tbody tr{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px}
+  .ig-app .ig-ltable tbody td{padding:0;min-width:0;align-self:end}
+  .ig-app .ig-ltable tbody td input,.ig-app .ig-ltable tbody td select{min-width:0;max-width:none}
+  .ig-app .ig-ltable tbody td select{padding:6px 14px 6px 4px!important}
+  .ig-app .ig-ltable tbody td:nth-child(1){grid-area:1/1/2/5!important}
+  .ig-app .ig-ltable tbody td:nth-child(13){grid-area:1/5/2/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(2){grid-area:2/1/3/3!important}
+  .ig-app .ig-ltable tbody td:nth-child(3){grid-area:2/3/3/5!important}
+  .ig-app .ig-ltable tbody td:nth-child(7){grid-area:2/5/3/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(5){grid-area:3/1/4/3!important}
+  .ig-app .ig-ltable tbody td:nth-child(6){grid-area:3/3/4/5!important}
+  .ig-app .ig-ltable tbody td:nth-child(8){grid-area:3/5/4/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(10){grid-area:4/1/5/4!important}
+  .ig-app .ig-ltable tbody td:nth-child(11){grid-area:4/4/5/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(4){grid-area:5/1/6/4!important}
+  .ig-app .ig-ltable tbody td:nth-child(9){grid-area:5/4/6/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(12){grid-area:6/1/7/7!important;font-weight:700}
+  .ig-app .ig-ltable tbody td[colspan]{grid-area:1/1/2/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(2)::before{content:"Qty"}
+  .ig-app .ig-ltable tbody td:nth-child(3)::before{content:"Power (W)"}
+  .ig-app .ig-ltable tbody td:nth-child(4)::before{content:"Power factor"}
+  .ig-app .ig-ltable tbody td:nth-child(5)::before{content:"From"}
+  .ig-app .ig-ltable tbody td:nth-child(6)::before{content:"To"}
+  .ig-app .ig-ltable tbody td:nth-child(7)::before{content:"Hours/day"}
+  .ig-app .ig-ltable tbody td:nth-child(8)::before{content:"Days"}
+  .ig-app .ig-ltable tbody td:nth-child(9)::before{content:"Months"}
+  .ig-app .ig-ltable tbody td:nth-child(10)::before{content:"Starting surge"}
+  .ig-app .ig-ltable tbody td:nth-child(11)::before{content:"Priority"}
+  .ig-app .ig-ltable tbody td:nth-child(12)::before{content:"kWh/day";display:inline;margin-right:6px}
+  .ig-app .ig-ltable tbody td:nth-child(1)::before,.ig-app .ig-ltable tbody td:nth-child(13)::before{content:none}
+  .ig-app .ig-ltable tfoot{display:block}
+  .ig-app .ig-ltable tfoot tr{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+  .ig-app .ig-ltable tfoot th{border:0;padding:0;background:none}
+  .ig-app .ig-ltable tfoot th:empty{display:none}
+  .ig-app .ig-ltable tfoot th.ig-num::after{content:" kWh/day"}
+}
+/* room for the longest words */
+@media(min-width:861px){
+  .ig-ltable td select[data-l="surge"]{min-width:134px}
+  .ig-ltable td select[data-l="priority"]{min-width:130px}
+  .ig-ltable td input[type=number]{max-width:70px}
+}
+@media(max-width:860px){
+  .ig-app .ig-ltable tbody td:nth-child(5){grid-area:3/1/4/4!important}
+  .ig-app .ig-ltable tbody td:nth-child(6){grid-area:3/4/4/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(8){grid-area:4/1/5/4!important}
+  .ig-app .ig-ltable tbody td:nth-child(11){grid-area:4/4/5/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(10){grid-area:5/1/6/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(4){grid-area:6/1/7/4!important}
+  .ig-app .ig-ltable tbody td:nth-child(9){grid-area:6/4/7/7!important}
+  .ig-app .ig-ltable tbody td:nth-child(12){grid-area:7/1/8/7!important}
+}
+@media(min-width:861px){
+  .ig-ltable td select{font-size:12.5px!important}
+  .ig-ltable td select[data-l="days"]{min-width:104px}
+  .ig-ltable input[data-l="name"]{min-width:130px}
+}
