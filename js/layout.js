@@ -56,17 +56,18 @@ window.EF_CONTACT = {
      pages = data-page values that highlight this item */
   const MENU = [
     { href: "./", label: "Home", pages: ["home"] },
+    { href: "about.html", label: "About", pages: ["about"] },
     { href: "services.html", label: "Solutions", pages: ["services", "energy"] },
     { href: "videos.html", label: "Resources", pages: ["solar", "videos"], dd: [
-      ["solar-designer.html", "fa-sun", "Solar Planner", "Size your solar &amp; battery free"],
-      ["videos.html", "fa-play", "Free courses", "Solar PV Masterclass &amp; more on YouTube"]
+      ["solar-designer.html", "fa-sun", "Solar Planner", "Size solar &amp; batteries for free"],
+      ["videos.html", "fa-play", "Free video courses", "Solar PV Design Masterclass on YouTube"]
     ] },
-    { href: "research.html", label: "R&amp;D", pages: ["research"], dd: [
+    { href: "research.html", label: "Research", pages: ["research", "survey"], dd: [
+      ["research.html", "fa-flask", "Research", "Evidence for better energy decisions"],
       ["./#innovation", "fa-lightbulb", "Innovation", "Creative ideas &amp; smart energy"],
-      ["research.html", "fa-flask", "Research", "Evidence for better energy decisions"]
+      ["survey.html", "fa-clipboard-list", "Energy survey", "Share how you use and pay for energy"]
     ] },
-    { href: "about.html", label: "About", pages: ["about"] },
-    { href: "investors.html", label: "Invest & Partner", pages: ["investors"] }
+    { href: "investors.html", label: "Invest &amp; Partner", pages: ["investors"] }
   ];
   /* Section tabs: pages that share one menu item get a tab strip in their page header */
   const SECTION_TABS = [];
@@ -87,7 +88,7 @@ window.EF_CONTACT = {
       ${m.foot ? `<a class="dd-foot" href="${m.foot[0]}"><i class="fa-solid fa-bolt"></i> ${m.foot[1]} <i class="fa-solid fa-arrow-right"></i></a>` : ""}</div></div>`;
     if (!m.dd) return top;
     return `<div class="nav-item has-dd">${top}<button type="button" class="dd-toggle" aria-expanded="false" aria-label="Show ${m.label} menu"><i class="fa-solid fa-chevron-down"></i></button>
-      <div class="dd dd-two"><div class="dd-grid">${m.dd.map(([h, ic, t, d]) => `<a class="dd-link" href="${h}"><i class="fa-solid ${ic}"></i><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>
+      <div class="dd dd-one"><div class="dd-grid">${m.dd.map(([h, ic, t, d]) => `<a class="dd-link" href="${h}"><i class="fa-solid ${ic}"></i><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>
       ${m.foot ? `<a class="dd-foot" href="${m.foot[0]}"><i class="fa-solid fa-bolt"></i> ${m.foot[1]} <i class="fa-solid fa-arrow-right"></i></a>` : ""}</div></div>`;
   }).join("");
   const header = document.createElement("header");

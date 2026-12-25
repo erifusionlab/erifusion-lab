@@ -546,3 +546,7 @@ body .mk-head.mk-head-center .mk-sub { margin-left: auto; margin-right: auto; }
 .dd-h { margin: 4px 12px 6px; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink, #8a6400); }
 @media (max-width: 1024px) { .dd-cols { grid-template-columns: 1fr; } }
 .dd-mega .dd-cols { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); } .dd-cols > div { min-width: 0; } @media (max-width: 1024px) { .dd-mega .dd-cols { grid-template-columns: 1fr; } }
+
+/* single-column dropdown (tidy menu, 25 Dec 2026) */
+.dd-one{width:340px}.dd-one .dd-grid{grid-template-columns:1fr}
+@media (max-width:1024px){.dd-one{width:auto}}
