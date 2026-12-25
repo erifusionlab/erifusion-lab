@@ -545,7 +545,7 @@
     const msgs = [];
     for (const raw of [...list]) {
       if (uploads.length >= MAX_FILES) { msgs.push(`Maximum ${MAX_FILES} files.`); break; }
-      if (!/^image\//.test(raw.type) && raw.type !== "application/pdf") { msgs.push(`${raw.name}: only images or PDF.`); continue; }
+      if (!/^image\/(jpeg|png|webp|gif|heic|heif)$/.test(raw.type) && raw.type !== "application/pdf") { msgs.push(`${raw.name}: only photos (JPG, PNG, WebP, HEIC) or PDF.`); continue; }
       const file = await shrink(raw);
       if (totalSize() + file.size > MAX_TOTAL) { msgs.push(`${raw.name}: total would exceed 10 MB.`); continue; }
       uploads.push({ file, url: /^image\//.test(file.type) ? URL.createObjectURL(file) : "" });

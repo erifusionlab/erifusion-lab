@@ -1,12 +1,15 @@
-# Security headers for Cloudflare Pages or Netlify (ignored by GitHub Pages,
-# which cannot set headers — the pages' <meta> security policy still applies).
+# HTTP security headers. GitHub Pages ignores this file (it cannot set headers); each page's
+# <meta> Content-Security-Policy and referrer policy still apply. These headers take effect
+# if the site is ever served through Cloudflare Pages or Netlify.
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=(self "https://checkout.flutterwave.com")
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), usb=(), payment=(), serial=(), bluetooth=(), hid=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-site
+  X-Permitted-Cross-Domain-Policies: none
   Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests
 
 /academy-admin.html

@@ -127,11 +127,11 @@ window.EF_CONTACT = {
         ${SOCIAL.length ? `<div class="foot-social">${SOCIAL.map((x) => `<a href="${esc(C[x.k])}" target="_blank" rel="noopener" aria-label="Erifusion Lab on ${x.n}" title="${x.n}"><i class="fa-brands ${x.icon}"></i></a>`).join("")}</div>` : ""}
       </div>
       <div><h5>Explore</h5><a href="services.html#expertise">Our services</a><a href="research.html">Research</a><a href="videos.html">Free video lessons</a><a href="solar-designer.html">Solar planner</a><a href="intelligrid.html">IntelliGrid</a><a href="survey.html">Energy survey</a></div>
-      <div><h5>Company</h5><a href="investors.html">Invest &amp; Partner</a><a href="about.html">About us</a><a href="support.html?sector=energy&amp;type=project">Contact us</a></div>
+      <div><h5>Company</h5><a href="investors.html">Invest &amp; Partner</a><a href="about.html">About us</a><a href="support.html?sector=energy&amp;type=project">Contact us</a><a href="security.html">Security &amp; privacy</a></div>
       <div class="foot-office"><h5>Our office</h5><a class="foot-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Adjumani%2C+West+Nile%2C+Uganda" target="_blank" rel="noopener" title="Open West Nile and Adjumani in Google Maps"><svg class="foot-map" viewBox="0 0 230 236" role="img" aria-label="Map of Uganda showing our office in Adjumani"><polygon class="fm-land" points="58.4,36.4 71.2,24.4 86.0,29.6 102.0,32.0 112.0,35.6 131.6,24.4 144.0,20.8 164.8,26.0 183.6,7.2 202.0,29.2 208.0,52.0 222.0,78.0 220.0,110.0 206.0,131.2 188.0,152.0 180.8,172.0 180.0,216.0 124.0,216.0 92.0,216.0 56.0,216.8 42.8,218.4 30.0,230.0 7.2,231.2 8.0,200.0 12.8,174.0 20.0,158.0 22.4,142.8 32.0,132.0 52.0,114.0 76.0,90.0 64.0,82.0 54.0,72.0 60.0,56.0 58.4,36.4"/><polygon class="fm-wn" points="58.4,36.4 71.2,24.4 86.0,29.6 102.0,32.0 112.0,35.6 118.0,47.2 110.0,56.8 98.0,59.2 86.0,72.0 80.8,84.0 76.0,90.0 64.0,82.0 54.0,72.0 60.0,56.0 58.4,36.4"/><text class="fm-lbl fm-wnl" x="62.0" y="66.0">West Nile</text><polygon class="fm-lake" points="94.0,216.0 180.0,216.0 180.8,172.0 168.0,168.0 152.0,160.8 140.0,170.0 128.0,166.0 116.0,172.0 108.0,178.0 98.0,190.0 94.0,216.0"/><circle class="fm-city" cx="127.2" cy="162.0" r="3"/><circle class="fm-hy" cx="113.6" cy="86.0" r="5.5"><title>Karuma hydropower (600 MW) (approximate location)</title></circle><circle class="fm-hy" cx="144.0" cy="144.4" r="5.5"><title>Isimba hydropower (183 MW) (approximate location)</title></circle><circle class="fm-hy" cx="149.6" cy="156.0" r="5.5"><title>Bujagali hydropower (250 MW) (approximate location)</title></circle><circle class="fm-hy" cx="151.6" cy="159.2" r="5.5"><title>Nalubaale & Kiira hydropower, Jinja (approximate location)</title></circle><circle class="fm-hy" cx="62.0" cy="76.0" r="5.5"><title>Nyagak hydropower, Zombo (West Nile) (approximate location)</title></circle><circle class="fm-hy" cx="28.0" cy="166.0" r="5.5"><title>Rwenzori small hydropower, Kasese (approximate location)</title></circle><circle class="fm-so" cx="168.0" cy="107.2" r="5.5"><title>Soroti solar plant (10 MW) (approximate location)</title></circle><circle class="fm-so" cx="191.2" cy="148.4" r="5.5"><title>Tororo solar plant (10 MW) (approximate location)</title></circle><circle class="fm-so" cx="98.0" cy="174.0" r="5.5"><title>Kabulasoke solar plant (20 MW) (approximate location)</title></circle><circle class="fm-th" cx="131.2" cy="161.6" r="5.5"><title>Namanve thermal plant, Kampala (approximate location)</title></circle><circle class="fm-th" cx="60.8" cy="55.2" r="5.5"><title>Arua thermal plant (West Nile) (approximate location)</title></circle><circle class="fm-ring" cx="95.6" cy="40.8" r="9"/><path class="fm-pin" d="M95.6 41.8 c-5 -7 -8 -10 -8 -14 a8 8 0 0 1 16 0 c0 4 -3 7 -8 14z"/><circle cx="95.6" cy="27.799999999999997" r="3" fill="#00163f"/><text class="fm-lbl fm-adj" x="106.6" y="30.799999999999997">Adjumani</text></svg></a><p class="fm-legend"><span><i class="fm-k hy"></i>Hydro</span><span><i class="fm-k so"></i>Solar</span><span><i class="fm-k th"></i>Thermal</span></p><p class="foot-addr"><i class="fa-solid fa-location-dot"></i> <b>Adjumani</b>, West Nile, Uganda</p><p class="foot-serve">Serving Uganda &amp; East Africa</p><a class="foot-maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Adjumani%2C+West+Nile%2C+Uganda" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot"></i> View on Google Maps</a></div>
     </div>
     <div class="container foot-bottom">
-      <p>© ${year} Erifusion Lab (EF). All rights reserved.</p>
+      <p>© ${year} Erifusion Lab (EF). All rights reserved. · <a href="security.html#privacy">Privacy</a> · <a href="security.html#report">Report a security issue</a></p>
       <p class="motto small"><span>DISCOVER</span><i>|</i><span class="gold">INNOVATE</span><i>|</i><span>TRANSFORM</span></p>
     </div>`;
   document.body.append(footer);
@@ -235,6 +235,7 @@ window.EF_CONTACT = {
      EF.sendMail(fields, subject, replyTo, files) → true / false
      EF.mailStatus = { reason: "ok" | "local" | "activation" | "rejected" | "network", message } */
   EF.isLocal = location.protocol === "file:";
+  const LOADED = Date.now();
   EF.mailStatus = { reason: "", message: "" };
   const MAIL_URL = "https://formsubmit.co/";
   const meta = (subject, replyTo) => Object.assign({ _subject: subject, _template: "table", _captcha: "false" }, replyTo ? { _replyto: replyTo } : {});
@@ -300,6 +301,21 @@ window.EF_CONTACT = {
       EF.mailStatus = { reason: "network", message: "Offline" };
       return false;
     }
+    /* Anti-abuse: bots submit instantly and repeatedly; people do not. */
+    if (Date.now() - LOADED < 4000) { EF.mailStatus = { reason: "rejected", message: "Sent too fast" }; return false; }
+    let log = []; try { log = JSON.parse(localStorage.getItem("ef.mail.log") || "[]").filter((t) => Date.now() - t < 600000); } catch (e) { log = []; }
+    if (log.length >= 4 || (log.length && Date.now() - log[log.length - 1] < 20000)) {
+      EF.mailStatus = { reason: "limit", message: "Please wait a minute before sending another message." };
+      return false;
+    }
+    /* Clean every value: no control characters, sensible lengths, a valid reply address only */
+    const tidy = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").slice(0, n);
+    const safe = {};
+    Object.entries(fields || {}).slice(0, 60).forEach(([k, v]) => { const key = tidy(k, 80).replace(/[\r\n]/g, " ").trim(); if (key && !key.startsWith("_")) safe[key] = tidy(v, 5000); });
+    fields = safe;
+    subject = tidy(subject, 150).replace(/[\r\n]+/g, " ");
+    replyTo = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i.test(String(replyTo || "")) ? String(replyTo) : "";
+    files = (files || []).slice(0, 10);
     let r;
     if (files && files.length) {
       // Make sure the address is active first (AJAX gives a readable answer), then upload.
@@ -309,6 +325,7 @@ window.EF_CONTACT = {
       r = await sendAjax(fields, subject, replyTo);
     }
     EF.mailStatus = r;
+    if (r.reason === "ok") { log.push(Date.now()); try { localStorage.setItem("ef.mail.log", JSON.stringify(log)); } catch (e) { /* storage unavailable */ } }
     return r.reason === "ok";
   };
   EF.mailtoLink = (subject, body) => `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

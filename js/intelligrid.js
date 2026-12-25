@@ -78,6 +78,18 @@
   }
 
   /* ---------- store ---------- */
+  /* Security: imported files are untrusted. Strip markup characters from every text value,
+     cap text length and nesting, and drop prototype-polluting keys. */
+  const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+  function clean(v, depth = 0) {
+    if (depth > 12) return null;
+    if (typeof v === "string") return v.replace(/[<>"'`\u0000-\u001f]/g, "").slice(0, 300);
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    if (typeof v === "boolean" || v == null) return v;
+    if (Array.isArray(v)) return v.slice(0, 20000).map((x) => clean(x, depth + 1));
+    if (typeof v === "object") { const o = {}; Object.keys(v).slice(0, 5000).forEach((k) => { if (!BAD_KEYS.has(k)) o[clean(k, depth + 1)] = clean(v[k], depth + 1); }); return o; }
+    return null;
+  }
   let store;
   try { store = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { store = null; }
   if (!store || !Array.isArray(store.sites) || !store.sites.length) { const s = blankSite(); store = { sites: [s], active: s.id }; }
@@ -714,7 +726,7 @@
     const recs = R.adv.recs.filter((r) => !R.dismissed.has(r.title)).slice(0, 8);
     const css = "body{font-family:Inter,Arial,sans-serif;color:#0b1b3a;margin:28px;font-size:12px}h1{font-size:20px;margin:0}h2{font-size:14px;margin:18px 0 6px;color:#00163f;border-bottom:2px solid #f5b301;padding-bottom:3px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d6dbe6;padding:4px 6px;text-align:center;vertical-align:middle}th{background:#f1f3f6}.m{color:#556;font-size:11px}.b{color:#b42318;font-weight:700}";
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>IntelliGrid report — ${esc(c.name)}</title><style>${css}</style></head><body>
-      <h1>IntelliGrid energy report — ${esc(c.name)}</h1><p class="m">Erifusion Lab · www.erifusionlab.com · generated ${new Date().toLocaleString("en-GB")} · ${esc(c.site.name || "")} (${c.site.lat}, ${c.site.lon})</p>
+      <h1>IntelliGrid energy report — ${esc(c.name)}</h1><p class="m">Erifusion Lab · www.erifusionlab.com · generated ${new Date().toLocaleString("en-GB")} · ${esc(c.site.name || "")} (${f1(+c.site.lat, 4)}, ${f1(+c.site.lon, 4)})</p>
       <p class="m">All values are estimates, simulations or forecasts from user-entered data${measured() ? " and uploaded meter history" : ""}. Weather: ${esc(R.wxMeta.source)}. Estimate quality: ${esc(R.q.level)} (${R.q.score}/100). Advisory only.</p>
       <h2>System</h2><table><tr><th>PV</th><td>${f1(+c.pv.kwp, 2)} kWp, tilt ${esc(c.pv.tilt || "auto")}°, losses ${esc(c.pv.losses)}%</td><th>Inverter</th><td>${esc(c.inverter.type)}, ${f1(R.sim.D.invKw, 2)} kW</td></tr><tr><th>Battery</th><td>${f1(R.sim.D.cap, 1)} kWh, reserve ${esc(c.battery.minSoc)}%</td><th>Backup</th><td>${c.grid.enabled ? "Grid" : "No grid"}${(c.gens || []).length ? " · " + c.gens.map((g) => esc(g.name) + " " + esc(g.kw) + " kW").join(", ") : ""}</td></tr><tr><th>Strategy</th><td>${esc(E.STRATEGIES[c.strategy])}</td><th>Loads</th><td>${(c.loads || []).length} items</td></tr></table>
       <h2>7-day summary (forecast)</h2><table><tr><th>Day</th><th>Solar AC kWh</th><th>Demand kWh</th><th>Unmet kWh</th><th>Grid kWh</th><th>Generator h</th><th>Cost (${esc(c.currency)})</th><th>Renewable %</th><th>Min SOC %</th></tr>${days.map((d) => `<tr><td>${esc(d.n)}</td><td>${f1(d.pv, 1)}</td><td>${f1(d.s.demand, 1)}</td><td${d.s.unmet > 0.01 ? ' class="b"' : ""}>${f1(d.s.unmet, 1)}</td><td>${f1(d.s.gridImport, 1)}</td><td>${d.s.genHours}</td><td>${f1(d.s.cost, 0)}</td><td>${f1(d.s.renewShare * 100, 0)}</td><td>${f1(d.s.minSoc, 0)}</td></tr>`).join("")}<tr><th>Total</th><th>${f1(sum(days.map((d) => d.pv)), 1)}</th><th>${f1(s.demand, 1)}</th><th>${f1(s.unmet, 1)}</th><th>${f1(s.gridImport, 1)}</th><th>${s.genHours}</th><th>${f1(s.cost, 0)}</th><th>${f1(s.renewShare * 100, 0)}</th><th>${f1(s.minSoc, 0)}</th></tr></table>
@@ -814,7 +826,8 @@
       compute(); return;
     }
     if (t.id === "xImp" && t.files[0]) {
-      try { const d = JSON.parse(await t.files[0].text()); if (!d || d.app !== "IntelliGrid" || !d.store || !Array.isArray(d.store.sites)) throw new Error("not IntelliGrid"); store = d.store; Object.entries(d.meters || {}).forEach(([id, m]) => { if (m) localStorage.setItem(meterKey(id), JSON.stringify(m)); }); save(); R.wx = null; render(); loadWeather(); flash("Data imported."); }
+      if (t.files[0].size > 25e6) { flash("File too large (max 25 MB).", true); return; }
+      try { const d = clean(JSON.parse(await t.files[0].text())); if (!d || d.app !== "IntelliGrid" || !d.store || !Array.isArray(d.store.sites)) throw new Error("not IntelliGrid"); store = d.store; store.sites.forEach((x) => { if (x.site) { x.site.lat = Number.isFinite(+x.site.lat) ? +x.site.lat : ""; x.site.lon = Number.isFinite(+x.site.lon) ? +x.site.lon : ""; } }); Object.entries(d.meters || {}).forEach(([id, m]) => { if (m && /^[\w-]{1,40}$/.test(id)) localStorage.setItem(meterKey(id), JSON.stringify(m)); }); save(); R.wx = null; render(); loadWeather(); flash("Data imported."); }
       catch (err) { flash("That file is not an IntelliGrid export.", true); }
       return;
     }

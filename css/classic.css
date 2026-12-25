@@ -307,3 +307,11 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-grid article .cl-pstage span{display:inline-block;padding:3px 10px;margin-right:6px;border-radius:6px;background:#f5b301;color:#00163f;font-weight:700;font-size:.74rem;letter-spacing:.02em;text-transform:uppercase}
 .cl-also{text-align:center;margin:26px 0 4px;color:#00163f}
 .cl-grid article .cl-pstage a{color:#ffd25a;text-decoration:underline;font-weight:700}
+/* Security & privacy page tables */
+.cl-table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid #d6dbe6;border-radius:12px;background:#fff}
+.cl-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.cl-table th,.cl-table td{padding:11px 14px;border-bottom:1px solid #e6e9f0;text-align:center;vertical-align:middle}
+.cl-table thead th{background:#00163f;color:#fff;font-weight:700}
+.cl-table tbody tr:last-child td{border-bottom:0}
+.cl-table tbody tr:nth-child(even) td{background:#f6f8fb}
+.cl-grid article ul{margin:8px 0 0;padding-left:18px;text-align:left}

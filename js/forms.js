@@ -19,6 +19,7 @@
       const ok = window.EF && EF.sendMail ? await EF.sendMail(data, subject, replyTo) : false;
       button.disabled = false;
       if (ok) { form.reset(); status.textContent = form.dataset.thanks; return; }
+      if (EF.mailStatus && EF.mailStatus.reason === "limit") { status.textContent = EF.mailStatus.message; return; }
       status.textContent = "We could not send this. Your answers are still here. ";
       const a = document.createElement("a");
       const body = Object.entries(data).map(([k, v]) => k + ": " + v).join("\n");
