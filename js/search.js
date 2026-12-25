@@ -19,7 +19,6 @@
     ["Home — clean energy for West Nile", "Page", "./", "fa-house", "home start main erifusion lab west nile uganda energy plan", 4],
     ["Our energy plan — generation, mini-grids, productive use, clean cooking, efficiency", "Section", "./#plan", "fa-bolt", "plan generation solar battery storage hydro mini-grid minigrid trading centre productive use milling cooling pumping clean cooking efficiency audit", 7],
     ["Why energy matters now — market facts", "Section", "./#market", "fa-chart-line", "market statistics investment compact shortfall mw access west nile electricity numbers", 6],
-    ["Our energy roadmap — now, next, then", "Section", "./#roadmap", "fa-route", "roadmap pilot first sites plan timeline", 5],
     ["Our motto — Discover | Innovate | Transform", "Section", "./#motto", "fa-quote-left", "motto slogan discover innovate transform values method", 7],
     ["How we innovate", "Section", "about.html#innovation", "fa-lightbulb", "innovation innovate creativity creative ideas pilot test data digital", 5],
     ["Innovation & creativity", "Section", "./#innovation", "fa-lightbulb", "innovation creativity smart energy ai machine learning forecasting new business models pay as you go research prototype", 6],
