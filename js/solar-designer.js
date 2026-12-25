@@ -448,10 +448,18 @@
         <div class="sd-cost-txt"><h4><i class="fa-solid fa-file-invoice-dollar"></i> Costing &amp; installation</h4>
           <p>Prices depend on equipment brands, your site and transport, so we don't show them here. Our engineers will check this design, send a full costed quotation (equipment, installation and commissioning), and can install and manage the system for you.</p>
           <ul><li>Design check by an engineer</li><li>Itemised quotation</li><li>Installation &amp; commissioning</li><li>Monitoring &amp; maintenance</li></ul></div>
-        <div class="sd-cost-btns"><a class="btn btn-primary" href="support.html?msg=${encodeURIComponent("Please check my solar plan and send a costed quotation for installation.\n\n" + summary)}"><i class="fa-solid fa-user-gear"></i> Consult our experts</a><button type="button" class="btn btn-ghost" id="sdPrint"><i class="fa-solid fa-print"></i> Print / save as PDF</button></div>
+        <div class="sd-cost-btns"><a class="btn btn-primary" href="support.html?msg=${encodeURIComponent("Please check my solar plan and send a costed quotation for installation.\n\n" + summary)}"><i class="fa-solid fa-user-gear"></i> Consult our experts</a><button type="button" class="btn btn-ghost" id="sdPrint"><i class="fa-solid fa-print"></i> Print / save as PDF</button><button type="button" class="btn btn-ghost" id="sdToIg"><i class="fa-solid fa-brain"></i> Optimise in IntelliGrid</button></div>
       </div>
       <p class="sd-rep-foot">Designed by <b>${esc(designer)}</b> for <b>${esc(client)}</b> with the <b>Erifusion Lab Solar Planner</b> · Discover · Innovate · Transform · erifusionlab@gmail.com · Preliminary estimate: have it checked by an engineer before buying or installing equipment.</p>`;
     out.querySelector("#sdPrint").onclick = () => window.print();
+    out.querySelector("#sdToIg").onclick = () => {
+      try {
+        sessionStorage.setItem("ef.ig.handoff", JSON.stringify({ at: Date.now(), name: client + " (from Solar Planner)", lat: S.loc.lat, lon: S.loc.lon, place: S.loc.name, type: $("#sdProj").value,
+          kwp: +(arrayW / 1000).toFixed(2), invKw: +(invKW * pf).toFixed(2), invKva: invKW, batKwh: type === "ongrid" ? 0 : +(+batKWh).toFixed(1), chem: bat, sysType: type,
+          loads: S.loads.map((l) => ({ name: l.n, qty: l.q, w: l.w, from: l.f, to: l.t, hours: l.h, surge: LT[l.y].s })) }));
+      } catch (e) { /* storage blocked: open IntelliGrid empty */ }
+      location.href = "intelligrid.html";
+    };
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 })();

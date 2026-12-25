@@ -306,3 +306,4 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-grid article .cl-pstage{margin:10px 0 0;font-size:.82rem;color:#d5ddef}
 .cl-grid article .cl-pstage span{display:inline-block;padding:3px 10px;margin-right:6px;border-radius:6px;background:#f5b301;color:#00163f;font-weight:700;font-size:.74rem;letter-spacing:.02em;text-transform:uppercase}
 .cl-also{text-align:center;margin:26px 0 4px;color:#00163f}
+.cl-grid article .cl-pstage a{color:#ffd25a;text-decoration:underline;font-weight:700}
