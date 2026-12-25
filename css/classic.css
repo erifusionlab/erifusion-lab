@@ -296,3 +296,4 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-areas article>p{color:#ffd25a;font-weight:600;margin:0 0 8px}
 .cl-areas article ul{margin-top:4px}
 .cl-btns.cl-center{justify-content:center;text-align:center;margin-top:28px}
+.cl-center-boxes .cl-grid article .cl-fa{margin-left:auto;margin-right:auto}
