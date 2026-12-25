@@ -660,7 +660,7 @@ mark { background: var(--gold-soft); color: var(--gold-ink); padding: 0 2px; bor
 }
 
 /* Solar Planner v4: project details, load types, design factors, sizing checks */
-.sd-req{color:#c2410c}
+.sd-req{color:#d92d20}
 .sd-grid.sd-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){.sd-grid.sd-grid-3{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.sd-grid.sd-grid-3{grid-template-columns:1fr}}

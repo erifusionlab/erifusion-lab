@@ -200,9 +200,10 @@
   const fld = (label, path, o = {}) => {
     const v = get(path); const adv = o.adv ? " ig-adv" : "";
     const hint = o.hint ? `<small>${o.hint}</small>` : "";
-    if (o.sel) return `<label class="ig-f${adv}"><span>${label}</span><select data-k="${path}">${o.sel.map(([a, b]) => `<option value="${esc(a)}"${String(v) === String(a) ? " selected" : ""}>${esc(b)}</option>`).join("")}</select>${hint}</label>`;
+    const miss = o.req && (v === "" || v == null) ? " sd-invalid" : "";
+    if (o.sel) return `<label class="ig-f${adv}"><span>${label}${o.req ? ' <b class="sd-req" aria-hidden="true">*</b>' : ""}</span><select data-k="${path}"${o.req ? " required" : ""}>${o.sel.map(([a, b]) => `<option value="${esc(a)}"${String(v) === String(a) ? " selected" : ""}>${esc(b)}</option>`).join("")}</select>${hint}</label>`;
     if (o.chk) return `<label class="ig-f ig-chk${adv}"><input type="checkbox" data-k="${path}"${v ? " checked" : ""}/> <span>${label}</span>${hint}</label>`;
-    return `<label class="ig-f${adv}"><span>${label}${o.unit ? ` <em>(${o.unit})</em>` : ""}${o.req ? ' <b class="sd-req">*</b>' : ""}</span><input type="${o.text ? "text" : "number"}" data-k="${path}" value="${esc(v == null ? "" : v)}"${o.min != null ? ` min="${o.min}"` : ""}${o.max != null ? ` max="${o.max}"` : ""} step="${o.step || "any"}" placeholder="${esc(o.ph || "")}"${o.text ? ' maxlength="80"' : ""}/>${hint}</label>`;
+    return `<label class="ig-f${adv}"><span>${label}${o.unit ? ` <em>(${o.unit})</em>` : ""}${o.req ? ' <b class="sd-req" aria-hidden="true">*</b>' : ""}</span><input class="${miss}" type="${o.text ? "text" : "number"}" data-k="${path}"${o.req ? ' required aria-required="true"' : ""} value="${esc(v == null ? "" : v)}"${o.min != null ? ` min="${o.min}"` : ""}${o.max != null ? ` max="${o.max}"` : ""} step="${o.step || "any"}" placeholder="${esc(o.ph || "")}"${o.text ? ' maxlength="80"' : ""}/>${hint}</label>`;
   };
   function get(path) { return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), cfg()); }
   function set(path, val) { const ks = path.split("."); let o = cfg(); ks.slice(0, -1).forEach((k) => { if (o[k] == null) o[k] = {}; o = o[k]; }); o[ks[ks.length - 1]] = val; }
@@ -257,50 +258,68 @@
     return `<aside class="ig-quality ig-q-${q.level.toLowerCase()}"><h4><i class="fa-solid fa-signal"></i> Estimate quality: ${q.level} <small>(${q.score}/100)</small></h4>
       ${q.missing.length ? `<p>What would improve it most:</p><ul>${q.missing.slice(0, 6).map(([a, b]) => `<li><b>${esc(a)}</b> — ${esc(b)}</li>`).join("")}</ul>` : "<p>All key inputs are provided.</p>"}</aside>`;
   }
+  function missingRequired(c = cfg()) {
+    const m = []; const e = (v) => v === "" || v == null;
+    if (!String(c.name || "").trim()) m.push("Site name");
+    if (!hasLoc(c)) m.push("Location (latitude and longitude)");
+    if (e(c.pv.kwp)) m.push("Installed PV capacity");
+    if (e(c.inverter.kw)) m.push("Inverter rated power");
+    if (c.inverter.type !== "gridtied") { if (e(c.battery.kwh)) m.push("Battery capacity"); if (e(c.battery.minSoc)) m.push("Battery minimum reserve"); if (e(c.battery.startSoc)) m.push("Battery level at the start of today"); }
+    (c.gens || []).forEach((g, i) => { if (!String(g.name || "").trim() || e(g.kw) || e(g.price)) m.push(`Generator ${i + 1}: name, rated output and fuel price`); });
+    if (c.inverter.type !== "offgrid" && c.grid.enabled) { if (e(c.grid.price)) m.push("Grid flat tariff"); if ((c.grid.tou || []).some((b) => e(b.price))) m.push("Price of each time-of-use band"); }
+    if (!(c.loads || []).length) m.push("At least one load (Loads tab)");
+    else if (c.loads.some((l) => !String(l.name || "").trim() || e(l.qty) || e(l.w))) m.push("Name, quantity and power of every load");
+    return m;
+  }
+  function reqNote() {
+    const m = missingRequired();
+    return `<p class="ig-reqnote"><b class="sd-req" aria-hidden="true">*</b> = must be filled. Fields without a star are optional: leave them blank and IntelliGrid uses a stated assumption.</p>` +
+      (m.length ? `<p class="ig-reqmiss"><i class="fa-solid fa-triangle-exclamation"></i> Still to fill: ${m.map(esc).join(" · ")}</p>` : `<p class="ig-reqok"><i class="fa-solid fa-check"></i> All required fields are filled.</p>`);
+  }
   function vSetup() {
     const c = cfg(); const it = c.inverter.type;
     const gens = (c.gens || []).map((g, i) => `<div class="ig-rowcard" data-gen="${i}"><div class="ig-grid4">
-      <label class="ig-f"><span>Name</span><input type="text" data-g="name" value="${esc(g.name)}" maxlength="40"/></label>
-      <label class="ig-f"><span>Rated output <em>(kW)</em></span><input type="number" min="0" step="any" data-g="kw" value="${esc(g.kw)}"/></label>
+      <label class="ig-f"><span>Name <b class="sd-req" aria-hidden="true">*</b></span><input type="text" required data-g="name" value="${esc(g.name)}" maxlength="40"/></label>
+      <label class="ig-f"><span>Rated output <em>(kW)</em> <b class="sd-req" aria-hidden="true">*</b></span><input type="number" min="0" step="any" required class="${g.kw === "" || g.kw == null ? "sd-invalid" : ""}" data-g="kw" value="${esc(g.kw)}"/></label>
       <label class="ig-f"><span>Fuel</span><select data-g="fuel"><option value="diesel"${g.fuel === "diesel" ? " selected" : ""}>Diesel</option><option value="petrol"${g.fuel === "petrol" ? " selected" : ""}>Petrol</option></select></label>
-      <label class="ig-f"><span>Fuel price <em>(${esc(c.currency)}/litre)</em></span><input type="number" min="0" step="any" data-g="price" value="${esc(g.price)}"/></label>
-      <label class="ig-f"><span>Fuel use at full load <em>(L/h, optional)</em></span><input type="number" min="0" step="any" data-g="fullLph" value="${esc(g.fullLph)}" placeholder="from datasheet"/></label>
+      <label class="ig-f"><span>Fuel price <em>(${esc(c.currency)}/litre)</em> <b class="sd-req" aria-hidden="true">*</b></span><input type="number" min="0" step="any" required class="${g.price === "" || g.price == null ? "sd-invalid" : ""}" data-g="price" value="${esc(g.price)}"/></label>
+      <label class="ig-f"><span>Fuel use at full load <em>(L/h)</em></span><input type="number" min="0" step="any" data-g="fullLph" value="${esc(g.fullLph)}" placeholder="from datasheet"/></label>
       <label class="ig-f"><span>Minimum stable load <em>(%)</em></span><input type="number" min="0" max="100" step="any" data-g="minLoad" value="${esc(g.minLoad)}"/></label>
       <label class="ig-f ig-adv"><span>Rated <em>(kVA)</em></span><input type="number" min="0" step="any" data-g="kva" value="${esc(g.kva || "")}"/></label>
       <label class="ig-f"><span>Available</span><select data-g="avail"><option value="always"${g.avail !== "none" ? " selected" : ""}>Yes</option><option value="none"${g.avail === "none" ? " selected" : ""}>Not available</option></select></label>
       </div><button type="button" class="ig-x" data-delgen="${i}" aria-label="Remove generator"><i class="fa-solid fa-trash"></i></button></div>`).join("");
-    const tou = (c.grid.tou || []).map((b, i) => `<div class="ig-tou" data-tou="${i}">${hourSel("ig-tf", b.from, 'aria-label="From"')} → ${hourSel("ig-tt", b.to, 'aria-label="To"')}<input type="number" min="0" step="any" class="ig-tp" value="${esc(b.price)}" aria-label="Price" placeholder="price"/> <span>${esc(c.currency)}/kWh</span><button type="button" class="ig-x" data-deltou="${i}" aria-label="Remove band"><i class="fa-solid fa-xmark"></i></button></div>`).join("");
-    return `${c.example ? '<p class="ig-next"><i class="fa-solid fa-circle-info"></i><span><b>Example site:</b> the system sizes, tariff, fuel price and outage hours are illustrative values, not data from a real facility. Replace them with yours, or create a new site.</span></p>' : ""}<div class="ig-two"><div>
+    const tou = (c.grid.tou || []).map((b, i) => `<div class="ig-tou" data-tou="${i}">${hourSel("ig-tf", b.from, 'aria-label="From"')} → ${hourSel("ig-tt", b.to, 'aria-label="To"')}<input type="number" min="0" step="any" class="ig-tp${b.price === "" || b.price == null ? " sd-invalid" : ""}" value="${esc(b.price)}" aria-label="Price (required)" required placeholder="price *"/> <span>${esc(c.currency)}/kWh</span><button type="button" class="ig-x" data-deltou="${i}" aria-label="Remove band"><i class="fa-solid fa-xmark"></i></button></div>`).join("");
+    return `${c.example ? '<p class="ig-next"><i class="fa-solid fa-circle-info"></i><span><b>Example site:</b> the system sizes, tariff, fuel price and outage hours are illustrative values, not data from a real facility. Replace them with yours, or create a new site.</span></p>' : ""}${reqNote()}<div class="ig-two"><div>
       <section class="sd-card"><h3><span class="sd-n">A</span> Site &amp; solar PV</h3>
-        <div class="ig-grid3">${fld("Site name", "name", { text: true, ph: "e.g. Main shop" })}${fld("Site type", "site.type", { sel: [["home", "Home"], ["shop", "Shop / SME"], ["clinic", "Health facility"], ["school", "School / institution"], ["farm", "Farm / agro-processing"], ["workshop", "Workshop / industry"], ["minigrid", "Mini-grid"], ["other", "Other"]] })}${fld("Currency", "currency", { sel: CUR.map((x) => [x, x]) })}</div>
+        <div class="ig-grid3">${fld("Site name", "name", { req: true, text: true, ph: "e.g. Main shop" })}${fld("Site type", "site.type", { sel: [["home", "Home"], ["shop", "Shop / SME"], ["clinic", "Health facility"], ["school", "School / institution"], ["farm", "Farm / agro-processing"], ["workshop", "Workshop / industry"], ["minigrid", "Mini-grid"], ["other", "Other"]] })}${fld("Currency", "currency", { sel: CUR.map((x) => [x, x]) })}</div>
         <div class="sd-row"><input type="search" id="igQ" placeholder="Town or city, e.g. Arua, Gulu, Kampala" aria-label="Search location"/><button class="btn btn-primary btn-sm" type="button" id="igFind"><i class="fa-solid fa-magnifying-glass"></i> Search</button><button class="btn btn-ghost btn-sm" type="button" id="igGps"><i class="fa-solid fa-location-crosshairs"></i> My location</button></div>
         <div class="sd-results" id="igRes"></div>
-        <div class="ig-grid3">${fld("Latitude", "site.lat", { min: -90, max: 90, ph: "e.g. 3.02" })}${fld("Longitude", "site.lon", { min: -180, max: 180, ph: "e.g. 30.91" })}<div class="ig-f"><span>Location</span><p class="ig-loc">${hasLoc(c) ? `<i class="fa-solid fa-location-dot"></i> ${esc(c.site.name || `${c.site.lat}, ${c.site.lon}`)}` : "Not set"}</p></div></div>
+        <div class="ig-grid3">${fld("Latitude", "site.lat", { req: true, min: -90, max: 90, ph: "e.g. 3.02" })}${fld("Longitude", "site.lon", { req: true, min: -180, max: 180, ph: "e.g. 30.91" })}<div class="ig-f"><span>Location</span><p class="ig-loc">${hasLoc(c) ? `<i class="fa-solid fa-location-dot"></i> ${esc(c.site.name || `${c.site.lat}, ${c.site.lon}`)}` : "Not set"}</p></div></div>
         <div class="ig-grid3">${fld("Installed PV capacity", "pv.kwp", { unit: "kWp", req: true, min: 0, ph: "e.g. 5" })}${fld("Panel tilt", "pv.tilt", { unit: "°", min: 0, max: 90, ph: "auto", hint: "Leave blank to use latitude." })}${fld("Panels face", "pv.azimuth", { sel: FACING })}
           ${fld("Number of arrays", "pv.arrays", { min: 1, step: 1, adv: true })}${fld("Installation", "pv.install", { sel: [["Roof", "Roof"], ["Ground", "Ground"], ["Carport / pole", "Carport / pole"]], adv: true })}${fld("System age", "pv.age", { unit: "years", min: 0 })}
           ${fld("Shading loss", "pv.shading", { unit: "%", min: 0, max: 90 })}${fld("Other losses (dust, wiring, mismatch)", "pv.losses", { unit: "%", min: 0, max: 60, adv: true })}${fld("Temperature coefficient", "pv.tempCoeff", { unit: "%/°C", adv: true })}
           ${fld("Degradation", "pv.degr", { unit: "%/year", min: 0, max: 5, adv: true })}${fld("PV input limit of inverter", "pv.dcLimit", { unit: "kW DC", min: 0, adv: true, ph: "if known" })}</div>
       </section>
       <section class="sd-card"><h3><span class="sd-n">B</span> Inverter</h3><div class="ig-grid3">
-        ${fld("Inverter type", "inverter.type", { sel: [["hybrid", "Hybrid (solar + battery + grid/generator)"], ["offgrid", "Off-grid (solar + battery)"], ["gridtied", "Grid-tied (no battery)"]] })}
-        ${fld("Rated active power (per unit)", "inverter.kw", { unit: "kW", min: 0, ph: "e.g. 5" })}${fld("Number of units", "inverter.units", { min: 1, step: 1 })}
+        ${fld("Inverter type", "inverter.type", { req: true, sel: [["hybrid", "Hybrid (solar + battery + grid/generator)"], ["offgrid", "Off-grid (solar + battery)"], ["gridtied", "Grid-tied (no battery)"]] })}
+        ${fld("Rated active power (per unit)", "inverter.kw", { req: true, unit: "kW", min: 0, ph: "e.g. 5" })}${fld("Number of units", "inverter.units", { min: 1, step: 1 })}
         ${fld("Rated apparent power (per unit)", "inverter.kva", { unit: "kVA", min: 0, adv: true })}${fld("Efficiency", "inverter.eff", { unit: "%", min: 50, max: 100, adv: true })}${fld("Short-time surge capability", "inverter.surge", { unit: "× rating", min: 1, max: 5, adv: true, hint: "Typical 1.5–2× for a few seconds; check the datasheet." })}
         ${fld("Manufacturer / model", "inverter.model", { text: true, adv: true, ph: "e.g. brand and model" })}</div></section>
       ${it === "gridtied" ? "" : `<section class="sd-card"><h3><span class="sd-n">C</span> Battery</h3><div class="ig-grid3">
-        ${fld("Capacity (per unit)", "battery.kwh", { unit: "kWh", min: 0, ph: "e.g. 10" })}${fld("Number of units", "battery.units", { min: 1, step: 1 })}${fld("Chemistry", "battery.chem", { sel: [["lfp", "Lithium (LiFePO₄)"], ["lead", "Lead-acid / gel"]] })}
-        ${fld("Minimum reserve (state of charge)", "battery.minSoc", { unit: "%", min: 0, max: 95, hint: "Max depth of discharge = 100 − reserve." })}${fld("Battery level at the start of today", "battery.startSoc", { unit: "%", min: 0, max: 100 })}${fld("Battery health", "battery.soh", { unit: "%", min: 10, max: 100, adv: true })}
+        ${fld("Capacity (per unit)", "battery.kwh", { req: true, unit: "kWh", min: 0, ph: "e.g. 10" })}${fld("Number of units", "battery.units", { min: 1, step: 1 })}${fld("Chemistry", "battery.chem", { sel: [["lfp", "Lithium (LiFePO₄)"], ["lead", "Lead-acid / gel"]] })}
+        ${fld("Minimum reserve (state of charge)", "battery.minSoc", { req: true, unit: "%", min: 0, max: 95, hint: "Max depth of discharge = 100 − reserve." })}${fld("Battery level at the start of today", "battery.startSoc", { req: true, unit: "%", min: 0, max: 100 })}${fld("Battery health", "battery.soh", { unit: "%", min: 10, max: 100, adv: true })}
         ${fld("Max charge power", "battery.chargeKw", { unit: "kW", min: 0, ph: "if known" })}${fld("Max discharge power", "battery.dischargeKw", { unit: "kW", min: 0, ph: "if known" })}${fld("Round-trip efficiency", "battery.rte", { unit: "%", min: 30, max: 100, adv: true, ph: "auto" })}
         ${fld("Nominal voltage", "battery.voltage", { unit: "V", min: 0, adv: true })}</div>
         <p class="ig-muted">${(() => { const D = E.derived(E.normalise(engineCfg())); return D.cap > 0 ? `Usable energy ${tag("e")}: <b>${f1(D.cap - D.Emin, 1)} kWh</b> = ${f1(D.cap, 1)} kWh × health − ${c.battery.minSoc}% reserve; delivered to loads after losses ≈ <b>${f1((D.cap - D.Emin) * D.etaB * D.eff, 1)} kWh</b>. Charge/discharge limits ${+c.battery.chargeKw > 0 && +c.battery.dischargeKw > 0 ? "as entered" : "assumed 0.5C where blank"}.` : "Enter the battery capacity to model storage."; })()}</p></section>`}
       <section class="sd-card"><h3><span class="sd-n">D</span> Generator &amp; grid</h3>
         <h4 class="sd-subh">Generators</h4>${gens || '<p class="ig-muted">No generator.</p>'}<button type="button" class="btn btn-ghost btn-sm" id="igAddGen"${(c.gens || []).length >= 3 ? " disabled" : ""}><i class="fa-solid fa-plus"></i> Add generator</button>
-        ${it === "offgrid" ? '<p class="ig-muted">Off-grid inverter selected: no grid connection.</p>' : `<h4 class="sd-subh">Grid</h4><div class="ig-grid3">${fld("Grid connected", "grid.enabled", { chk: true })}${fld("Flat tariff", "grid.price", { unit: `${esc(c.currency)}/kWh`, min: 0 })}${fld("Import limit", "grid.importKw", { unit: "kW", min: 0, ph: "no limit" })}
+        ${it === "offgrid" ? '<p class="ig-muted">Off-grid inverter selected: no grid connection.</p>' : `<h4 class="sd-subh">Grid</h4><div class="ig-grid3">${fld("Grid connected", "grid.enabled", { chk: true })}${fld("Flat tariff", "grid.price", { req: !!c.grid.enabled, unit: `${esc(c.currency)}/kWh`, min: 0 })}${fld("Import limit", "grid.importKw", { unit: "kW", min: 0, ph: "no limit" })}
           ${fld("Daily outage from", "grid.outFrom", { sel: [["", "No regular outage"]].concat(Array.from({ length: 24 }, (_, h) => [String(h), HH(h)])) })}${fld("Outage until", "grid.outTo", { sel: [["", "—"]].concat(Array.from({ length: 24 }, (_, h) => [String(h), HH(h)])) })}${fld("Export allowed", "grid.exportAllowed", { chk: true })}
           ${fld("Export tariff", "grid.exportPrice", { unit: `${esc(c.currency)}/kWh`, min: 0, adv: true })}${fld("Export limit", "grid.exportKw", { unit: "kW", min: 0, adv: true })}${fld("Allow charging the battery from the grid in the cheapest hours", "grid.gridCharge", { chk: true, adv: true })}</div>
-          <h4 class="sd-subh">Time-of-use tariffs <small>(optional; hours not covered use the flat tariff)</small></h4>${tou}<button type="button" class="btn btn-ghost btn-sm" id="igAddTou"><i class="fa-solid fa-plus"></i> Add tariff band</button>`}
+          <h4 class="sd-subh">Time-of-use tariffs <small>(hours not covered use the flat tariff)</small></h4>${tou}<button type="button" class="btn btn-ghost btn-sm" id="igAddTou"><i class="fa-solid fa-plus"></i> Add tariff band</button>`}
       </section>
       <section class="sd-card"><h3><span class="sd-n">E</span> Operating objective</h3><div class="ig-grid3">
-        ${fld("Strategy", "strategy", { sel: Object.entries(E.STRATEGIES) })}${fld("Backup reserve target", "reserveTarget", { unit: "%", min: 0, max: 100, hint: "Used by the 'maximum backup reserve' strategy and grid charging." })}${fld("Grid emission factor", "emis.gridEF", { unit: "kg CO₂/kWh", min: 0, adv: true, ph: "optional", hint: "Enter your utility's published factor to estimate avoided grid emissions." })}</div>
+        ${fld("Strategy", "strategy", { req: true, sel: Object.entries(E.STRATEGIES) })}${fld("Backup reserve target", "reserveTarget", { unit: "%", min: 0, max: 100, hint: "Used by the 'maximum backup reserve' strategy and grid charging." })}${fld("Grid emission factor", "emis.gridEF", { unit: "kg CO₂/kWh", min: 0, adv: true, ph: "if known", hint: "Enter your utility's published factor to estimate avoided grid emissions." })}</div>
         <button type="button" class="btn btn-primary" data-go="loads">Next: add loads <i class="fa-solid fa-arrow-right"></i></button></section>
     </div>${qualityBox()}</div>`;
   }
@@ -325,9 +344,9 @@
     const date = R.wx ? R.wx.days[0].date : new Date().toISOString().slice(0, 10);
     const st = E.loadStats(ec, date);
     const rows = (c.loads || []).map((l, i) => `<tr data-li="${i}">
-      <td><input type="text" data-l="name" value="${esc(l.name)}" maxlength="60" aria-label="Equipment name"/></td>
-      <td><input type="number" data-l="qty" value="${esc(l.qty)}" min="0" step="1" aria-label="Quantity"/></td>
-      <td><input type="number" data-l="w" value="${esc(l.w)}" min="0" step="any" aria-label="Rated power W"/></td>
+      <td><input type="text" data-l="name" class="${String(l.name || "").trim() ? "" : "sd-invalid"}" required value="${esc(l.name)}" maxlength="60" aria-label="Equipment name (required)"/></td>
+      <td><input type="number" data-l="qty" class="${l.qty === "" || l.qty == null ? "sd-invalid" : ""}" required value="${esc(l.qty)}" min="0" step="1" aria-label="Quantity (required)"/></td>
+      <td><input type="number" data-l="w" class="${l.w === "" || l.w == null ? "sd-invalid" : ""}" required value="${esc(l.w)}" min="0" step="any" aria-label="Rated power W (required)"/></td>
       <td class="ig-adv"><input type="number" data-l="pf" value="${esc(l.pf)}" min="0.3" max="1" step="0.01" aria-label="Power factor"/></td>
       <td>${hourSel("", l.from, 'data-l="from" aria-label="From"')}</td><td>${hourSel("", l.to, 'data-l="to" aria-label="To"')}</td>
       <td><input type="number" data-l="hours" value="${esc(l.hours == null ? "" : l.hours)}" min="0" max="24" step="any" placeholder="${E.span(+l.from, +l.to)}" aria-label="Hours per day"/></td>
@@ -338,10 +357,10 @@
       <td class="ig-num">${f1(E.loadKw ? 0 : 0) && ""}${f1(sum(Array.from({ length: 24 }, (_, h) => E.loadHourKw(ec.loads[i], date, h))), 2)}</td>
       <td class="ig-acts"><button type="button" data-dup="${i}" aria-label="Duplicate"><i class="fa-regular fa-copy"></i></button><button type="button" data-del="${i}" aria-label="Remove"><i class="fa-solid fa-trash"></i></button></td></tr>`).join("");
     const byPri = ["critical", "important", "flexible", "nonessential"].map((k) => ({ name: PRI_N[k], cls: "ig-b-" + k, vals: Array.from({ length: 24 }, (_, h) => E.demandHour(ec, date, h)[k]) }));
-    return `<section class="sd-card"><h3><span class="sd-n">2</span> Load library ${tag("u")}</h3>
-      <p class="sd-hint">Add each piece of equipment, when it runs and how important it is. <b>Hours/day</b> below the window length means it cycles (e.g. a fridge runs about 10 of 24 hours). IntelliGrid does not assume everything runs at once.</p>
+    return `${reqNote()}<section class="sd-card"><h3><span class="sd-n">2</span> Load library ${tag("u")}</h3>
+      <p class="sd-hint">Columns marked <b class="sd-req" aria-hidden="true">*</b> must be filled; the others are optional. Add each piece of equipment, when it runs and how important it is. <b>Hours/day</b> below the window length means it cycles (e.g. a fridge runs about 10 of 24 hours). IntelliGrid does not assume everything runs at once.</p>
       <div class="sd-presets">${Object.keys(PRESETS).map((k) => `<button type="button" class="chip" data-preset="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}<button type="button" class="chip" data-preset="clear">Clear all</button></div>
-      <div class="sd-table-wrap"><table class="sd-table ig-ltable"><thead><tr><th>Equipment</th><th>Qty</th><th>Power (W)</th><th class="ig-adv">PF</th><th>From</th><th>To</th><th>Hours/day</th><th>Days</th><th class="ig-adv">Months</th><th>Starting surge</th><th>Priority</th><th>kWh/day</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="13" class="ig-muted">No equipment yet. Pick a template above or add equipment.</td></tr>`}</tbody></table></div>
+      <div class="sd-table-wrap"><table class="sd-table ig-ltable"><thead><tr><th>Equipment <b class="sd-req" aria-hidden="true">*</b></th><th>Qty <b class="sd-req" aria-hidden="true">*</b></th><th>Power (W) <b class="sd-req" aria-hidden="true">*</b></th><th class="ig-adv">PF</th><th>From <b class="sd-req" aria-hidden="true">*</b></th><th>To <b class="sd-req" aria-hidden="true">*</b></th><th>Hours/day</th><th>Days</th><th class="ig-adv">Months</th><th>Starting surge</th><th>Priority <b class="sd-req" aria-hidden="true">*</b></th><th>kWh/day</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="13" class="ig-muted">No equipment yet. Pick a template above or add equipment.</td></tr>`}</tbody></table></div>
       <button type="button" class="btn btn-ghost btn-sm" id="igAddLoad"><i class="fa-solid fa-plus"></i> Add equipment</button>
       <details class="sd-types"><summary>What do the priorities mean?</summary><ul><li><b>Critical</b>: must stay on where technically possible (vaccine fridge, safety lighting). Never scheduled off.</li><li><b>Important</b>: should normally run, little flexibility.</li><li><b>Flexible</b>: can move to a better time (pumping, washing, milling). The advisor proposes new times.</li><li><b>Non-essential</b>: first to be cut during shortages.</li></ul><p>Months (advanced): leave blank for all year, or enter e.g. <code>1-3,11-12</code> for seasonal use.</p></details>
       <div class="ig-kpis">${kpi("Connected load", f1(st.connected, 2) + " kW", "e")}${kpi("Connected apparent power", f1(st.connectedKva, 2) + " kVA", "e")}${kpi("Energy use", f1(st.energy, 2) + " kWh/day", "e")}${kpi("Peak (likely simultaneous) demand", f1(st.peak, 2) + " kW", "e", st.peak ? "around " + HH(st.peakHour) : "")}${kpi("Load factor", f1(st.loadFactor * 100, 0) + "%", "e")}${kpi("Diversity (peak ÷ connected)", f1(st.diversity * 100, 0) + "%", "e")}${kpi("Worst-case starting load", f1(st.surge, 2) + " kW", "e")}${kpi("Day shown", esc(R.wx ? dayName(0) : date), "")}</div>
@@ -370,6 +389,7 @@
   function vDash() {
     const ns = needSetup(); if (ns) return ns;
     const d = R.day; const many = d === "all";
+    const missReq = missingRequired();
     const rows = many ? R.sim.rows : dayRows(d);
     const s = many ? E.summarise(R.sim) : E.summarise(R.sim, d, d);
     const kind = R.wx.days[many ? 0 : d].kind;
@@ -384,7 +404,7 @@
     const dayBtns = R.wx.days.map((_, i) => `<button type="button" data-day="${i}" class="chip${d === i ? " on" : ""}">${esc(dayName(i))}</button>`).join("") + `<button type="button" data-day="all" class="chip${many ? " on" : ""}">7 days</button>`;
     const labels = many ? rows.map((r) => (r.h === 0 ? dayName(r.d).slice(0, 9) : r.h === 12 ? "12:00" : "")) : rows.map((r) => HH(r.h));
     const daily = R.wx.days.map((_, i) => E.summarise(R.sim, i, i));
-    return `<div class="ig-dayrow">${dayBtns}</div><p>${srcLine()}</p>
+    return `${missReq.length ? `<p class="ig-reqmiss"><i class="fa-solid fa-triangle-exclamation"></i> Results use assumptions until these required fields are filled: ${missReq.map(esc).join(" · ")}. <button type="button" class="btn btn-ghost btn-sm" data-go="setup">Fill them</button></p>` : ""}<div class="ig-dayrow">${dayBtns}</div><p>${srcLine()}</p>
       <div class="ig-kpis">
         ${kpi(`Solar ${many ? "over 7 days" : dayName(d).toLowerCase()}`, f1(sum(pvAC), 1) + " kWh", "f", `likely ${f1(sum(pvAC) * (1 - band), 1)}–${f1(sum(pvAC) * (1 + band), 1)} kWh`)}
         ${kpi("Demand", f1(s.demand, 1) + " kWh", measured() ? "m" : "e", `peak ${f1(s.peakDemand, 2)} kW`)}
@@ -521,7 +541,7 @@
     });
     return `<div class="ig-two"><div>
       <section class="sd-card"><h3><i class="fa-solid fa-file-csv"></i> Upload meter history ${tag("m")}</h3>
-        <p class="sd-hint">CSV with a header row: <code>timestamp, consumption_kwh, pv_kwh</code> (PV optional). Any interval (5-min, 15-min, hourly); timestamps in the site's local time, e.g. <code>2026-11-02 14:00</code>. The file is read in your browser and saved only here.</p>
+        <p class="sd-hint">CSV with a header row: <code>timestamp, consumption_kwh, pv_kwh</code> (the PV column can be left out). Any interval (5-min, 15-min, hourly); timestamps in the site's local time, e.g. <code>2026-11-02 14:00</code>. The file is read in your browser and saved only here.</p>
         <input type="file" id="dCsv" accept=".csv,text/csv" aria-label="Upload CSV"/>
         ${m ? `<div class="ig-kpis">${kpi("Rows read", f1(m.rows, 0), "m", m.bad ? `${m.bad} rows skipped` : "")}${kpi("Period", `${esc(m.first.slice(0, 10))} → ${esc(m.last.slice(0, 10))}`, "m")}${kpi("Complete days", f1(p.days, 0), "m", p.days < 7 ? "need 7+ to learn pattern" : "pattern learned")}${kpi("Average use", f1(p.mean, 1) + " kWh/day", "m", p.stale ? `<span class="ig-bad">stale: ${p.ageDays} days old</span>` : `latest ${p.ageDays} day(s) ago`)}</div>
           <label class="ig-f ig-chk"><input type="checkbox" id="dUse"${c.useMeter ? " checked" : ""}${p.days < 7 ? " disabled" : ""}/> <span>Use my meter pattern for demand forecasts (keeps priorities from the load list)</span></label>

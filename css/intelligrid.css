@@ -143,3 +143,8 @@
   .ig-rec dl { grid-template-columns: 1fr; }
   .ig-msg { max-width: 100%; }
 }
+.ig-app .sd-req, .sd-req { color: #d92d20; font-weight: 800; }
+.ig-reqnote { margin: 0 0 6px; font-size: 13px; color: var(--text-2); }
+.ig-reqmiss { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #fef3f2; border: 1px solid #fda29b; color: #912018; font-size: 14px; }
+.ig-reqok { margin: 0 0 12px; padding: 8px 14px; border-radius: 10px; background: #ecfdf3; border: 1px solid #abefc6; color: #05603a; font-size: 14px; }
+.ig-app .sd-invalid { border-color: #d92d20 !important; box-shadow: 0 0 0 2px #d92d2022; }
