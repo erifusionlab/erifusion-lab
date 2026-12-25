@@ -722,7 +722,7 @@
         <div class="done-ico ok"><i class="fa-solid fa-circle-check"></i></div>
         <h3>Request received</h3>
         <p>Thank you, ${esc(val("s-name"))}. Your reference is <b class="ticket">${ticket}</b>${uploads.length ? ` and your ${uploads.length} file(s) were attached` : ""}.<br>An EF engineer will review it and reply to <b>${esc(val("s-email"))}</b>${val("s-contact") !== "Email" ? " or by " + esc(val("s-contact")) : ""}.</p>
-        <div class="done-actions"><a href="index.html" class="btn btn-ghost">Back to home</a><a href="support.html" class="btn btn-primary">New request</a></div>`;
+        <div class="done-actions"><a href="./" class="btn btn-ghost">Back to home</a><a href="support.html" class="btn btn-primary">New request</a></div>`;
       EF.store.set(DRAFT, "");
       EF.clear();
     } else {

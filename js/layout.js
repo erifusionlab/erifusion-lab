@@ -36,6 +36,10 @@ window.EF_CONTACT = {
     try { sameSite = window.top.location.origin === window.location.origin; } catch (e) { sameSite = false; }
     if (!sameSite) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }
   }
+  // clean URL: show www.erifusionlab.com/ instead of /index.html
+  if (/\/index\.html$/.test(location.pathname)) {
+    try { history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash); } catch (e) {}
+  }
   const page = document.body.dataset.page || "home";
   /* Official social channels (footer + any [data-social] placeholder) */
   const SOCIAL = [
@@ -51,14 +55,14 @@ window.EF_CONTACT = {
      label = short text on desktop · full = full name (mobile menu & tooltip)
      pages = data-page values that highlight this item */
   const MENU = [
-    { href: "index.html", label: "Home", pages: ["home"] },
+    { href: "./", label: "Home", pages: ["home"] },
     { href: "services.html", label: "Solutions", pages: ["services", "energy"] },
     { href: "videos.html", label: "Resources", pages: ["solar", "videos"], dd: [
       ["solar-designer.html", "fa-sun", "Solar Planner", "Size your solar &amp; battery free"],
       ["videos.html", "fa-play", "Free courses", "Solar PV Masterclass &amp; more on YouTube"]
     ] },
     { href: "research.html", label: "R&amp;D", pages: ["research"], dd: [
-      ["index.html#innovation", "fa-lightbulb", "Innovation", "Creative ideas &amp; smart energy"],
+      ["./#innovation", "fa-lightbulb", "Innovation", "Creative ideas &amp; smart energy"],
       ["research.html", "fa-flask", "Research", "Evidence for better energy decisions"]
     ] },
     { href: "about.html", label: "About", pages: ["about"] },
@@ -89,7 +93,7 @@ window.EF_CONTACT = {
   const header = document.createElement("header");
   header.className = "nav"; header.id = "nav";
   header.innerHTML = `
-    <a href="index.html" class="brand" aria-label="Erifusion Lab home">
+    <a href="./" class="brand" aria-label="Erifusion Lab home">
       <span class="brand-mark"><img src="assets/img/logo-mark.png" alt="" width="40" height="40" /></span>
       <span class="brand-stack"><span class="brand-text">ERI<b>FUSION</b> <small>LAB</small></span><span class="brand-slogan"><span>Discover</span><i>·</i><span>Innovate</span><i>·</i><span>Transform</span></span></span>
     </a>

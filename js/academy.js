@@ -311,7 +311,7 @@
         </div></div>`;
     } else {
       body = `<section class="cp-hero"><div class="container cp-grid">
-          <div><nav class="crumbs"><a href="index.html">Home</a><i>/</i><a href="training.html#online">EF Academy</a><i>/</i><span>Online course</span></nav>
+          <div><nav class="crumbs"><a href="./">Home</a><i>/</i><a href="training.html#online">EF Academy</a><i>/</i><span>Online course</span></nav>
             <h1>${esc(meta.title)}</h1><p class="lead">${esc(meta.tagline)}</p>
             <div class="oc-meta big"><span><i class="fa-solid fa-signal"></i>${esc(meta.level)}</span><span><i class="fa-regular fa-clock"></i>${meta.hours} hours</span><span><i class="fa-solid fa-list-check"></i>${total} lessons</span><span><i class="fa-solid fa-flask"></i>Problem-based</span><span><i class="fa-solid fa-award"></i>Certificate</span></div></div>
           ${priceBox}</div></section>
