@@ -367,3 +367,17 @@ window.EF_CONTACT = {
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();
+
+/* External links and documents open in a new tab (site-wide, incl. links added later) */
+(function () {
+  function isExternal(a) {
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
+    if (/\.pdf(\?|#|$)/i.test(h)) return true;
+    try { var u = new URL(h, location.href); return /^https?:$/.test(u.protocol) && u.host !== location.host; } catch (e) { return false; }
+  }
+  function mark(a) { if (!a.target && isExternal(a)) { a.target = "_blank"; a.rel = ((a.rel || "") + " noopener noreferrer").trim(); } }
+  function markAll() { document.querySelectorAll("a[href]").forEach(mark); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", markAll); else markAll();
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (a) mark(a); }, true);
+})();
