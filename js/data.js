@@ -403,12 +403,12 @@ window.EF_PRODUCT_CATS = [
 
 /* ---------- Home marketplace: promo ads (hero carousel) ---------- */
 window.EF_PROMOS = [
-  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Clean energy to power West Nile.",
-    d: "We design, implement and manage practical electricity and clean cooking solutions for homes, businesses and communities, starting in West Nile, Uganda.",
+  { img: "assets/img/logo-mark.png", tone: "navy", eyebrow: "Erifusion Lab (EF)", t: "Your hub for clean energy.",
+    d: "Solar power, mini-grids and clean cooking for homes, businesses and communities, designed, built and managed with care, starting in West Nile, Uganda.",
     cta: "See our solutions", href: "services.html",
     chips: ["Discover", "Innovate", "Transform"] },
   { icon: "fa-handshake", tone: "gold", eyebrow: "Invest & partner", t: "More power. More people powered.",
-    d: "Demand is rising fast and supply is unreliable. Help us assess the first sites and build the first pilot.",
+    d: "Demand is rising fast and supply is unreliable. Join us in assessing the first sites and building the first pilot.",
     cta: "Invest & partner", href: "investors.html",
     chips: ["Mini-grids", "Solar + storage", "Productive use", "Clean cooking"] },
   { icon: "fa-sun", tone: "gold", eyebrow: "Free tool", t: "Plan your solar in 3 minutes.",
@@ -420,7 +420,7 @@ window.EF_PROMOS = [
     cta: "Solutions for business", href: "services.html#solutions",
     chips: ["Mills", "Workshops", "Shops", "Cold storage"] },
   { icon: "fa-fire-burner", tone: "gold", eyebrow: "Clean cooking", t: "Cook with less smoke and less wood.",
-    d: "Efficient stoves and cleaner fuels for households, schools and food businesses.",
+    d: "Efficient stoves, cleaner fuels and electric cooking for homes, schools and food businesses. Healthier kitchens, fewer trees cut.",
     cta: "Explore clean cooking", href: "services.html#solutions",
     chips: ["Stoves", "LPG", "Biogas", "eCooking"] },
   { icon: "fa-play", tone: "blue", eyebrow: "Learn free", t: "Solar PV Design Masterclass.",
@@ -428,7 +428,7 @@ window.EF_PROMOS = [
     cta: "Watch free lessons", href: "videos.html",
     chips: ["Free", "YouTube", "Step by step"] },
   { icon: "fa-clipboard-check", tone: "navy", eyebrow: "Have your say", t: "West Nile energy survey.",
-    d: "Tell us how you use and pay for energy. It takes a few minutes.",
+    d: "Tell us how you use and pay for energy. It takes a few minutes and helps bring the right solutions to your area.",
     cta: "Take the survey", href: "survey.html",
     chips: ["Households", "Businesses", "Institutions"] }
 ];
