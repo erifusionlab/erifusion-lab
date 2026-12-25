@@ -1,0 +1,104 @@
+/* =========================================================
+   Site-wide centre alignment (owner request, 25 Dec 2026)
+   Loaded last on every page. Alignment only: no colours, fonts
+   or backgrounds. Remove the <link> to undo it.
+   ========================================================= */
+
+/* ---------- page heroes, section heads, call-to-action bands ---------- */
+.page-hero .container{text-align:center}
+.page-hero p.lead{margin-left:auto;margin-right:auto}
+.crumbs,.hero-btns{justify-content:center}
+.mk-intro{text-align:center}
+.mk-intro .mk-lead,.mk-intro .mk-search{margin-left:auto;margin-right:auto}
+.mk-popular{justify-content:center}
+.mk-head{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sub-h{text-align:center}
+.cta-inner{flex-direction:column;justify-content:center;text-align:center}
+.soc-band{flex-direction:column;justify-content:center;text-align:center}
+.soc-row{justify-content:center}
+
+/* ---------- cards: icon on top, text centred below ---------- */
+.mk-trust li{flex-direction:column;justify-content:center;text-align:center}
+.cl-grid,.cl-two{text-align:center}
+.cl-grid article .cl-ic{display:block;margin-left:auto;margin-right:auto}
+.cl-grid article .cl-fa{margin-left:auto;margin-right:auto}
+.cl-grid article .cl-ptags{justify-content:center}
+.cl-grid article li{padding-left:0}
+.cl-grid article li:before{display:none}
+.cl-grid article.cl-link h3{padding:0 30px}
+.cl-grid article.cl-srccard .cl-stat{padding:18px 0 0}
+.cl-steps li{text-align:center}
+.cl-steps li:before{margin-left:auto;margin-right:auto}
+.cl-faq{text-align:center}
+
+/* ---------- learn: course and video cards ---------- */
+.lc{align-items:center;text-align:center}
+.lc-top{flex-direction:column;gap:10px}
+.lc li{padding-left:0}
+.lc li:before{display:none}
+.vp{align-items:center;text-align:center}
+.vl-txt{flex:1;min-width:0;text-align:center}
+.yt-free{flex-direction:column;align-items:center;text-align:center}
+.yt-actions{justify-items:center}
+
+/* ---------- forms ---------- */
+.cl-form{text-align:center}
+.cl-form input:not([type=checkbox]),.cl-form select{text-align:center;text-align-last:center}
+.cl-form textarea::placeholder{text-align:center}
+.cl-form .cl-check{justify-content:center}
+
+/* ---------- tables ---------- */
+.sd-tbl thead th,.sd-tbl th,.sd-tbl td,.sd-table th,.sd-table td{text-align:center;vertical-align:middle}
+.sd-table td input,.sd-table td select{text-align:center;text-align-last:center}
+.sd-table td input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.sd-table td input[type=number]::-webkit-inner-spin-button{display:none}
+.ig-num{text-align:center}
+.sd-tbl-h,.sd-res-h{justify-content:center;text-align:center}
+
+/* ---------- Solar Planner and IntelliGrid panels ---------- */
+.sd-card{text-align:center}
+.sd-card h3{justify-content:center}
+.sd-row,.sd-presets,.sd-leg,.ig-leg,.ig-btns,.ig-recb,.ig-dayrow,.ig-legend,.ig-steps,.ig-tabs,.ig-tou,.ig-chk,.ig-inline{justify-content:center}
+.sd-grid label,.ig-f{text-align:center}
+.sd-grid input,.sd-grid select,.sd-row input,.ig-f input,.ig-f select{text-align:center;text-align-last:center}
+.sd-results button{text-align:center}
+.sd-src label{justify-content:center;text-align:center}
+.sd-kpis div,.sd-big,.ig-kpi{text-align:center;justify-items:center}
+.sd-types ul,.ig-quality ul{list-style:none;padding-left:0}
+.sd-checks li{justify-content:center;text-align:center}
+.sd-chart figcaption,.ig-chart figcaption{text-align:center}
+.sd-cost{text-align:center}
+.sd-cost h4,.sd-cost ul{justify-content:center}
+.ig-top{justify-content:center;align-items:center;text-align:center}
+.ig-sites{justify-content:center}
+.ig-status,.ig-foot,.ig-reqnote,.ig-reqmiss,.ig-reqok,.ig-quality,.ig-rec{text-align:center}
+.ig-next{justify-content:center;text-align:center}
+.ig-rec dl{grid-template-columns:1fr;gap:0}
+.ig-rec dd{margin-bottom:6px}
+.ig-alerts li{text-align:center}
+.ig-sz h5{justify-content:center;gap:10px}
+/* a conversation still reads as a conversation */
+.ig-msg{text-align:left}
+
+/* ---------- phones ---------- */
+@media(max-width:860px){.sd-table td.sd-wh{text-align:center}}
+@media(max-width:700px){
+  .sd-rep-head{align-items:center;text-align:center}
+  .sd-rep-meta h2{text-align:center}
+}
+
+/* ---------- homepage slides, chart notes, field rows ---------- */
+.promo-copy{text-align:center}
+.promo-slide p{margin-left:auto;margin-right:auto}
+.promo-chips{justify-content:center}
+.promo-ctrl{left:50%;transform:translateX(-50%)}
+#intelligrid{text-align:center}
+.ig-switch{justify-content:center}
+.cl-form{align-items:end}
+@media(max-width:860px){.sd-table td.sd-wh{justify-content:center}}
+/* IntelliGrid load table: show full times and days */
+@media(min-width:861px){
+  .ig-ltable td select{min-width:80px;padding-left:4px!important;padding-right:16px!important}
+  .ig-ltable td select[data-l="days"]{min-width:96px}
+  .ig-ltable td input[type=number]{max-width:84px}
+}
