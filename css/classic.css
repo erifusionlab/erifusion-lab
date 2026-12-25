@@ -297,3 +297,12 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-areas article ul{margin-top:4px}
 .cl-btns.cl-center{justify-content:center;text-align:center;margin-top:28px}
 .cl-center-boxes .cl-grid article .cl-fa{margin-left:auto;margin-right:auto}
+.cl-projects{margin-top:8px}
+.cl-grid article.cl-proj .cl-psub{color:#ffd25a;font-weight:600;margin:0 0 8px}
+.cl-grid article .cl-ptags{list-style:none;padding:0;margin:12px 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+.cl-grid article .cl-ptags li{padding:4px 11px;margin:0;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(245,179,1,.35);color:#fff;font-size:.78rem;line-height:1.4}
+.cl-grid article .cl-ptags li:before{display:none}
+.cl-center-boxes .cl-grid article .cl-ptags{justify-content:center}
+.cl-grid article .cl-pstage{margin:10px 0 0;font-size:.82rem;color:#d5ddef}
+.cl-grid article .cl-pstage span{display:inline-block;padding:3px 10px;margin-right:6px;border-radius:6px;background:#f5b301;color:#00163f;font-weight:700;font-size:.74rem;letter-spacing:.02em;text-transform:uppercase}
+.cl-also{text-align:center;margin:26px 0 4px;color:#00163f}
