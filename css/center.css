@@ -102,3 +102,13 @@
   .ig-ltable td select[data-l="days"]{min-width:96px}
   .ig-ltable td input[type=number]{max-width:84px}
 }
+
+/* ---------- footer ---------- */
+.footer .foot-grid,.footer .foot-grid>div{text-align:center}
+.footer .foot-name,.footer .foot-grid h5,.footer .foot-slogan,.footer .foot-social,.footer .fm-legend{justify-content:center}
+.footer .foot-brand p{margin-left:auto!important;margin-right:auto!important}
+.footer .foot-map-link,.footer .foot-office .foot-map{margin-left:auto;margin-right:auto}
+.footer .foot-grid>.foot-office>a.foot-map-link{margin-left:auto;margin-right:auto}
+.footer .foot-mail{justify-content:center}
+.footer .foot-bottom{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px}
+@media(max-width:980px){.footer .foot-office{grid-column:1/-1}}
