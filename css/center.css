@@ -112,3 +112,13 @@
 .footer .foot-mail{justify-content:center}
 .footer .foot-bottom{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px}
 @media(max-width:980px){.footer .foot-office{grid-column:1/-1}}
+
+/* ---------- homepage banner: icon centred above the text ---------- */
+@media(min-width:721px){
+  .promo-slide{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:14px}
+  .promo-art{order:-1;width:100%;height:112px}
+  .promo-art>i,.promo-art>img{width:72px;height:72px;border-radius:20px;font-size:1.9rem}
+  .promo-art>img{padding:9px}
+  .promo-art .r1{width:96px;height:96px}
+  .promo-art .r2{width:112px;height:112px}
+}
