@@ -26,15 +26,38 @@
   const SURGE = [["1", "None (lights, electronics, heaters)"], ["1.5", "Small (TV, computer)"], ["3", "Motor (fan, mill, grinder)"], ["5", "Compressor (fridge, freezer, AC)"], ["6", "Pump (borehole, water)"]];
   const CUR = ["UGX", "USD", "KES", "TZS", "RWF", "EUR", "GBP"];
 
-  /* ---------- presets (example equipment; edit to match your site) ---------- */
-  const PRESETS = {
-    home: [["LED lights", 8, 10, 18, 23, null, "important", 1], ["Fridge", 1, 150, 0, 0, 10, "important", 5], ["TV & decoder", 1, 100, 19, 23, null, "nonessential", 1.5], ["Phone & laptop charging", 1, 60, 18, 22, null, "important", 1], ["Iron", 1, 1000, 9, 10, null, "flexible", 1], ["Water pump", 1, 750, 9, 11, null, "flexible", 6]],
-    shop: [["Lights", 6, 18, 18, 22, null, "important", 1], ["Display cooler", 1, 300, 0, 0, 12, "important", 5], ["Till, phone & router", 1, 50, 8, 21, null, "critical", 1.5], ["Fans", 2, 60, 10, 17, null, "nonessential", 3], ["Music system", 1, 50, 9, 20, null, "nonessential", 1]],
-    clinic: [["Vaccine fridge", 1, 100, 0, 0, 12, "critical", 5], ["Lighting", 12, 15, 18, 6, null, "critical", 1], ["Lab equipment", 1, 400, 8, 16, null, "important", 1.5], ["Computers", 2, 100, 8, 17, null, "important", 1.5], ["Steriliser", 1, 1500, 10, 12, null, "flexible", 1], ["Water pump", 1, 750, 11, 13, null, "flexible", 6]],
-    school: [["Lighting", 20, 15, 18, 21, null, "important", 1], ["Computer lab", 15, 80, 8, 16, null, "important", 1.5], ["Projector", 1, 250, 9, 15, null, "nonessential", 1.5], ["Borehole pump", 1, 1100, 11, 14, null, "flexible", 6], ["Staff-room fridge", 1, 150, 0, 0, 10, "nonessential", 5]],
-    farm: [["Irrigation pump", 1, 2200, 9, 15, null, "flexible", 6], ["Cold room", 1, 1500, 0, 0, 14, "critical", 5], ["Grain mill", 1, 5500, 10, 13, null, "flexible", 3], ["Security lights", 6, 15, 18, 22, null, "important", 1]],
-    workshop: [["Welding machine", 1, 4000, 10, 12, null, "flexible", 1.5], ["Grinder", 1, 900, 9, 16, 3, "important", 3], ["Drill", 1, 700, 9, 16, 2, "important", 3], ["Lights", 6, 18, 18, 21, null, "important", 1], ["Phone charging", 1, 30, 8, 18, null, "important", 1]]
+  /* ---------- templates (typical example equipment; edit to match your site) ----------
+     item = [name, qty, watts, from, to, hours/day (null = whole window), priority, surge ×] */
+  const TEMPLATES = {
+    home: { n: "Home", icon: "fa-house", d: "Typical family home: lights, fridge, TV, charging, ironing and a water pump.", items: [["LED lights", 8, 10, 18, 23, null, "important", 1], ["Fridge", 1, 150, 0, 0, 10, "important", 5], ["TV & decoder", 1, 100, 19, 23, null, "nonessential", 1.5], ["Phone & laptop charging", 1, 60, 18, 22, null, "important", 1], ["Iron", 1, 1000, 9, 10, null, "flexible", 1], ["Water pump", 1, 750, 9, 11, null, "flexible", 6]] },
+    shop: { n: "Shop", icon: "fa-store", d: "Retail shop or kiosk: lighting, cooler, till and router, fans and music.", items: [["Lights", 6, 18, 18, 22, null, "important", 1], ["Display cooler", 1, 300, 0, 0, 12, "important", 5], ["Till, phone & router", 1, 50, 8, 21, null, "critical", 1.5], ["Fans", 2, 60, 10, 17, null, "nonessential", 3], ["Music system", 1, 50, 9, 20, null, "nonessential", 1]] },
+    clinic: { n: "Clinic", icon: "fa-house-medical", d: "Health centre: vaccine fridge and night lighting are critical; sterilising and pumping are flexible.", items: [["Vaccine fridge", 1, 100, 0, 0, 12, "critical", 5], ["Lighting", 12, 15, 18, 6, null, "critical", 1], ["Lab equipment", 1, 400, 8, 16, null, "important", 1.5], ["Computers", 2, 100, 8, 17, null, "important", 1.5], ["Steriliser", 1, 1500, 10, 12, null, "flexible", 1], ["Water pump", 1, 750, 11, 13, null, "flexible", 6]] },
+    school: { n: "School", icon: "fa-school", d: "Day or boarding school: classroom lighting, computer lab, projector and borehole pump.", items: [["Lighting", 20, 15, 18, 21, null, "important", 1], ["Computer lab", 15, 80, 8, 16, null, "important", 1.5], ["Projector", 1, 250, 9, 15, null, "nonessential", 1.5], ["Borehole pump", 1, 1100, 11, 14, null, "flexible", 6], ["Staff-room fridge", 1, 150, 0, 0, 10, "nonessential", 5]] },
+    office: { n: "Office", icon: "fa-briefcase", d: "Small office: computers, printer, network, lighting and fans.", items: [["Computers", 6, 100, 8, 17, null, "important", 1.5], ["Laser printer", 1, 400, 9, 16, 1, "important", 1.5], ["Router & network", 1, 30, 0, 0, null, "critical", 1], ["LED lighting", 10, 18, 8, 18, null, "important", 1], ["Fans", 4, 60, 11, 16, null, "nonessential", 3], ["Kettle", 1, 2000, 10, 11, 0.3, "flexible", 1]] },
+    hotel: { n: "Guest house", icon: "fa-bed", d: "Small hotel or guest house: rooms, kitchen fridge and freezer, water heater, Wi-Fi and security lights.", items: [["Room lighting", 15, 10, 18, 23, null, "important", 1], ["Kitchen fridge", 1, 200, 0, 0, 10, "important", 5], ["Chest freezer", 1, 200, 0, 0, 12, "important", 5], ["Water heater", 1, 2000, 10, 14, 2, "flexible", 1], ["Wi-Fi router", 1, 20, 0, 0, null, "critical", 1], ["Security lights", 6, 30, 19, 6, null, "important", 1], ["TV (reception)", 1, 100, 17, 23, null, "nonessential", 1.5]] },
+    farm: { n: "Farm", icon: "fa-tractor", d: "Farm or agro-processing: irrigation pump, cold room, grain mill and security lights.", items: [["Irrigation pump", 1, 2200, 9, 15, null, "flexible", 6], ["Cold room", 1, 1500, 0, 0, 14, "critical", 5], ["Grain mill", 1, 5500, 10, 13, null, "flexible", 3], ["Security lights", 6, 15, 18, 22, null, "important", 1]] },
+    workshop: { n: "Workshop", icon: "fa-screwdriver-wrench", d: "Metal or wood workshop: welding, grinding, drilling, lighting and charging.", items: [["Welding machine", 1, 4000, 10, 12, null, "flexible", 1.5], ["Grinder", 1, 900, 9, 16, 3, "important", 3], ["Drill", 1, 700, 9, 16, 2, "important", 3], ["Lights", 6, 18, 18, 21, null, "important", 1], ["Phone charging", 1, 30, 8, 18, null, "important", 1]] },
+    worship: { n: "Place of worship", icon: "fa-place-of-worship", d: "Church or mosque: sound system, lighting and fans.", items: [["Sound system", 1, 300, 8, 13, null, "important", 1], ["Lighting", 20, 15, 18, 21, null, "important", 1], ["Fans", 6, 60, 9, 13, null, "nonessential", 3], ["Projector", 1, 250, 9, 12, null, "nonessential", 1.5]] },
+    minigrid: { n: "Mini-grid village", icon: "fa-tower-broadcast", d: "Small village mini-grid: homes, shop fridges, a mill and street lights (grouped loads).", items: [["Household connections (lights, phones, TV)", 40, 60, 18, 23, null, "important", 1], ["Shop fridges", 5, 150, 0, 0, 10, "important", 5], ["Maize mill", 1, 7500, 9, 13, null, "flexible", 3], ["Street lights", 10, 30, 18, 6, null, "important", 1], ["Phone charging kiosk", 2, 100, 8, 19, null, "nonessential", 1]] }
   };
+  /* site type → suggested template */
+  const SITE_TPL = { home: "home", shop: "shop", clinic: "clinic", school: "school", office: "office", hotel: "hotel", farm: "farm", workshop: "workshop", worship: "worship", minigrid: "minigrid" };
+  /* equipment library: [name, watts, from, to, hours (null = window), priority, surge ×, keywords] */
+  const LIBRARY = [
+    ["Lighting", [["LED bulb", 10, 18, 23, null, "important", 1, "led bulb light lamp"], ["LED tube", 18, 18, 22, null, "important", 1, "tube fluorescent"], ["Floodlight / security light", 50, 19, 6, null, "important", 1, "flood security street outdoor"]]],
+    ["Cooling", [["Fridge", 150, 0, 0, 10, "important", 5, "fridge refrigerator"], ["Chest freezer", 200, 0, 0, 12, "important", 5, "freezer"], ["Display cooler", 300, 0, 0, 12, "important", 5, "cooler display soda"], ["Cold room", 1500, 0, 0, 14, "critical", 5, "coldroom cold-room"], ["Air conditioner", 1200, 11, 18, 6, "nonessential", 5, "conditioner aircon"], ["Fan", 60, 10, 17, null, "nonessential", 3, "fan"]]],
+    ["Office & ICT", [["Laptop", 60, 8, 17, null, "important", 1, "laptop notebook"], ["Desktop computer", 120, 8, 17, null, "important", 1.5, "desktop computer"], ["Wi-Fi router", 15, 0, 0, null, "critical", 1, "router wifi wi-fi modem internet"], ["Laser printer", 400, 9, 16, 1, "important", 1.5, "printer photocopier copier"], ["TV", 100, 19, 23, null, "nonessential", 1.5, "television"], ["Decoder", 20, 19, 23, null, "nonessential", 1, "decoder dstv gotv"], ["Projector", 250, 9, 15, null, "nonessential", 1.5, "projector"], ["CCTV system", 40, 0, 0, null, "critical", 1, "cctv camera"], ["Phone charging", 10, 18, 22, null, "important", 1, "phone charging charger"]]],
+    ["Kitchen", [["Electric kettle", 2000, 7, 8, 0.3, "flexible", 1, "kettle"], ["Microwave", 1000, 12, 13, 0.3, "flexible", 1, "microwave"], ["Electric pressure cooker", 1000, 11, 14, 1, "flexible", 1, "pressure cooker ecook e-cook"], ["Blender", 400, 7, 8, 0.2, "flexible", 3, "blender juice"]]],
+    ["Water", [["Borehole pump", 1100, 10, 14, null, "flexible", 6, "borehole submersible"], ["Surface water pump", 750, 9, 11, null, "flexible", 6, "pump"], ["Irrigation pump", 2200, 9, 15, null, "flexible", 6, "irrigation"], ["Electric water heater", 2000, 10, 14, 2, "flexible", 1, "heater geyser boiler"]]],
+    ["Processing & tools", [["Grain mill", 5500, 10, 13, null, "flexible", 3, "mill milling maize posho"], ["Welding machine", 4000, 10, 12, null, "flexible", 1.5, "weld welding welder"], ["Angle grinder", 900, 9, 16, 3, "important", 3, "grinder"], ["Electric drill", 700, 9, 16, 2, "important", 3, "drill"], ["Sewing machine", 100, 8, 17, null, "important", 3, "sewing tailor"], ["Hair clipper", 15, 9, 20, null, "important", 1, "clipper barber salon"], ["Hair dryer", 1200, 10, 18, 2, "important", 1, "dryer"], ["Iron", 1000, 9, 10, null, "flexible", 1, "iron"]]],
+    ["Health", [["Vaccine fridge", 100, 0, 0, 12, "critical", 5, "vaccine"], ["Oxygen concentrator", 350, 0, 0, null, "critical", 3, "oxygen concentrator"], ["Steriliser / autoclave", 1500, 10, 12, null, "flexible", 1, "steriliser sterilizer autoclave"], ["Microscope", 30, 8, 16, null, "important", 1, "microscope"], ["Lab centrifuge", 400, 9, 15, 2, "important", 3, "centrifuge"]]],
+    ["Transport", [["E-boda charger", 800, 11, 15, null, "flexible", 1, "boda e-bike ebike motorcycle scooter"], ["Battery swap charger", 1500, 10, 16, null, "flexible", 1, "swap station"]]]
+  ];
+  const LIB = LIBRARY.flatMap(([g, items]) => items.map((x) => ({ g, name: x[0], w: x[1], from: x[2], to: x[3], hours: x[4], priority: x[5], surge: x[6], kw: (x[0].toLowerCase() + " " + x[7]).split(/\s+/) })));
+  /* best library match for a typed name: longest keyword contained in the name */
+  const libMatch = (name) => { const n = String(name || "").toLowerCase(); if (n.length < 3) return null; let best = null; LIB.forEach((x) => x.kw.forEach((k) => { if (k.length >= 3 && n.includes(k) && (!best || k.length > best.k.length)) best = { x, k }; })); return best && best.x; };
+  const PRESETS = Object.fromEntries(Object.entries(TEMPLATES).map(([k, v]) => [k, v.items]));
+  const loadSig = (loads) => JSON.stringify((loads || []).map((l) => [l.name, +l.qty, +l.w, +l.from, +l.to, l.hours == null || l.hours === "" ? null : +l.hours, l.priority, +l.surge, l.days || "all", l.monthsText || ""]));
   const mkLoad = (p) => ({ id: "l" + Math.random().toString(36).slice(2, 8), name: p[0], qty: p[1], w: p[2], from: p[3], to: p[4], hours: p[5], priority: p[6], surge: p[7], pf: p[7] >= 3 ? 0.8 : p[7] > 1 ? 0.9 : 1, days: "all", monthsText: "" });
   function blankSite(name) {
     return { id: uid(), name: name || "My site", currency: "UGX", site: { lat: null, lon: null, name: "", type: "home" },
@@ -50,7 +73,7 @@
     s.pv.kwp = 5; s.inverter = Object.assign(s.inverter, { type: "hybrid", kw: 5, kva: 5 }); s.battery = Object.assign(s.battery, { kwh: 10, minSoc: 20, chargeKw: 5, dischargeKw: 5, startSoc: 60 });
     s.gens = [{ name: "Diesel generator", kw: 6, fuel: "diesel", price: 5000, fullLph: "", minLoad: 30 }];
     s.grid = Object.assign(s.grid, { enabled: true, price: 750, outFrom: 19, outTo: 23 });
-    s.loads = PRESETS.clinic.map(mkLoad);
+    s.loads = PRESETS.clinic.map(mkLoad); s.template = "clinic"; s.templateSig = loadSig(s.loads);
     return s;
   }
 
@@ -187,12 +210,27 @@
     $("#igSteps").innerHTML = st.map(([t, ok], i) => `<li class="${ok ? "done" : ""}"><b>${ok ? '<i class="fa-solid fa-check"></i>' : i + 1}</b> ${t}</li>`).join("");
     $$(".ig-tabs [data-tab]").forEach((b) => { const on = b.dataset.tab === R.tab; b.setAttribute("aria-selected", on); b.classList.toggle("on", on); });
   }
+  function focusKey(el) {
+    if (!el || !root.contains(el) || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return null;
+    let sel = null;
+    if (el.id) sel = "#" + el.id;
+    else if (el.dataset.k) sel = `[data-k="${el.dataset.k}"]`;
+    else if (el.dataset.l) { const r = el.closest("[data-li]"); if (r) sel = `[data-li="${r.dataset.li}"] [data-l="${el.dataset.l}"]`; }
+    else if (el.dataset.g) { const r = el.closest("[data-gen]"); if (r) sel = `[data-gen="${r.dataset.gen}"] [data-g="${el.dataset.g}"]`; }
+    else if (el.closest("[data-tou]")) { const r = el.closest("[data-tou]"); sel = `[data-tou="${r.dataset.tou}"] .${[...el.classList].find((x) => /^ig-t[ftp]$/.test(x))}`; }
+    if (!sel) return null;
+    let pos = null; try { pos = el.selectionStart; } catch (e) { pos = null; }
+    return { sel, pos };
+  }
   function render() {
+    const fk = focusKey(document.activeElement);
     renderTop();
     const body = $("#igBody");
     const fn = { setup: vSetup, loads: vLoads, dash: vDash, advisor: vAdvisor, whatif: vWhatIf, data: vData, chat: vChat }[R.tab];
     body.innerHTML = fn();
     after[R.tab] && after[R.tab]();
+    if (fk) { const el = root.querySelector(fk.sel); if (el) { el.focus({ preventScroll: true }); if (fk.pos != null) try { el.setSelectionRange(fk.pos, fk.pos); } catch (e) { /* number inputs */ } } }
+    if (R.focusNew) { const i = (cfg().loads || []).findIndex((l) => l.id === R.focusNew); R.focusNew = null; const el = i >= 0 && $(`[data-li='${i}'] input[data-l=name]`); if (el) el.focus(); }
   }
   const after = {};
 
@@ -291,7 +329,7 @@
     const tou = (c.grid.tou || []).map((b, i) => `<div class="ig-tou" data-tou="${i}">${hourSel("ig-tf", b.from, 'aria-label="From"')} → ${hourSel("ig-tt", b.to, 'aria-label="To"')}<input type="number" min="0" step="any" class="ig-tp${b.price === "" || b.price == null ? " sd-invalid" : ""}" value="${esc(b.price)}" aria-label="Price (required)" required placeholder="price *"/> <span>${esc(c.currency)}/kWh</span><button type="button" class="ig-x" data-deltou="${i}" aria-label="Remove band"><i class="fa-solid fa-xmark"></i></button></div>`).join("");
     return `${c.example ? '<p class="ig-next"><i class="fa-solid fa-circle-info"></i><span><b>Example site:</b> the system sizes, tariff, fuel price and outage hours are illustrative values, not data from a real facility. Replace them with yours, or create a new site.</span></p>' : ""}${reqNote()}<div class="ig-two"><div>
       <section class="sd-card"><h3><span class="sd-n">A</span> Site &amp; solar PV</h3>
-        <div class="ig-grid3">${fld("Site name", "name", { req: true, text: true, ph: "e.g. Main shop" })}${fld("Site type", "site.type", { sel: [["home", "Home"], ["shop", "Shop / SME"], ["clinic", "Health facility"], ["school", "School / institution"], ["farm", "Farm / agro-processing"], ["workshop", "Workshop / industry"], ["minigrid", "Mini-grid"], ["other", "Other"]] })}${fld("Currency", "currency", { sel: CUR.map((x) => [x, x]) })}</div>
+        <div class="ig-grid3">${fld("Site name", "name", { req: true, text: true, ph: "e.g. Main shop" })}${fld("Site type", "site.type", { sel: [["home", "Home"], ["shop", "Shop / SME"], ["clinic", "Health facility"], ["school", "School / institution"], ["office", "Office"], ["hotel", "Hotel / guest house"], ["farm", "Farm / agro-processing"], ["workshop", "Workshop / industry"], ["worship", "Place of worship"], ["minigrid", "Mini-grid"], ["other", "Other"]] })}${fld("Currency", "currency", { sel: CUR.map((x) => [x, x]) })}</div>
         <div class="sd-row"><input type="search" id="igQ" placeholder="Town or city, e.g. Arua, Gulu, Kampala" aria-label="Search location"/><button class="btn btn-primary btn-sm" type="button" id="igFind"><i class="fa-solid fa-magnifying-glass"></i> Search</button><button class="btn btn-ghost btn-sm" type="button" id="igGps"><i class="fa-solid fa-location-crosshairs"></i> My location</button></div>
         <div class="sd-results" id="igRes"></div>
         <div class="ig-grid3">${fld("Latitude", "site.lat", { req: true, min: -90, max: 90, ph: "e.g. 3.02" })}${fld("Longitude", "site.lon", { req: true, min: -180, max: 180, ph: "e.g. 30.91" })}<div class="ig-f"><span>Location</span><p class="ig-loc">${hasLoc(c) ? `<i class="fa-solid fa-location-dot"></i> ${esc(c.site.name || `${c.site.lat}, ${c.site.lon}`)}` : "Not set"}</p></div></div>
@@ -339,14 +377,56 @@
   function setLoc(lat, lon, name) { const c = cfg(); c.site.lat = +(+lat).toFixed(4); c.site.lon = +(+lon).toFixed(4); c.site.name = name; R.clim = null; save(); render(); loadWeather(); }
 
   /* ---------- 2. Loads ---------- */
+  function tplBar(c) {
+    const cur = c.template && TEMPLATES[c.template] ? c.template : null;
+    const edited = cur && loadSig(c.loads) !== c.templateSig;
+    const sug = !cur && !(c.loads || []).length ? SITE_TPL[c.site.type] : null;
+    const chips = Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" class="chip ig-tpl${k === cur ? " on" : ""}${k === sug ? " sug" : ""}" data-preset="${k}" aria-pressed="${k === cur}" title="${esc(t.d)} (${t.items.length} items)"><i class="fa-solid ${t.icon}"></i> ${esc(t.n)}${k === cur && edited ? " <small>edited</small>" : ""}</button>`).join("");
+    const undo = R.undo ? `<div class="ig-undo" role="status"><i class="fa-solid fa-circle-info"></i> <span>${esc(R.undo.msg)}</span> <button type="button" class="btn btn-ghost btn-sm" id="igUndo"><i class="fa-solid fa-rotate-left"></i> Undo</button></div>` : "";
+    return `<div class="ig-tplbar"><p class="ig-tplh"><b>Start from a template</b> <small>One click replaces the list (nothing is added twice). Changes can be undone.</small></p><div class="sd-presets">${chips}<button type="button" class="chip ig-clear" data-preset="clear"${(c.loads || []).length ? "" : " disabled"}><i class="fa-solid fa-eraser"></i> Clear all</button></div>
+      ${cur ? `<p class="ig-tpld"><i class="fa-solid fa-check"></i> <b>${esc(TEMPLATES[cur].n)}</b> template${edited ? " (edited by you)" : ""}: ${esc(TEMPLATES[cur].d)} These are typical values: replace them with your real equipment.</p>` : sug ? `<p class="ig-tpld"><i class="fa-solid fa-lightbulb"></i> Suggested for your site type: <b>${esc(TEMPLATES[sug].n)}</b>.</p>` : ""}${undo}</div>`;
+  }
+  function loadChecks(c, st) {
+    const w = []; const seen = {};
+    (c.loads || []).forEach((l, i) => {
+      const nm = String(l.name || "").trim() || `Row ${i + 1}`; const win = E.span(+l.from, +l.to);
+      if (l.hours != null && l.hours !== "" && +l.hours > win) w.push(`<b>${esc(nm)}</b>: ${esc(l.hours)} h/day is longer than its ${win} h window (${HH(+l.from)}–${HH(+l.to)}); IntelliGrid uses ${win} h. Widen the window or lower the hours.`);
+      if (+l.w > 15000) w.push(`<b>${esc(nm)}</b>: ${f1(+l.w, 0)} W per unit is very large. Check that the power is entered in watts.`);
+      if (l.qty !== "" && +l.qty === 0) w.push(`<b>${esc(nm)}</b> has quantity 0 and is not counted.`);
+      if (/fridge|freezer|cooler|cold room/i.test(nm) && win === 24 && (l.hours == null || l.hours === "" || +l.hours >= 20)) w.push(`<b>${esc(nm)}</b>: fridges and freezers switch on and off. Typical running time is 8–14 h in 24 h; set <b>Hours/day</b> so energy is not overestimated.`);
+      if (/pump|mill|grinder|compressor|motor|fridge|freezer|air con/i.test(nm) && +l.surge <= 1) w.push(`<b>${esc(nm)}</b> usually draws a starting surge; choose a surge type so the inverter check is realistic.`);
+      const key = nm.toLowerCase() + "|" + l.from + "|" + l.to; if (seen[key] != null) w.push(`<b>${esc(nm)}</b> appears twice with the same hours. If it is one device, remove the copy or raise the quantity instead.`); seen[key] = i;
+    });
+    const D = E.derived(E.normalise(engineCfg()));
+    if (+c.inverter.kw > 0 && st.peak > D.invKw) w.push(`Peak demand ${f1(st.peak, 2)} kW is above the inverter rating ${f1(D.invKw, 2)} kW. Stagger large loads or check the inverter size in Setup.`);
+    if (+c.inverter.kw > 0 && st.surge > D.invKw * (+c.inverter.surge || 2)) w.push(`Worst-case starting load ${f1(st.surge, 2)} kW may exceed the inverter's short-time capability. Avoid starting motors at the same time.`);
+    if (!w.length) return (c.loads || []).length ? `<p class="ig-reqok"><i class="fa-solid fa-check"></i> Load list checked: no obvious errors found.</p>` : "";
+    return `<div class="ig-checks"><h4><i class="fa-solid fa-list-check"></i> Checks (${w.length})</h4><ul>${w.slice(0, 10).map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+  }
+  function applyTemplate(k) {
+    const c = cfg(); const prev = { loads: JSON.parse(JSON.stringify(c.loads || [])), template: c.template || null, templateSig: c.templateSig || null };
+    const edited = c.template && loadSig(c.loads) !== c.templateSig;
+    if (k === "clear") {
+      if (!(c.loads || []).length) return;
+      c.loads = []; c.template = null; c.templateSig = null;
+      R.undo = { prev, msg: `Removed ${prev.loads.length} item${prev.loads.length === 1 ? "" : "s"}.` };
+    } else {
+      if (!TEMPLATES[k]) return;
+      if (c.template === k && !edited) { flash(`The ${TEMPLATES[k].n} template is already loaded. Nothing was added twice.`); return; }
+      c.loads = TEMPLATES[k].items.map(mkLoad); c.template = k; c.templateSig = loadSig(c.loads);
+      R.undo = prev.loads.length ? { prev, msg: k === prev.template ? `${TEMPLATES[k].n} template restored to its original values.` : `Replaced ${prev.loads.length} item${prev.loads.length === 1 ? "" : "s"} with the ${TEMPLATES[k].n} template (${c.loads.length} items).` } : null;
+      if (!R.undo) flash(`${TEMPLATES[k].n} template loaded: ${c.loads.length} items. Adjust them to your real equipment.`);
+    }
+    save(); compute();
+  }
   function vLoads() {
     const c = cfg(); const ec = E.normalise(engineCfg());
     const date = R.wx ? R.wx.days[0].date : new Date().toISOString().slice(0, 10);
     const st = E.loadStats(ec, date);
     const rows = (c.loads || []).map((l, i) => `<tr data-li="${i}">
-      <td><input type="text" data-l="name" class="${String(l.name || "").trim() ? "" : "sd-invalid"}" required value="${esc(l.name)}" maxlength="60" aria-label="Equipment name (required)"/></td>
+      <td><input type="text" data-l="name" class="${String(l.name || "").trim() ? "" : "sd-invalid"}" required value="${esc(l.name)}" maxlength="60" placeholder="e.g. Fridge" aria-label="Equipment name (required)"/></td>
       <td><input type="number" data-l="qty" class="${l.qty === "" || l.qty == null ? "sd-invalid" : ""}" required value="${esc(l.qty)}" min="0" step="1" aria-label="Quantity (required)"/></td>
-      <td><input type="number" data-l="w" class="${l.w === "" || l.w == null ? "sd-invalid" : ""}" required value="${esc(l.w)}" min="0" step="any" aria-label="Rated power W (required)"/></td>
+      <td><input type="number" data-l="w" class="${l.w === "" || l.w == null ? "sd-invalid" : ""}" required value="${esc(l.w)}" min="0" step="any" placeholder="W" aria-label="Rated power W (required)"/></td>
       <td class="ig-adv"><input type="number" data-l="pf" value="${esc(l.pf)}" min="0.3" max="1" step="0.01" aria-label="Power factor"/></td>
       <td>${hourSel("", l.from, 'data-l="from" aria-label="From"')}</td><td>${hourSel("", l.to, 'data-l="to" aria-label="To"')}</td>
       <td><input type="number" data-l="hours" value="${esc(l.hours == null ? "" : l.hours)}" min="0" max="24" step="any" placeholder="${E.span(+l.from, +l.to)}" aria-label="Hours per day"/></td>
@@ -359,9 +439,12 @@
     const byPri = ["critical", "important", "flexible", "nonessential"].map((k) => ({ name: PRI_N[k], cls: "ig-b-" + k, vals: Array.from({ length: 24 }, (_, h) => E.demandHour(ec, date, h)[k]) }));
     return `${reqNote()}<section class="sd-card"><h3><span class="sd-n">2</span> Load library ${tag("u")}</h3>
       <p class="sd-hint">Columns marked <b class="sd-req" aria-hidden="true">*</b> must be filled; the others are optional. Add each piece of equipment, when it runs and how important it is. <b>Hours/day</b> below the window length means it cycles (e.g. a fridge runs about 10 of 24 hours). IntelliGrid does not assume everything runs at once.</p>
-      <div class="sd-presets">${Object.keys(PRESETS).map((k) => `<button type="button" class="chip" data-preset="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}<button type="button" class="chip" data-preset="clear">Clear all</button></div>
-      <div class="sd-table-wrap"><table class="sd-table ig-ltable"><thead><tr><th>Equipment <b class="sd-req" aria-hidden="true">*</b></th><th>Qty <b class="sd-req" aria-hidden="true">*</b></th><th>Power (W) <b class="sd-req" aria-hidden="true">*</b></th><th class="ig-adv">PF</th><th>From <b class="sd-req" aria-hidden="true">*</b></th><th>To <b class="sd-req" aria-hidden="true">*</b></th><th>Hours/day</th><th>Days</th><th class="ig-adv">Months</th><th>Starting surge</th><th>Priority <b class="sd-req" aria-hidden="true">*</b></th><th>kWh/day</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="13" class="ig-muted">No equipment yet. Pick a template above or add equipment.</td></tr>`}</tbody></table></div>
-      <button type="button" class="btn btn-ghost btn-sm" id="igAddLoad"><i class="fa-solid fa-plus"></i> Add equipment</button>
+      ${tplBar(c)}
+      <div class="sd-table-wrap"><table class="sd-table ig-ltable"><thead><tr><th>Equipment <b class="sd-req" aria-hidden="true">*</b></th><th>Qty <b class="sd-req" aria-hidden="true">*</b></th><th>Power (W) <b class="sd-req" aria-hidden="true">*</b></th><th class="ig-adv">PF</th><th>From <b class="sd-req" aria-hidden="true">*</b></th><th>To <b class="sd-req" aria-hidden="true">*</b></th><th>Hours/day</th><th>Days</th><th class="ig-adv">Months</th><th>Starting surge</th><th>Priority <b class="sd-req" aria-hidden="true">*</b></th><th>kWh/day</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="13" class="ig-muted">No equipment yet. Choose a template above, add from the equipment library, or add your own.</td></tr>`}</tbody>${(c.loads || []).length ? `<tfoot><tr><th colspan="2">Total: ${c.loads.length} item${c.loads.length === 1 ? "" : "s"}</th><th>${f1(st.connected * 1000, 0)} W</th><th class="ig-adv"></th><th colspan="5"></th><th class="ig-adv"></th><th colspan="2"></th><th class="ig-num">${f1(st.energy, 2)}</th><th></th></tr></tfoot>` : ""}</table></div>
+      <div class="ig-addrow"><button type="button" class="btn btn-ghost btn-sm" id="igAddLoad"><i class="fa-solid fa-plus"></i> Add equipment</button>
+        <label class="ig-lib"><span><i class="fa-solid fa-book-open"></i> Add from equipment library</span><select id="igLib" aria-label="Add from equipment library"><option value="">Choose equipment…</option>${LIBRARY.map(([g, items]) => `<optgroup label="${esc(g)}">${items.map((x) => `<option value="${esc(x[0])}">${esc(x[0])} — ${x[1] >= 1000 ? f1(x[1] / 1000, 1) + " kW" : x[1] + " W"}</option>`).join("")}</optgroup>`).join("")}</select></label></div>
+      <p class="ig-muted"><i class="fa-solid fa-wand-magic-sparkles"></i> Smart fill: in a new row, type a name such as "fridge", "borehole pump" or "grain mill" and typical power, hours, surge and priority are filled in. Always check them against the equipment's label.</p>
+      ${loadChecks(c, st)}
       <details class="sd-types"><summary>What do the priorities mean?</summary><ul><li><b>Critical</b>: must stay on where technically possible (vaccine fridge, safety lighting). Never scheduled off.</li><li><b>Important</b>: should normally run, little flexibility.</li><li><b>Flexible</b>: can move to a better time (pumping, washing, milling). The advisor proposes new times.</li><li><b>Non-essential</b>: first to be cut during shortages.</li></ul><p>Months (advanced): leave blank for all year, or enter e.g. <code>1-3,11-12</code> for seasonal use.</p></details>
       <div class="ig-kpis">${kpi("Connected load", f1(st.connected, 2) + " kW", "e")}${kpi("Connected apparent power", f1(st.connectedKva, 2) + " kVA", "e")}${kpi("Energy use", f1(st.energy, 2) + " kWh/day", "e")}${kpi("Peak (likely simultaneous) demand", f1(st.peak, 2) + " kW", "e", st.peak ? "around " + HH(st.peakHour) : "")}${kpi("Load factor", f1(st.loadFactor * 100, 0) + "%", "e")}${kpi("Diversity (peak ÷ connected)", f1(st.diversity * 100, 0) + "%", "e")}${kpi("Worst-case starting load", f1(st.surge, 2) + " kW", "e")}${kpi("Day shown", esc(R.wx ? dayName(0) : date), "")}</div>
       ${(c.loads || []).length ? chart({ title: "Hourly demand by priority", titleText: "Hourly demand by priority", t: [measured() ? "m" : "e"], labels: Array.from({ length: 24 }, (_, h) => HH(h)), bars: byPri, stacked: true, unit: "kW" }) : ""}
@@ -647,17 +730,18 @@
   root.addEventListener("click", async (e) => {
     const t = e.target.closest("button, [data-tab]"); if (!t) return;
     const c = cfg();
-    if (t.dataset.tab) { R.tab = t.dataset.tab; render(); return; }
+    if (t.dataset.tab) { R.tab = t.dataset.tab; R.undo = null; render(); return; }
     if (t.dataset.go) { R.tab = t.dataset.go; render(); root.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (t.dataset.day != null) { R.day = t.dataset.day === "all" ? "all" : +t.dataset.day; render(); return; }
-    if (t.id === "igNewSite") { const s = blankSite("Site " + (store.sites.length + 1)); store.sites.push(s); store.active = s.id; R.scenarios = []; R.res = null; R.monthly = null; save(); R.tab = "setup"; R.wx = null; compute(); return; }
+    if (t.id === "igNewSite") { R.undo = null; const s = blankSite("Site " + (store.sites.length + 1)); store.sites.push(s); store.active = s.id; R.scenarios = []; R.res = null; R.monthly = null; save(); R.tab = "setup"; R.wx = null; compute(); return; }
     if (t.id === "igExample" || t.id === "igExample2") { let s = store.sites.find((x) => x.example); if (!s) { s = exampleSite(); store.sites.push(s); } store.active = s.id; save(); R.tab = "dash"; R.day = 0; R.scenarios = []; R.res = null; R.monthly = null; render(); loadWeather(); return; }
     if (t.id === "igAddGen") { c.gens = c.gens || []; c.gens.push({ name: "Generator " + (c.gens.length + 1), kw: "", fuel: "diesel", price: "", fullLph: "", minLoad: 30, avail: "always" }); save(); render(); return; }
     if (t.dataset.delgen != null) { c.gens.splice(+t.dataset.delgen, 1); save(); compute(); return; }
     if (t.id === "igAddTou") { c.grid.tou = c.grid.tou || []; c.grid.tou.push({ from: 18, to: 22, price: "" }); save(); render(); return; }
     if (t.dataset.deltou != null) { c.grid.tou.splice(+t.dataset.deltou, 1); save(); compute(); return; }
-    if (t.dataset.preset) { if (t.dataset.preset === "clear") c.loads = []; else c.loads = (c.loads || []).concat(PRESETS[t.dataset.preset].map(mkLoad)); save(); compute(); return; }
-    if (t.id === "igAddLoad") { c.loads = c.loads || []; c.loads.push(mkLoad(["New equipment", 1, 100, 8, 17, null, "important", 1])); save(); compute(); return; }
+    if (t.dataset.preset) { applyTemplate(t.dataset.preset); return; }
+    if (t.id === "igUndo") { if (R.undo) { Object.assign(c, R.undo.prev); R.undo = null; save(); flash("Previous equipment list restored."); compute(); } return; }
+    if (t.id === "igAddLoad") { c.loads = c.loads || []; const l = mkLoad(["", 1, "", 8, 17, null, "important", 1]); l.auto = true; c.loads.push(l); R.undo = null; R.focusNew = l.id; save(); compute(); return; }
     if (t.dataset.dup != null) { const l = JSON.parse(JSON.stringify(c.loads[+t.dataset.dup])); l.id = "l" + Math.random().toString(36).slice(2, 8); l.name += " (copy)"; c.loads.splice(+t.dataset.dup + 1, 0, l); save(); compute(); return; }
     if (t.dataset.del != null) { c.loads.splice(+t.dataset.del, 1); save(); compute(); return; }
     if (t.dataset.accept) { const l = (c.loads || []).find((x) => x.id === t.dataset.accept); if (l) { (c.accepted = c.accepted || []).push(`${l.name}: ${HH(+l.from)}–${HH(+l.to)} → ${HH(+t.dataset.from)}–${HH(+t.dataset.to)}`); l.from = +t.dataset.from; l.to = +t.dataset.to; save(); flash(`Schedule updated: ${l.name} now runs ${HH(l.from)}–${HH(l.to)}.`); compute(); } return; }
@@ -707,9 +791,18 @@
   root.addEventListener("submit", (e) => { if (e.target.id === "cForm") { e.preventDefault(); ask($("#cIn").value); } });
   root.addEventListener("change", async (e) => {
     const t = e.target; const c = cfg();
-    if (t.id === "igSite") { store.active = t.value; save(); R.scenarios = []; R.res = null; R.monthly = null; R.wx = null; R.day = 0; render(); loadWeather(); return; }
+    if (t.id === "igSite") { R.undo = null; store.active = t.value; save(); R.scenarios = []; R.res = null; R.monthly = null; R.wx = null; R.day = 0; render(); loadWeather(); return; }
     if (t.id === "igAdv") { R.adv2 = t.checked; root.classList.toggle("ig-show-adv", R.adv2); return; }
     if (t.id === "dUse") { c.useMeter = t.checked; save(); compute(); return; }
+    if (t.id === "igLib") {
+      const x = LIB.find((y) => y.name === t.value); if (!x) return;
+      c.loads = c.loads || []; c.loads.push(mkLoad([x.name, 1, x.w, x.from, x.to, x.hours, x.priority, x.surge])); R.undo = null;
+      save(); flash(`${x.name} added with typical values (${x.w} W, ${HH(x.from)}–${HH(x.to)}). Check against the equipment label.`); compute(); return;
+    }
+    if (t.dataset.l === "name") {
+      const li = t.closest("[data-li]"); const l = li && c.loads[+li.dataset.li];
+      if (l && l.auto) { const x = libMatch(t.value); l.name = t.value; if (x) { Object.assign(l, { w: x.w, from: x.from, to: x.to, hours: x.hours, priority: x.priority, surge: x.surge, pf: x.surge >= 3 ? 0.8 : x.surge > 1 ? 0.9 : 1 }); delete l.auto; save(); flash(`Smart fill: typical values for "${x.name}" applied (${x.w} W). Adjust them to your equipment.`); compute(); return; } }
+    }
     if (t.id === "dCsv" && t.files[0]) {
       const file = t.files[0]; if (file.size > 15e6) { flash("File too large (max 15 MB).", true); return; }
       const text = await file.text(); const p = E.parseCSV(text);
@@ -750,6 +843,7 @@
       if (["qty", "w", "pf", "hours"].includes(k)) { if (t.value !== "" && +t.value < 0) { t.classList.add("sd-invalid"); return; } t.classList.remove("sd-invalid"); l[k] = t.value === "" ? (k === "hours" ? null : "") : +t.value; }
       else if (["from", "to", "surge"].includes(k)) l[k] = +t.value; else l[k] = t.value;
       if (k === "surge") l.pf = +t.value >= 3 ? 0.8 : +t.value > 1 ? 0.9 : 1;
+      if (k === "w" && t.value !== "") delete l.auto;
       save();
       if (isChange && (t.tagName === "SELECT")) compute(); else if (isChange) compute(); else recompute();
     }

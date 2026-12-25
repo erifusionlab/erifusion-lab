@@ -148,3 +148,28 @@
 .ig-reqmiss { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #fef3f2; border: 1px solid #fda29b; color: #912018; font-size: 14px; }
 .ig-reqok { margin: 0 0 12px; padding: 8px 14px; border-radius: 10px; background: #ecfdf3; border: 1px solid #abefc6; color: #05603a; font-size: 14px; }
 .ig-app .sd-invalid { border-color: #d92d20 !important; box-shadow: 0 0 0 2px #d92d2022; }
+/* load templates, library, checks */
+.ig-tplbar { margin: 6px 0 12px; display: grid; gap: 8px; }
+.ig-tplh { margin: 0; color: var(--heading); }
+.ig-tplh small { color: var(--text-2); font-weight: 400; margin-left: 4px; }
+.ig-tplbar .sd-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.ig-tpl { display: inline-flex; gap: 7px; align-items: center; }
+.ig-tpl i { color: #b7791f; }
+.ig-tpl.on { background: var(--navy) !important; color: #fff !important; border-color: var(--navy) !important; box-shadow: 0 0 0 3px #f5b30155; }
+.ig-tpl.on i { color: #f5b301; }
+.ig-tpl small { font-size: 10px; background: #f5b301; color: #00163f; padding: 1px 6px; border-radius: 6px; font-weight: 700; text-transform: uppercase; }
+.ig-tpl.sug { border-color: #f5b301 !important; border-style: dashed !important; }
+.ig-clear { color: #b42318 !important; }
+.ig-clear:disabled { opacity: .45; cursor: not-allowed; }
+.ig-tpld { margin: 0; font-size: 13px; color: var(--text-2); }
+.ig-tpld i { color: #16a34a; }
+.ig-undo { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 12px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 14px; }
+.ig-addrow { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin: 10px 0 4px; }
+.ig-lib { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--heading); }
+.ig-lib select { min-width: 280px; padding: 8px 10px; border: 1px solid var(--border-strong, var(--border)); border-radius: 8px; background: #fff; font: inherit; font-weight: 500; }
+.ig-checks { margin: 12px 0; padding: 12px 16px; border-radius: 12px; background: #fffbeb; border: 1px solid #fcd34d; }
+.ig-checks h4 { margin: 0 0 6px; color: #78350f; font-size: 14px; }
+.ig-checks ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #451a03; }
+.ig-checks li { margin-bottom: 5px; }
+.ig-ltable tfoot th { background: var(--surface-2); font-size: 13px; color: var(--heading); text-align: left; padding: 8px 6px; }
+.ig-ltable tfoot th.ig-num { text-align: right; }
