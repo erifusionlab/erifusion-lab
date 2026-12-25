@@ -277,3 +277,10 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 /* market stat cards link to their sources */
 .cl-srccard .cl-srcline{margin-top:10px;font-size:.78rem;font-weight:600;color:#f5b301;letter-spacing:.02em}
 .cl-srccard .cl-stat{padding-right:36px}
+
+/* centred text inside boxes (owner request 25 Dec 2026) */
+.cl-center-boxes .cl-grid article,.cl-center-boxes .cl-steps li{text-align:center}
+.cl-center-boxes .cl-steps li:before{margin-left:auto;margin-right:auto}
+.cl-center-boxes .cl-srccard .cl-stat{padding:18px 0 0;white-space:nowrap}
+.cl-center-boxes .cl-grid article li{padding-left:0}
+.cl-center-boxes .cl-grid article li:before{display:none}
