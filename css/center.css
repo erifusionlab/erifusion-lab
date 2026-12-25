@@ -189,3 +189,57 @@
   .ig-ltable td select[data-l="days"]{min-width:104px}
   .ig-ltable input[data-l="name"]{min-width:130px}
 }
+
+/* ---------- IntelliGrid tabs on phones ---------- */
+/* never let a wide table stretch the whole tab */
+.ig-app,.ig-two>div{grid-template-columns:minmax(0,1fr)}
+#igBody{min-width:0}
+/* labels, boxes and hints line up across each row */
+.ig-grid3>.ig-f:not(.ig-chk):not(.ig-adv),.ig-show-adv .ig-grid3>.ig-f:not(.ig-chk){grid-row:span 3;grid-template-rows:subgrid;row-gap:4px}
+.ig-grid3>.ig-f:not(.ig-chk)>span:first-child{align-self:end}
+@media(max-width:1000px){
+  .ig-app .sd-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:640px){
+  .ig-app .ig-cmp th:first-child,.ig-app .ig-cmp td:first-child,.ig-app .ig-sched th:first-child,.ig-app .ig-sched td:first-child{position:sticky;left:0;z-index:1}
+  .ig-app .ig-cmp td:first-child,.ig-app .ig-sched td:first-child{background:#fff;box-shadow:1px 0 0 var(--border)}
+  .ig-app .ig-cmp tr:nth-child(even) td:first-child,.ig-app .ig-sched tr:nth-child(even) td:first-child{background:#f6f8fb}
+  .ig-app .ig-cmp th:first-child,.ig-app .ig-cmp td:first-child{white-space:normal;min-width:112px;max-width:128px}
+  /* long fields get a full row */
+  .ig-grid3>.ig-f:has([data-k="name"],[data-k="pv.azimuth"],[data-k="inverter.type"],[data-k="inverter.model"],[data-k="battery.chem"],[data-k="battery.chemistry"],[data-k="strategy"],[data-g="name"],[data-g="fullLph"],#wLn,.ig-inline),
+  .ig-grid4>.ig-f:has([data-g="name"],[data-g="fullLph"]),
+  .ig-grid3>.ig-chk{grid-column:1/-1}
+  .ig-chk{flex-wrap:nowrap}
+  .ig-app .sd-row input[type=search],.ig-app .sd-row input[type=text]{flex:1 1 100%}
+}
+@media(max-width:1000px){.ig-app .ig-two{grid-template-columns:minmax(0,1fr)}}
+.ig-app .sd-tbl-wrap{overflow-x:auto}
+.ig-app input[type=file]{max-width:100%}
+.ig-app .sd-hint code{overflow-wrap:anywhere}
+.ig-app .ig-f select[data-k="inverter.type"]{padding-left:4px;padding-right:2px;font-size:12px}
+.ig-app .ig-f input[data-k="name"]{padding-left:4px;padding-right:4px;font-size:13px}
+@media(max-width:640px){
+  .ig-app .ig-f select{padding-left:4px;padding-right:2px}
+  .ig-app .sd-row input[type=search]{padding-left:6px;padding-right:6px;font-size:13px}
+  .ig-app .ig-ltable tbody td input[data-l="name"]{padding:6px 2px!important;font-size:12.5px!important}
+}
+/* tidy rows, headings and buttons */
+.ig-grid3>.ig-chk{grid-row:span 3;align-content:center}
+.ig-grid4>.ig-f:not(.ig-adv),.ig-show-adv .ig-grid4>.ig-f{grid-row:span 2;grid-template-rows:subgrid;row-gap:4px}
+.ig-grid4>.ig-f>span:first-child{align-self:end}
+.ig-app .ig-f select[data-k="inverter.type"]{font-size:11.5px}
+.ig-app input[type=file]{display:block;width:fit-content;margin-left:auto;margin-right:auto}
+@media(max-width:640px){
+  .ig-app .sd-card h3{flex-wrap:wrap;gap:6px 10px}
+  .ig-grid3>.ig-chk{grid-row:auto}
+  .ig-grid3>.ig-f:has(#wLn),.ig-grid4>.ig-f:has([data-g="fullLph"]){grid-column:auto}
+  .ig-grid3{grid-auto-flow:row dense}
+  .ig-app #wLn,.ig-app [data-g="fullLph"]{padding-left:3px;padding-right:3px;font-size:12px}
+  .ig-app .ig-cmp tr.ig-best td:first-child,.ig-app .ig-cmp td.ig-best:first-child{background:#fff8e1}
+}
+@media(max-width:640px){.ig-app .ig-f [data-g="fullLph"]{padding-left:2px!important;padding-right:2px!important;font-size:12px!important}}
+.ig-app input[type=file]{width:240px}
+@media(max-width:640px){
+  .ig-app .ig-sched tr.ig-tr-sur td:first-child{background:#f0fdf4}
+  .ig-app .ig-sched tr.ig-tr-bad td:first-child{background:#fef2f2}
+}
