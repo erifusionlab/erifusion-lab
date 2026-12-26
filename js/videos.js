@@ -44,7 +44,7 @@
       ]
     },
     {
-      key: "power-converters", t: "Power Converters Masterclass", icon: "fa-wave-square", cover: "cover-converters", thumbs: "pc", level: "Beginner to intermediate", stage: "production", mins: "8–9 min each",
+      key: "power-converters", t: "Power Converters Masterclass", icon: "fa-wave-square", cover: "cover-converters", thumbs: "pc", level: "Beginner to intermediate", stage: "production",
       d: "Rectifiers, inverters and DC-DC converters: the hidden machines inside every charger, solar system and electric car.",
       note: "All 10 lessons are recorded and in final review.",
       lessons: [
@@ -61,7 +61,7 @@
       ]
     },
     {
-      key: "batteries", t: "Batteries & Energy Storage Masterclass", icon: "fa-car-battery", cover: "cover-batteries", thumbs: "bat", level: "From zero to expert", stage: "production", mins: "7–10 min each",
+      key: "batteries", t: "Batteries & Energy Storage Masterclass", icon: "fa-car-battery", cover: "cover-batteries", thumbs: "bat", level: "From zero to expert", stage: "production",
       d: "How to store energy so that the light stays on at night: types, real cost, charging, safety and sizing.",
       note: "The videos are being made now.",
       lessons: [
@@ -78,7 +78,7 @@
       ]
     },
     {
-      key: "renewable-energy", t: "Renewable Energy Masterclass", icon: "fa-wind", cover: "cover-renewable", level: "Beginner", stage: "soon", mins: "8–10 min each",
+      key: "renewable-energy", t: "Renewable Energy Masterclass", icon: "fa-wind", cover: "cover-renewable", level: "Beginner", stage: "soon",
       d: "Every important renewable source, and how they work together to power one town for 24 hours without fossil fuel.",
       lessons: [
         { t: "What Is Renewable Energy?", s: "The impossible evening: no sun, no wind, and all the lamps are on" },
@@ -99,7 +99,7 @@
       ]
     },
     {
-      key: "complete-solar", t: "Complete Solar Systems Masterclass", icon: "fa-house-signal", cover: "cover-systems", level: "Intermediate", stage: "soon", mins: "8–10 min each",
+      key: "complete-solar", t: "Complete Solar Systems Masterclass", icon: "fa-house-signal", cover: "cover-systems", level: "Intermediate", stage: "soon",
       d: "Panels, converters and batteries joined into one safe, working system: from an empty roof to first light.",
       lessons: [
         { t: "The Whole System in One Picture", s: "Follow one packet of sunlight from the Sun to a lamp" },
@@ -120,7 +120,7 @@
       ]
     },
     {
-      key: "solar-water-pumping", t: "Solar Water Pumping Masterclass", icon: "fa-faucet-drip", cover: "cover-water", level: "Intermediate", stage: "soon", mins: "8–10 min each",
+      key: "solar-water-pumping", t: "Solar Water Pumping Masterclass", icon: "fa-faucet-drip", cover: "cover-water", level: "Intermediate", stage: "soon",
       d: "From a dry pipe to clean water and a green field: wells, pumps, panels, tanks, safe water and irrigation.",
       lessons: [
         { t: "How the Sun Lifts Water", s: "The impossible straw: a pump that runs all day and gives nothing" },
@@ -184,7 +184,7 @@
         <span class="cr-body">
           <b class="cr-title">${esc(c.t)}</b>
           <span class="cr-desc">${esc(c.d)}</span>
-          <span class="cr-meta"><span><i class="fa-solid fa-list-ol" aria-hidden="true"></i> ${c.lessons.length} lessons</span>${c.mins ? `<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${c.mins}</span>` : ""}<span><i class="fa-solid fa-signal" aria-hidden="true"></i> ${esc(c.level)}</span></span>
+          <span class="cr-meta"><span><i class="fa-solid fa-list-ol" aria-hidden="true"></i> ${c.lessons.length} lessons</span><span><i class="fa-solid fa-signal" aria-hidden="true"></i> ${esc(c.level)}</span></span>
           ${c.status === "live" ? `<span class="cr-bar" aria-hidden="true"><i style="width:${Math.round(100 * c.live / c.lessons.length)}%"></i></span>` : ""}
           <span class="cr-state">${esc(progress(c))}</span>
           <span class="cr-go">${c.status === "live" ? "Start learning" : "See the lessons"} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
