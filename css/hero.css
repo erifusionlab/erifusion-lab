@@ -47,9 +47,13 @@ html.ef-intro-on, html.ef-intro-on body { overflow: hidden; }
 .hx-art { position: absolute; inset: 0; background: linear-gradient(160deg, #0b2d6b, #00163f 70%); }
 .hx-art svg { width: 100%; height: 100%; display: block; transform: scale(1.02); }
 .hx-slide.on .hx-art svg { animation: hxKen 9s ease-out forwards; }
+.hx-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+img.hx-media { transform: scale(1.02); }
+.hx-slide.on img.hx-media { animation: hxKen 9s ease-out forwards; }
+.hx-art::after { content: ""; position: absolute; inset: 0; background: rgba(0, 16, 48, .28); }
 @keyframes hxKen { from { transform: scale(1.02); } to { transform: scale(1.09) translateX(-1%); } }
 .hx-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 16, 48, .92) 0%, rgba(0, 16, 48, .78) 34%, rgba(0, 16, 48, .25) 62%, rgba(0, 16, 48, 0) 80%),
+  background: linear-gradient(90deg, rgba(0, 16, 48, .94) 0%, rgba(0, 16, 48, .84) 36%, rgba(0, 16, 48, .4) 62%, rgba(0, 16, 48, .08) 82%),
               linear-gradient(0deg, rgba(0, 12, 36, .85) 0%, rgba(0, 12, 36, 0) 26%); }
 .hx-copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left;
   padding: 0 max(24px, calc((100% - 1180px) / 2)) 90px; max-width: calc(min(100%, 1180px) * .62 + max(24px, calc((100% - 1180px) / 2))); }
@@ -140,7 +144,7 @@ html.ef-intro-on .hx-slide.on .hx-copy > * { animation-play-state: paused; }
   .ef-intro-motto { font-size: .64rem; letter-spacing: .22em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hx-slide.on .hx-art svg, .hx-spin, .hx-rays, .hx-flow, .hx-twinkle, .hx-glow, .hx-steam { animation: none !important; }
+  .hx-slide.on .hx-art svg, .hx-slide.on img.hx-media, .hx-spin, .hx-rays, .hx-flow, .hx-twinkle, .hx-glow, .hx-steam { animation: none !important; }
   .hx-slide .hx-copy > * { opacity: 1; transform: none; animation: none !important; }
   .hx-draw { stroke-dashoffset: 0; } .hx-fillbar { transform: none; }
 }
