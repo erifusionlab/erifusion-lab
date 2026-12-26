@@ -243,3 +243,77 @@
   .ig-app .ig-sched tr.ig-tr-sur td:first-child{background:#f0fdf4}
   .ig-app .ig-sched tr.ig-tr-bad td:first-child{background:#fef2f2}
 }
+
+/* ---------- Solar Planner: fields and report on small screens ---------- */
+.sd-cost .btn-primary i{color:#00163f}
+.sd-cost .btn-ghost i{color:#f5b301}
+.sd-table td.sd-c-type select{padding-left:3px!important;padding-right:2px!important;font-size:13px!important}
+#sdStep4 .sd-grid label{align-self:end}
+#sdStep4 .sd-grid select{font-weight:500}
+@media(max-width:900px){#sdStep4 .sd-grid select{padding-left:4px;padding-right:2px;font-size:13.5px}}
+@media screen and (max-width:620px){
+  /* long choices get a full row */
+  #sdStep4 .sd-grid{grid-auto-flow:row dense}
+  #sdStep4 .sd-grid label:has(#sdType,#sdMonth,#sdBat,#sdVolt,#sdGrow,#sdTemp,#sdShade,#sdDist){grid-column:1/-1}
+  #sdStep1 .sd-row input{flex:1 1 100%}
+  .sd-table td input,.sd-table td select{padding-left:2px!important;padding-right:2px!important}
+  .sd-rep-brand>div{min-width:0}
+  .sd-rep-brand em{letter-spacing:.06em}
+  /* report: label and value pairs, one under the other */
+  .sd-tbl.sd-kv,.sd-tbl.sd-kv tbody{display:block}
+  .sd-tbl.sd-kv tr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .sd-tbl.sd-kv td{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;justify-content:center;width:auto!important;background:#fff!important;font-weight:400}
+  .sd-tbl.sd-kv td:nth-child(odd){background:#f6f8fb!important}
+  .sd-tbl.sd-kv td b{display:inline}
+  /* report: months in two rows */
+  .sd-tbl.sd-months{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .sd-tbl.sd-months thead,.sd-tbl.sd-months tbody,.sd-tbl.sd-months tr{display:contents}
+  .sd-tbl.sd-months th,.sd-tbl.sd-months td{padding:7px 1px!important;font-size:11.5px;letter-spacing:.02em;background:#fff}
+  .sd-tbl.sd-months thead th{background:#00163f;border-left:0}
+  .sd-tbl.sd-months th:nth-child(-n+7){grid-row:1}
+  .sd-tbl.sd-months td:nth-child(-n+7){grid-row:2}
+  .sd-tbl.sd-months th:nth-child(n+8){grid-row:3}
+  .sd-tbl.sd-months td:nth-child(n+8){grid-row:4}
+  .sd-tbl.sd-months :is(th,td):last-child{grid-column:span 2}
+  /* report: each appliance is a small labelled card */
+  .sd-tbl:has(tr.tot),.sd-tbl:has(tr.tot) tbody{display:block}
+  .sd-tbl:has(tr.tot) thead{display:none}
+  .sd-tbl:has(tr.tot) tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 6px;padding:12px 10px;border-top:1px solid var(--border)}
+  .sd-tbl:has(tr.tot) tr:first-child{border-top:0}
+  .sd-tbl:has(tr.tot) tr:nth-child(even){background:#f6f8fb}
+  .sd-tbl:has(tr.tot) td{padding:0;border:0!important;background:none!important;white-space:normal}
+  .sd-tbl:has(tr.tot) td:nth-child(1),.sd-tbl:has(tr.tot) td:nth-child(2){grid-column:1/-1}
+  .sd-tbl:has(tr.tot) td:nth-child(n+3):nth-child(-n+5){grid-column:span 2}
+  .sd-tbl:has(tr.tot) td:nth-child(n+6){grid-column:span 3}
+  .sd-tbl:has(tr.tot) td::before{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  .sd-tbl:has(tr.tot) td:nth-child(3)::before{content:"Power"}
+  .sd-tbl:has(tr.tot) td:nth-child(4)::before{content:"Qty"}
+  .sd-tbl:has(tr.tot) td:nth-child(5)::before{content:"Used"}
+  .sd-tbl:has(tr.tot) td:nth-child(6)::before{content:"Hours/day"}
+  .sd-tbl:has(tr.tot) td:nth-child(7)::before{content:"Wh/day"}
+  .sd-tbl:has(tr.tot) tr.tot{background:#fff7dd;border-top:2px solid #f5b301}
+  .sd-tbl:has(tr.tot) tr.tot td:nth-child(3){grid-column:1/-1}
+  .sd-tbl:has(tr.tot) tr.tot td:nth-child(3)::before{content:"Wh/day"}
+}
+@media screen and (max-width:360px){.sd-out .sd-tbl{font-size:12px}.sd-out .sd-tbl thead th{font-size:10.5px;padding:8px 4px}.sd-out .sd-tbl td{padding-left:5px;padding-right:5px}}
+@media(max-width:900px){#sdStep4 .sd-grid select{font-size:12.5px}}
+@media screen and (max-width:620px){#sdStep4 .sd-grid select{font-size:13.5px}#sdStep1 .sd-row input{padding-left:4px;padding-right:4px;font-size:13px}}
+@media screen and (max-width:340px){
+  #sdStep1 .sd-row input{font-size:11.5px}
+  .sd-rep-brand a{font-size:.72rem}.sd-rep-brand img{width:44px;height:44px}
+  .sd-out .sd-tbl{font-size:11.5px}.sd-out .sd-tbl thead th{font-size:9.5px;letter-spacing:0;padding:8px 2px}.sd-out .sd-tbl td{padding-left:3px;padding-right:3px}
+}
+/* printed report: keep titles with their tables, fit every column */
+@media print{
+  .sd-tbl-h,.sd-res-h{break-after:avoid;break-inside:avoid}
+  .sd-out .sd-tbl{font-size:12.5px}
+  .sd-out .sd-tbl td,.sd-out .sd-tbl thead th{padding:7px 8px}
+  .sd-out .sd-tbl thead th{font-size:11px;letter-spacing:.02em}
+}
+.sd-tbl.sd-kv td:nth-child(even) b{display:inline}
+@media print{
+  .sd-res-h{break-before:auto}
+  .sd-cost{break-inside:avoid}
+  .sd-checks li{font-size:12.5px;padding:7px 12px}
+  .sd-checks{gap:6px}
+}
