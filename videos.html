@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://formsubmit.co; frame-src https://formsubmit.co; media-src 'self'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Energy Videos on YouTube | Erifusion Lab (EF)</title>
-  <meta name="description" content="Free energy video lessons from Erifusion Lab on YouTube: Solar PV Design Masterclass, Solar in 60 Seconds Shorts, Solar Power Made Simple and Electricity Made Simple. No sign-up, no payment." />
+  <title>Free Energy Courses: Solar, Batteries, Converters &amp; More | Erifusion Lab (EF)</title>
+  <meta name="description" content="Free energy video courses from Erifusion Lab: Solar PV Design (available now), Power Converters and Batteries (in production), Renewable Energy, Complete Solar Systems and Solar Water Pumping (coming soon). No sign-up, no payment." />
   <meta name="theme-color" content="#f1f3f6" />
-  <meta property="og:title" content="Free energy videos — Erifusion Lab (EF)" />
-  <meta property="og:description" content="Free energy video lessons from Erifusion Lab on YouTube: Solar PV Design Masterclass, Solar in 60 Seconds Shorts, Solar Power Made Simple and Electricity Made Simple. No sign-up, no payment." />
+  <meta property="og:title" content="Free energy courses — Erifusion Lab (EF)" />
+  <meta property="og:description" content="Free energy video courses from Erifusion Lab: Solar PV Design (available now), Power Converters and Batteries (in production), Renewable Energy, Complete Solar Systems and Solar Water Pumping (coming soon). No sign-up, no payment." />
   <meta property="og:image" content="https://www.erifusionlab.com/assets/img/logo-og.jpg" />
   <link rel="canonical" href="https://www.erifusionlab.com/videos.html" />
   <meta property="og:url" content="https://www.erifusionlab.com/videos.html" />
@@ -28,30 +28,54 @@
   <link rel="stylesheet" href="css/hub.css?v=20261226a" />
   <link rel="stylesheet" href="css/classic.css?v=20261226c" />
   <link rel="stylesheet" href="css/center.css?v=20261226e" />
+  <link rel="stylesheet" href="css/courses.css?v=20261226g" />
 </head>
 <body data-page="videos">
 <main>
   <section class="page-hero" data-circuit="page">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><i>/</i><span>Free videos</span></nav>
-      <h1>Learn energy <span class="grad">free on YouTube</span></h1>
-      <p class="lead">Free energy courses on the Erifusion Lab YouTube channel, with no account and no payment. Take the Solar PV Design Masterclass and watch for new courses on storage, mini-grids, clean cooking, HOMER Pro, PVsyst, MATLAB &amp; Simulink, and AI for smart energy.</p>
-      <div class="hero-btns" style="margin-top:18px"><a class="btn btn-primary" href="https://www.youtube.com/@erifusionlab?sub_confirmation=1" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Subscribe on YouTube</a><a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLBg2xOsCwLcw" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Start the Solar PV Masterclass</a></div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><i>/</i><span>Free courses</span></nav>
+      <h1>Free energy courses, <span class="grad">from first step to full project</span></h1>
+      <p class="lead">Step-by-step video courses on solar, power converters, batteries, renewable energy and water pumping. Free on YouTube, with no account and no payment.</p>
+      <div class="hero-btns" style="margin-top:18px"><a class="btn btn-primary" href="#solar-pv"><i class="fa-solid fa-play"></i> Start with Solar PV</a><a class="btn btn-ghost" href="https://www.youtube.com/@erifusionlab?sub_confirmation=1" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Subscribe on YouTube</a></div>
+      <ul class="cr-stats" data-course-stats></ul>
     </div>
   </section>
 
-  <section class="section" id="masterclass">
+  <section class="section" id="courses">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Course 1 · available now</p><h2>Solar PV Design Masterclass</h2><p>A free step-by-step course, from how sunlight becomes electricity to a complete site assessment. New lessons unlock here automatically as they premiere on YouTube.</p></div>
-      <div class="vl-list" data-yt-lessons></div>
+      <div class="section-head reveal"><h2>Course catalogue</h2><p>See what you can watch today, what is in production, and what comes next.</p></div>
+      <div class="cr-filter" data-course-filter role="group" aria-label="Filter courses by status"></div>
+      <div class="cr-grid" data-course-cards></div>
     </div>
   </section>
 
-  <section class="section alt" id="courses">
+  <section class="section alt" id="lessons">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Learning paths</p><h2>12 courses that cover what we do</h2><p>From energy basics to professional design software and AI. One course is live today and more are on the way.</p></div>
-      <div class="lc-grid" data-courses></div>
-      <p class="lc-cta">Quick tips every day: <a href="https://www.youtube.com/playlist?list=PLJzOfM98F_po" target="_blank" rel="noopener"><b>Solar in 60 Seconds</b> Shorts</a></p>
+      <div class="section-head reveal"><h2>All lessons, course by course</h2><p>Open a course to see every lesson. New lessons unlock here as soon as they are published on YouTube.</p></div>
+      <div class="cp-list" id="masterclass" data-course-panels></div>
+      <ol class="cr-path" aria-label="Suggested order">
+        <li><a href="#solar-pv">Solar PV Design</a></li>
+        <li><a href="#power-converters">Power Converters</a></li>
+        <li><a href="#batteries">Batteries</a></li>
+        <li><a href="#complete-solar">Complete Solar Systems</a></li>
+        <li><a href="#solar-water-pumping">Solar Water Pumping</a></li>
+      </ol>
+      <p class="cr-note">Suggested order: each course uses what you learned in the one before. <a href="#renewable-energy"><b>Renewable Energy</b></a> gives the big picture, so you can take it at any time.</p>
+    </div>
+  </section>
+
+  <section class="section" id="playlists">
+    <div class="container">
+      <div class="section-head reveal"><h2>More free videos to watch now</h2><p>Shorts, basics and technical explainers already on our channel.</p></div>
+      <div class="pl-list" data-yt-playlists></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="planned">
+    <div class="container">
+      <div class="section-head reveal"><h2>Planned for later</h2><p>More topics on our list. Is one of them important to you? <a href="support.html"><b>Tell us</b></a>, and it can move up.</p></div>
+      <ul class="cr-planned" data-planned></ul>
     </div>
   </section>
 
@@ -72,13 +96,13 @@
   </section>
 </main>
 
-  <script src="js/data.js" defer></script>
+  <script src="js/data.js?v=20261226g" defer></script>
   <script src="js/academy-config.js" defer></script>
   <script src="js/hub.js" defer></script>
-  <script src="js/layout.js?v=20261226c" defer></script>
-  <script src="js/videos.js?v=20261223f" defer></script>
+  <script src="js/layout.js?v=20261226g" defer></script>
+  <script src="js/videos.js?v=20261226g" defer></script>
   <script src="js/main.js?v=20261223" defer></script>
-  <script src="js/search.js?v=20261226b" defer></script>
-  <script src="js/chatbot.js?v=20261223k" defer></script>
+  <script src="js/search.js?v=20261226g" defer></script>
+  <script src="js/chatbot.js?v=20261226g" defer></script>
 </body>
 </html>

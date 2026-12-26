@@ -61,7 +61,7 @@ window.EF_CONTACT = {
     { href: "videos.html", label: "Resources", pages: ["solar", "intelligrid", "videos"], dd: [
       ["solar-designer.html", "fa-sun", "Solar Planner", "Size solar &amp; batteries for free"],
       ["intelligrid.html", "fa-brain", "IntelliGrid (beta)", "Forecast, battery &amp; smart energy advice"],
-      ["videos.html", "fa-play", "Free video courses", "Solar PV Design Masterclass on YouTube"]
+      ["videos.html", "fa-play", "Free courses", "Solar, converters, batteries and more"]
     ] },
     { href: "research.html", label: "Research", pages: ["research", "survey"], dd: [
       ["research.html", "fa-flask", "Research", "Evidence for better energy decisions"],
@@ -156,7 +156,7 @@ window.EF_CONTACT = {
     h.innerHTML = `<div class="yt-free">
       <span class="yt-ico"><i class="fa-brands fa-youtube"></i></span>
       <div class="yt-copy"><span class="yt-tag">100% free</span><h3>Watch our energy lessons free on YouTube</h3>
-        <p>Step-by-step video lessons on solar, electricity and energy design. No account, no payment — new lessons every week.</p></div>
+        <p>Step-by-step courses on solar, power converters, batteries and more. No account and no payment.</p></div>
       <div class="yt-actions"><a class="btn yt-btn" href="${esc(ytUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Watch free on YouTube</a>
         ${C.youtube && C.youtubeBasics ? `<a class="yt-sub" href="${esc(C.youtube)}" target="_blank" rel="noopener">Subscribe to the channel</a>` : `<small>Subscribe so you never miss a new lesson</small>`}</div>
     </div>`;

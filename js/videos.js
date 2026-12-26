@@ -1,99 +1,252 @@
 /* ==========================================================
-   ERIFUSION LAB — Free video lessons on YouTube
-   Lessons are scheduled on the channel; each one becomes a link
-   automatically once its publish time (UTC) has passed.
+   ERIFUSION LAB — Free video courses
+   HOW TO UPDATE
+   - Put a course online: give its lessons an id (YouTube video id) and "at"
+     (publish time in UTC), and set the course's pl (playlist id).
+     The page then changes by itself: "Premieres ..." before that time, a
+     watch link after it. The course becomes "Available now" with its first
+     live lesson.
+   - stage: "production" (videos being made) or "soon" (lesson plan ready).
    ========================================================== */
 (function () {
   "use strict";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CH = "https://www.youtube.com/@erifusionlab";
+  const SUB = CH + "?sub_confirmation=1";
   const PL = (id) => "https://www.youtube.com/playlist?list=" + id;
+  const IMG = "assets/courses/";
 
-  /* Playlists on the channel */
+  /* Other playlists already on the channel */
   const PLAYLISTS = [
-    { id: "PLBg2xOsCwLcw", t: "Solar PV Design Masterclass", d: "Free step-by-step course: from load assessment to a complete solar PV design.", n: "7 lessons", icon: "fa-solar-panel", star: true },
-    { id: "PLJzOfM98F_po", t: "Solar in 60 Seconds", d: "Quick Shorts — one solar idea, mistake or tip per minute.", n: "Shorts", icon: "fa-bolt" },
+    { id: "PLJzOfM98F_po", t: "Solar in 60 Seconds", d: "Quick Shorts: one solar idea, mistake or tip per minute.", n: "Shorts", icon: "fa-bolt" },
     { id: "PLTI2sDC9y2rI", t: "Solar Power Made Simple", d: "A plain-language full course on how solar systems work.", n: "Full course", icon: "fa-sun" },
     { id: "PLeRJ8jW7G_Lg", t: "Electricity Made Simple", d: "The electrical basics every energy user and installer needs.", n: "Video series", icon: "fa-plug" },
     { id: "PLfCWPc9fWX4c", t: "Energy", d: "Energy explainers: power, storage, efficiency and the energy transition.", n: "Videos", icon: "fa-leaf" },
     { id: "PLewtiN-AAmQU", t: "Technical Insight", d: "Deeper technical looks at real energy equipment and problems.", n: "Videos", icon: "fa-microscope" }
   ];
 
-  /* Learning paths: the Masterclass is live; the others are coming soon */
+  /* Lessons: t = title, s = short line under it, id + at = on YouTube, img = local thumbnail */
   const COURSES = [
-    { live: true, pl: "PLBg2xOsCwLcw", t: "Solar PV Design Masterclass", d: "From how sunlight becomes electricity to a complete solar PV design.", icon: "fa-solar-panel", level: "Beginner → intermediate",
-      topics: ["Solar energy & sun resource", "Modules & datasheets", "Voltage, current & power", "Series & parallel", "Site assessment"] },
-    { t: "Battery Storage Basics", d: "How batteries store solar energy, and how to choose and size them safely.", icon: "fa-car-battery", level: "Beginner",
-      topics: ["Lithium vs lead-acid", "Ah, Wh and depth of discharge", "Sizing for backup", "Charge controllers", "Battery safety & lifespan"] },
-    { t: "Mini-grids Explained", d: "How shared solar systems power trading centres and villages.", icon: "fa-tower-broadcast", level: "Intermediate",
-      topics: ["Measuring demand", "Generation & storage design", "Distribution & metering", "Tariffs & payments", "Operation & maintenance"] },
-    { t: "Clean Cooking", d: "Cleaner, cheaper and healthier ways to cook at home and in institutions.", icon: "fa-fire-burner", level: "Beginner",
-      topics: ["Improved stoves", "LPG & biogas", "Electric pressure cookers", "Cost comparison", "Health & forests"] },
-    { t: "Productive Use of Energy", d: "Using solar power to earn income: milling, cooling, pumping and processing.", icon: "fa-industry", level: "Beginner",
-      topics: ["Solar milling", "Cold storage", "Solar water pumping", "Welding & workshops", "Simple business cases"] },
-    { t: "Energy Efficiency & Audits", d: "Find where energy and money are lost, and how to save them.", icon: "fa-gauge-high", level: "Beginner",
-      topics: ["Reading your bill & meter", "Efficient appliances", "Simple energy audit", "Load shifting", "Measuring savings"] },
-    { t: "Electricity Basics for Energy Users", d: "The electrical basics every energy user and installer needs.", icon: "fa-plug", level: "Beginner",
-      topics: ["AC vs DC", "Watts, volts & amps", "Cables & breakers", "Earthing & safety", "Using a multimeter"] },
-    { t: "Energy Business & Finance", d: "The money side of energy: costs, payback and business models.", icon: "fa-sack-dollar", level: "Intermediate",
-      topics: ["Costing a system", "Payback & savings", "Pay-as-you-go", "Energy-as-a-service", "Reducing project risk"] },
-    { t: "HOMER Pro", d: "Design and optimise hybrid systems and mini-grids: solar, batteries, generators and the grid.", icon: "fa-tower-broadcast", level: "Intermediate → advanced", topics: [] },
-    { t: "PVsyst", d: "Simulate solar PV systems in detail: energy yield, losses, shading and performance ratio.", icon: "fa-solar-panel", level: "Intermediate → advanced", topics: [] },
-    { t: "MATLAB & Simulink", d: "Model and simulate PV arrays, batteries, inverters and their control systems.", icon: "fa-wave-square", level: "Advanced", topics: [] },
-    { t: "AI for Smart Energy", d: "How data and artificial intelligence make energy systems smarter, cheaper and more reliable.", icon: "fa-microchip", level: "Intermediate → advanced",
-      topics: ["Python for energy data", "Load & solar forecasting", "Predictive maintenance & fault detection", "Smart meters, IoT & monitoring", "Smart grids & energy management"] }
+    {
+      key: "solar-pv", t: "Solar PV Design Masterclass", icon: "fa-solar-panel", cover: "cover-solar", thumbs: "solar", thumbsFrom: 5, level: "Beginner to intermediate",
+      pl: "PLBg2xOsCwLcw", d: "From how sunlight becomes electricity to a complete solar PV design, step by step.",
+      lessons: [
+        { t: "Introduction to Solar Energy", s: "How sunlight becomes electricity", id: "E-U5_kLGR8w", at: "2026-12-22T17:00:00Z" },
+        { t: "Solar Radiation & Solar Resources", s: "How much sun does your site really get?", id: "CEmyz5EWyH0", at: "2026-12-23T17:00:00Z" },
+        { t: "Inside a Solar Module", s: "And how to read its datasheet", id: "Bgl0IflLF7Q", at: "2026-12-24T17:00:00Z" },
+        { t: "Voltage, Current & Power", s: "The I-V curve and the maximum power point", id: "2924pohqrXA", at: "2026-12-25T17:00:00Z" },
+        { t: "Series vs Parallel Connections", s: "How panels are joined, and why it matters", id: "pNCA3swsoVE", at: "2026-12-26T17:00:00Z" },
+        { t: "Solar Site Assessment", s: "Where should your panels go?", id: "v1wTYL0hWZA", at: "2026-12-27T17:00:00Z" },
+        { t: "Solar PV System Sizing", s: "How many solar panels do you need?", id: "csrfLLKxfIY", at: "2026-12-28T17:00:00Z" },
+        { t: "Temperature, Shading & Performance Losses", s: "Why do solar panels lose power on hot days?", id: "VieeGf3rftk", at: "2026-12-30T17:00:00Z" },
+        { t: "Mounting & Installation", s: "Will your solar panels survive a storm?", id: "JzSy0IoeZZk", at: "2026-12-31T17:00:00Z" },
+        { t: "Complete Solar PV Design Project", s: "A full design in 8 steps", id: "G--dZxFhlbk", at: "2027-01-01T17:00:00Z" }
+      ]
+    },
+    {
+      key: "power-converters", t: "Power Converters Masterclass", icon: "fa-wave-square", cover: "cover-converters", thumbs: "pc", level: "Beginner to intermediate", stage: "production", mins: "8–9 min each",
+      d: "Rectifiers, inverters and DC-DC converters: the hidden machines inside every charger, solar system and electric car.",
+      note: "All 10 lessons are recorded and in final review.",
+      lessons: [
+        { t: "Introduction to Power Converters", s: "Same socket: why does it charge a phone but burn a lamp?" },
+        { t: "Power Semiconductor Switches", s: "The chips that control a train" },
+        { t: "Single-Phase Rectifiers", s: "From a wave to a one-way current" },
+        { t: "Three-Phase and Controlled Rectifiers", s: "Big power, full control" },
+        { t: "Rectifier Power Quality and Battery Chargers", s: "Clean current, healthy batteries" },
+        { t: "DC-DC and AC-AC Converters", s: "How to raise a voltage" },
+        { t: "How an Inverter Works", s: "Drawing a curve with a switch" },
+        { t: "Types of Inverter", s: "Choose the right one" },
+        { t: "Selection, Protection and Standards", s: "Why does a 3 kVA inverter fail with only 1,000 W?" },
+        { t: "Complete Project: Backup Power for a Health Centre", s: "From an empty page to a working design" }
+      ]
+    },
+    {
+      key: "batteries", t: "Batteries & Energy Storage Masterclass", icon: "fa-car-battery", cover: "cover-batteries", thumbs: "bat", level: "From zero to expert", stage: "production", mins: "7–10 min each",
+      d: "How to store energy so that the light stays on at night: types, real cost, charging, safety and sizing.",
+      note: "The videos are being made now.",
+      lessons: [
+        { t: "How a Battery Stores Energy", s: "Two neighbours, one mystery" },
+        { t: "Voltage, Amp-Hours and Kilowatt-Hours", s: "Read a battery label like a contract" },
+        { t: "Types of Battery", s: "The great battery race" },
+        { t: "Depth of Discharge, Cycle Life and Real Cost", s: "Two batteries, two prices, one honest calculation" },
+        { t: "Charging Correctly", s: "Charging a battery is like cooking a good meal" },
+        { t: "The Battery Management System (BMS)", s: "Many players, one coach" },
+        { t: "Series and Parallel Battery Banks", s: "The same four blocks, three constructions" },
+        { t: "Sizing a Battery for a Home, Shop or Clinic", s: "One sheet of paper: calculate with us" },
+        { t: "Safety, Fire, Maintenance and Recycling", s: "A safety visit, room by room" },
+        { t: "Complete Project: Night Power for a Health Centre", s: "One design, tested hour by hour until sunrise" }
+      ]
+    },
+    {
+      key: "renewable-energy", t: "Renewable Energy Masterclass", icon: "fa-wind", cover: "cover-renewable", level: "Beginner", stage: "soon", mins: "8–10 min each",
+      d: "Every important renewable source, and how they work together to power one town for 24 hours without fossil fuel.",
+      lessons: [
+        { t: "What Is Renewable Energy?", s: "The impossible evening: no sun, no wind, and all the lamps are on" },
+        { t: "Power, Energy and Capacity Factor", s: "The two runners with the same shirt" },
+        { t: "Solar Energy", s: "The star with one weakness" },
+        { t: "Wind Energy", s: "The giant and the magic number eight" },
+        { t: "Hydropower", s: "The old queen of electricity" },
+        { t: "Bioenergy", s: "From rubbish to light" },
+        { t: "Geothermal Energy", s: "The dragon under the ground" },
+        { t: "Ocean Energy", s: "The train that is never late" },
+        { t: "Heat and Cooling", s: "The forgotten giant" },
+        { t: "Energy Storage", s: "The time machine" },
+        { t: "Green Hydrogen and Clean Transport", s: "The race of three vehicles" },
+        { t: "The Grid: Everything at the Same Time", s: "Ten seconds before the dark" },
+        { t: "The True Cost", s: "The secret inside the price" },
+        { t: "People, Nature and Honest Limits", s: "The court: renewable energy is accused" },
+        { t: "Complete Project: 24 Hours for a Town", s: "You lead the control room" }
+      ]
+    },
+    {
+      key: "complete-solar", t: "Complete Solar Systems Masterclass", icon: "fa-house-signal", cover: "cover-systems", level: "Intermediate", stage: "soon", mins: "8–10 min each",
+      d: "Panels, converters and batteries joined into one safe, working system: from an empty roof to first light.",
+      lessons: [
+        { t: "The Whole System in One Picture", s: "Follow one packet of sunlight from the Sun to a lamp" },
+        { t: "Types of Solar System and How to Choose", s: "Three neighbours, one power cut" },
+        { t: "The Energy Audit: What Do You Really Need?", s: "Walk through the house with a notebook" },
+        { t: "The Site Visit", s: "Ten minutes on site can save ten years of regret" },
+        { t: "Choosing Panels and Charge Controller", s: "Matchmaking: will these two get along?" },
+        { t: "Choosing the Battery and Inverter", s: "The job interview: two candidates must prove themselves" },
+        { t: "Drawing the System", s: "Nothing is connected before it is on paper" },
+        { t: "Cables and Voltage Drop", s: "The water pipe race: thick against thin" },
+        { t: "Protection: Fuses, Breakers, Surge and Earthing", s: "The bodyguards: each one stops a different attacker" },
+        { t: "Mounting the Panels", s: "Will the roof win the storm?" },
+        { t: "Installation Day", s: "Mission control: a countdown with a checklist" },
+        { t: "Testing and Switching On", s: "The doctor's examination before the first breath" },
+        { t: "Monitoring, Maintenance and Fault-Finding", s: "The emergency call: solve the case by phone" },
+        { t: "Cost, Quality, Contracts and Recycling", s: "Honest numbers and clever tricks" },
+        { t: "Complete Project: From Empty Roof to First Light", s: "You lead the project" }
+      ]
+    },
+    {
+      key: "solar-water-pumping", t: "Solar Water Pumping Masterclass", icon: "fa-faucet-drip", cover: "cover-water", level: "Intermediate", stage: "soon", mins: "8–10 min each",
+      d: "From a dry pipe to clean water and a green field: wells, pumps, panels, tanks, safe water and irrigation.",
+      lessons: [
+        { t: "How the Sun Lifts Water", s: "The impossible straw: a pump that runs all day and gives nothing" },
+        { t: "How Much Water Do You Need?", s: "One day measured in jerrycans" },
+        { t: "The Water Source", s: "What is hidden under our feet?" },
+        { t: "Head and Pipes", s: "The mountain that nobody sees" },
+        { t: "Types of Pumps", s: "Five pumps, one job" },
+        { t: "The Pump Curve", s: "The lie on the label" },
+        { t: "Motors and Pump Controllers", s: "Slow, faster, full power" },
+        { t: "Sizing the Solar Panels", s: "The bill for eight tonnes" },
+        { t: "Tank, Battery and Taps", s: "The duel: water against electricity" },
+        { t: "Electrical Design and Protection", s: "Six ways to kill a pump" },
+        { t: "Installation Day", s: "One chance: into the dark" },
+        { t: "Clean and Safe Water", s: "Clear is not clean" },
+        { t: "Water for Crops", s: "A race between three gardens" },
+        { t: "Keeping It Alive", s: "The emergency call: the tap is dry again" },
+        { t: "Complete Project: Water for a Farm", s: "You lead the project" }
+      ]
+    }
   ];
 
-  /* Solar PV Design Masterclass — publish times in UTC */
-  const LESSONS = [
-    { n: 1, id: "E-U5_kLGR8w", t: "Lesson 1 — Introduction to Solar Energy: How Sunlight Becomes Electricity", at: "2026-12-22T17:00:00Z" },
-    { n: 2, id: "CEmyz5EWyH0", t: "Lesson 2 — Solar Radiation & Solar Resources: How Much Sun Does Your Site Really Get?", at: "2026-12-23T17:00:00Z" },
-    { n: 3, id: "Bgl0IflLF7Q", t: "Lesson 3 — Inside a Solar Module + How to Read Its Datasheet", at: "2026-12-24T17:00:00Z" },
-    { n: 4, id: "2924pohqrXA", t: "Lesson 4 — Voltage, Current & Power for Solar PV (I-V Curve, MPP)", at: "2026-12-25T17:00:00Z" },
-    { n: 5, id: "pNCA3swsoVE", t: "Lesson 5 — Series vs Parallel Connections Explained", at: "2026-12-26T17:00:00Z" },
-    { n: 6, id: "v1wTYL0hWZA", t: "Lesson 6 — Solar Site Assessment: Where Should Your Panels Go?", at: "2026-12-27T17:00:00Z" },
-    { n: 7, id: "csrfLLKxfIY", t: "Lesson 7 — Solar PV System Sizing: How Many Solar Panels Do You Need?", at: "2026-12-28T17:00:00Z" }
+  /* Topics planned after these courses */
+  const PLANNED = [
+    { t: "Mini-grids Explained", d: "Shared solar systems for trading centres and villages.", icon: "fa-tower-broadcast" },
+    { t: "Clean Cooking", d: "Cleaner, cheaper and healthier ways to cook.", icon: "fa-fire-burner" },
+    { t: "Productive Use of Energy", d: "Solar power that earns income: milling, cooling, processing.", icon: "fa-industry" },
+    { t: "Energy Efficiency & Audits", d: "Find where energy and money are lost.", icon: "fa-gauge-high" },
+    { t: "Electricity Basics for Energy Users", d: "Volts, amps, cables, breakers and safety.", icon: "fa-plug" },
+    { t: "Energy Business & Finance", d: "Costs, payback and business models.", icon: "fa-sack-dollar" },
+    { t: "HOMER Pro", d: "Design hybrid systems and mini-grids.", icon: "fa-diagram-project" },
+    { t: "PVsyst", d: "Energy yield, losses and shading in detail.", icon: "fa-chart-line" },
+    { t: "MATLAB & Simulink", d: "Model PV arrays, batteries and inverters.", icon: "fa-square-root-variable" },
+    { t: "AI for Smart Energy", d: "Forecasting, fault detection and smart meters.", icon: "fa-microchip" }
   ];
-  window.EF_VIDEOS = { CH, PLAYLISTS, LESSONS, COURSES };
 
   const now = Date.now();
-  const live = (l) => now >= Date.parse(l.at);
-  const when = (l) => new Date(l.at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const live = (l) => !!l.id && !!l.at && now >= Date.parse(l.at);
+  const when = (l) => new Date(l.at).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const STATUS = {
+    live: { tag: "Available now", icon: "fa-circle-play" },
+    production: { tag: "In production", icon: "fa-clapperboard" },
+    soon: { tag: "Coming soon", icon: "fa-clock" }
+  };
+  COURSES.forEach((c) => {
+    c.live = c.lessons.filter(live).length;
+    c.status = c.live ? "live" : c.stage || "soon";
+    c.next = c.lessons.find((l) => l.at && !live(l));
+  });
+  window.EF_VIDEOS = { CH, PLAYLISTS, COURSES, PLANNED };
 
-  /* Lesson list: [data-yt-lessons] */
-  document.querySelectorAll("[data-yt-lessons]").forEach((host) => {
-    host.innerHTML = LESSONS.map((l) => live(l) && !l.id
-      ? `<a class="vl vl-live" href="${PL(PLAYLISTS[0].id)}" target="_blank" rel="noopener">
-          <span class="vl-thumb vl-num">${l.n}</span>
-          <span class="vl-txt"><b>${esc(l.t)}</b><small><i class="fa-brands fa-youtube"></i> Watch free on YouTube</small></span></a>`
-      : live(l)
-      ? `<a class="vl vl-live" href="https://www.youtube.com/watch?v=${esc(l.id)}&list=${PLAYLISTS[0].id}" target="_blank" rel="noopener">
-          <span class="vl-thumb"><img src="https://i.ytimg.com/vi/${esc(l.id)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" /><i class="fa-solid fa-play"></i></span>
-          <span class="vl-txt"><b>${esc(l.t)}</b><small><i class="fa-brands fa-youtube"></i> Watch free on YouTube</small></span></a>`
-      : `<div class="vl vl-soon">
-          <span class="vl-thumb vl-num">${l.n}</span>
-          <span class="vl-txt"><b>${esc(l.t)}</b><small><i class="fa-regular fa-clock"></i> Premieres ${esc(when(l))}</small></span></div>`).join("");
+  const badge = (c) => `<span class="cr-badge is-${c.status}"><i class="fa-solid ${STATUS[c.status].icon}" aria-hidden="true"></i> ${STATUS[c.status].tag}</span>`;
+  const progress = (c) => c.status === "live"
+    ? (c.live === c.lessons.length ? "All lessons online" : `${c.live} of ${c.lessons.length} lessons online`)
+    : c.status === "production" ? (c.note || "The videos are being made now.") : "The lesson plan is ready. Videos are coming soon.";
+
+  /* Course cards: [data-course-cards] (links open the lesson list on videos.html) */
+  document.querySelectorAll("[data-course-cards]").forEach((host) => {
+    const base = document.body.dataset.page === "videos" ? "" : "videos.html";
+    host.innerHTML = COURSES.map((c) => `<a class="cr-card" data-status="${c.status}" href="${base}#${c.key}">
+        <span class="cr-cover"><img src="${IMG}${c.cover}.webp" alt="" loading="lazy" width="720" height="360" />${badge(c)}</span>
+        <span class="cr-body">
+          <b class="cr-title">${esc(c.t)}</b>
+          <span class="cr-desc">${esc(c.d)}</span>
+          <span class="cr-meta"><span><i class="fa-solid fa-list-ol" aria-hidden="true"></i> ${c.lessons.length} lessons</span>${c.mins ? `<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${c.mins}</span>` : ""}<span><i class="fa-solid fa-signal" aria-hidden="true"></i> ${esc(c.level)}</span></span>
+          ${c.status === "live" ? `<span class="cr-bar" aria-hidden="true"><i style="width:${Math.round(100 * c.live / c.lessons.length)}%"></i></span>` : ""}
+          <span class="cr-state">${esc(progress(c))}</span>
+          <span class="cr-go">${c.status === "live" ? "Start learning" : "See the lessons"} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </span></a>`).join("");
   });
 
-  /* Playlist cards: [data-yt-playlists] (optional value = how many) */
+  /* Filter buttons: [data-course-filter] */
+  document.querySelectorAll("[data-course-filter]").forEach((host) => {
+    const F = [["all", "All courses"], ["live", "Available now"], ["production", "In production"], ["soon", "Coming soon"]]
+      .map(([k, t]) => [k, t, k === "all" ? COURSES.length : COURSES.filter((c) => c.status === k).length]).filter((f) => f[2]);
+    host.innerHTML = F.map(([k, t, n], i) => `<button type="button" class="cr-f" data-f="${k}" aria-pressed="${!i}">${t} <span>${n}</span></button>`).join("");
+    host.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-f]"); if (!b) return;
+      host.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      document.querySelectorAll(".cr-card").forEach((x) => { x.hidden = b.dataset.f !== "all" && x.dataset.status !== b.dataset.f; });
+    });
+  });
+
+  /* Lesson rows */
+  const thumb = (c, l, i) => l.img || (c.thumbs && i + 1 >= (c.thumbsFrom || 1) ? `${IMG}${c.thumbs}-${String(i + 1).padStart(2, "0")}.webp` : "");
+  const row = (c, l, i) => {
+    const on = live(l), src = on ? `https://i.ytimg.com/vi/${esc(l.id)}/mqdefault.jpg` : thumb(c, l, i);
+    const pic = src ? `<span class="ls-pic"><img src="${src}" alt="" loading="lazy" width="320" height="180" />${on ? '<i class="fa-solid fa-play" aria-hidden="true"></i>' : ""}</span>` : `<span class="ls-pic ls-no" aria-hidden="true">${i + 1}</span>`;
+    const st = on ? '<i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch free on YouTube'
+      : l.at ? `<i class="fa-regular fa-calendar" aria-hidden="true"></i> Premieres ${esc(when(l))}`
+      : `<i class="fa-regular fa-clock" aria-hidden="true"></i> ${c.status === "soon" ? "Coming soon" : "Premiere date soon"}`;
+    const txt = `${pic}<span class="ls-txt"><small>Lesson ${i + 1}</small><b>${esc(l.t)}</b><span>${esc(l.s)}</span><em>${st}</em></span>`;
+    return `<li>${on ? `<a class="ls is-on" href="https://www.youtube.com/watch?v=${esc(l.id)}${c.pl ? "&list=" + c.pl : ""}" target="_blank" rel="noopener">${txt}</a>` : `<div class="ls">${txt}</div>`}</li>`;
+  };
+
+  /* Course panels with the full lesson list: [data-course-panels] */
+  document.querySelectorAll("[data-course-panels]").forEach((host) => {
+    host.innerHTML = COURSES.map((c) => `<details class="cp" id="${c.key}"${c.status === "live" ? " open" : ""}>
+        <summary><span class="cp-ico"><i class="fa-solid ${c.icon}" aria-hidden="true"></i></span>
+          <span class="cp-head"><span class="cp-t" role="heading" aria-level="3">${esc(c.t)}</span><span class="cp-s">${c.status === "live" ? "" : c.lessons.length + " lessons · "}${esc(progress(c))}</span></span>
+          ${badge(c)}<i class="fa-solid fa-chevron-down cp-arrow" aria-hidden="true"></i></summary>
+        <div class="cp-body"><p>${esc(c.d)}</p>
+          <ol class="ls-list">${c.lessons.map((l, i) => row(c, l, i)).join("")}</ol>
+          <p class="cp-cta">${c.pl && c.live ? `<a class="btn btn-primary" href="${PL(c.pl)}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Open the full playlist</a>` : `<a class="btn btn-primary" href="${SUB}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Subscribe to see it first</a>`}</p></div>
+      </details>`).join("");
+    const go = () => {
+      const id = decodeURIComponent(location.hash.slice(1)), el = id && host.querySelector("#" + CSS.escape(id));
+      if (el) { el.open = true; requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); }
+    };
+    addEventListener("hashchange", go);
+    document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === location.hash) go(); });
+    go(); addEventListener("load", go);
+  });
+
+  /* Totals: [data-course-stats] */
+  document.querySelectorAll("[data-course-stats]").forEach((host) => {
+    host.innerHTML = [[COURSES.length, "free courses"], [COURSES.reduce((a, c) => a + c.lessons.length, 0), "lessons in the programme"], [COURSES.reduce((a, c) => a + c.live, 0), "lessons online today"]]
+      .map(([n, t]) => `<li><b>${n}</b> ${t}</li>`).join("");
+  });
+
+  /* Planned topics: [data-planned] */
+  document.querySelectorAll("[data-planned]").forEach((host) => {
+    host.innerHTML = PLANNED.map((p) => `<li><i class="fa-solid ${p.icon}" aria-hidden="true"></i><span><b>${esc(p.t)}</b><small>${esc(p.d)}</small></span></li>`).join("");
+  });
+
+  /* Playlist cards: [data-yt-playlists] */
   document.querySelectorAll("[data-yt-playlists]").forEach((host) => {
-    const n = +host.dataset.ytPlaylists || PLAYLISTS.length;
-    host.innerHTML = PLAYLISTS.slice(0, n).map((p) => `<a class="vp${p.star ? " vp-star" : ""}" href="${PL(p.id)}" target="_blank" rel="noopener">
-        <span class="vp-ico"><i class="fa-solid ${p.icon}"></i></span>
-        <span class="vp-tag">${esc(p.n)}${p.star ? " · New" : ""}</span>
-        <b>${esc(p.t)}</b><small>${esc(p.d)}</small>
-        <span class="vp-go"><i class="fa-brands fa-youtube"></i> Watch free <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>`).join("");
-  });
-  /* Course cards: [data-courses] */
-  document.querySelectorAll("[data-courses]").forEach((host) => {
-    host.innerHTML = COURSES.map((c, i) => {
-      const inner = `<span class="lc-top"><span class="lc-ico"><i class="fa-solid ${c.icon}"></i></span><span class="lc-tag${c.live ? " on" : ""}">${c.live ? "Available now · free" : "Coming soon"}</span></span>
-        <span class="lc-no">Course ${i + 1} · ${esc(c.level)}</span>
-        <b>${esc(c.t)}</b><small>${esc(c.d)}</small>
-        ${c.live ? `<span class="lc-go"><i class="fa-brands fa-youtube"></i> Watch free on YouTube</span>` : `<span class="lc-go soon"><i class="fa-regular fa-clock"></i> Subscribe to be notified</span>`}`;
-      return c.live
-        ? `<a class="lc lc-live" href="${PL(c.pl)}" target="_blank" rel="noopener">${inner}</a>`
-        : `<a class="lc lc-soon" href="${CH}?sub_confirmation=1" target="_blank" rel="noopener">${inner}</a>`;
-    }).join("");
+    host.innerHTML = PLAYLISTS.map((p) => `<a class="pl" href="${PL(p.id)}" target="_blank" rel="noopener"><i class="fa-solid ${p.icon}" aria-hidden="true"></i><span><b>${esc(p.t)}</b><small>${esc(p.d)}</small></span></a>`).join("");
   });
 })();
