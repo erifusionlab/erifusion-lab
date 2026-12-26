@@ -27,22 +27,94 @@
   <link rel="stylesheet" href="css/compact.css" />
   <link rel="stylesheet" href="css/sectors.css" />
   <link rel="stylesheet" href="css/hub.css?v=20261226a" />
-  <link rel="stylesheet" href="css/classic.css?v=20261226b" />
+  <link rel="stylesheet" href="css/classic.css?v=20261226c" />
   <link rel="stylesheet" href="css/center.css?v=20261226e" />
+  <link rel="stylesheet" href="css/hero.css?v=20261226a" />
 </head>
 <body data-page="home">
+<div class="ef-intro" id="efIntro" aria-hidden="true">
+  <div class="ef-intro-in">
+    <div class="ef-intro-stage">
+      <svg class="ef-intro-ring" viewBox="0 0 230 230">
+        <circle class="r-navy" cx="115" cy="115" r="96"/>
+        <circle class="r-gold" cx="115" cy="115" r="96"/>
+        <path class="trace" d="M19 115 H-30 L-48 97"/><path class="trace t2" d="M211 115 H260 L278 133"/>
+        <path class="trace t3" d="M115 19 V-14 L133 -32"/><path class="trace t4" d="M115 211 V244 L97 262"/>
+        <circle class="node n1" cx="-48" cy="97" r="5"/><circle class="node n2" cx="278" cy="133" r="5"/>
+        <circle class="node n3" cx="133" cy="-32" r="5"/><circle class="node n4" cx="97" cy="262" r="5"/>
+      </svg>
+      <img class="ef-intro-logo" src="assets/img/logo-mark.png" alt="" width="128" height="120" />
+    </div>
+    <p class="ef-intro-name"><span style="animation-delay:1.05s">E</span><span style="animation-delay:1.11s">R</span><span style="animation-delay:1.17s">I</span><span class="g" style="animation-delay:1.23s">F</span><span class="g" style="animation-delay:1.29s">U</span><span class="g" style="animation-delay:1.35s">S</span><span class="g" style="animation-delay:1.41s">I</span><span class="g" style="animation-delay:1.47s">O</span><span class="g" style="animation-delay:1.53s">N</span><span class="lab" style="animation-delay:1.65s">LAB</span></p>
+    <p class="ef-intro-motto">Discover<i>&middot;</i>Innovate<i>&middot;</i>Transform</p>
+  </div>
+  <div class="ef-intro-bar"><i></i></div>
+  <p class="ef-intro-skip">Click or press any key to skip</p>
+</div>
+<script src="js/intro.js?v=20261226a"></script>
 <main class="cl">
-<section class="mk-hero" data-circuit="market">
-    <div class="container mk-hero-grid">
-      <div class="mk-intro">
-        <p class="mk-kicker"><span class="dot"></span> Integrated energy hub &middot; West Nile, Uganda</p>
-        <h1>Energy solutions that connect <span class="grad">people, projects and markets.</span></h1>
-        <p class="mk-lead">Welcome to Erifusion Lab, an integrated energy hub. We plan, design and develop renewable energy projects, expand energy access and clean cooking, and advise on energy economics, markets and efficiency, connecting every part so it works together.</p>
-        <div class="hero-btns">
-          <a href="services.html#expertise" class="btn btn-primary"><i class="fa-solid fa-layer-group"></i> Explore our services</a>
-          <a href="support.html?sector=energy&amp;type=project" class="btn btn-dark"><i class="fa-solid fa-diagram-project"></i> Start a project</a>
-          <a href="investors.html" class="btn btn-ghost"><i class="fa-solid fa-handshake"></i> Invest &amp; partner</a>
-        </div>
+<section class="hx hx-static" id="hx" aria-roledescription="carousel" aria-label="Erifusion Lab highlights">
+  <div class="hx-slides">
+    <article class="hx-slide" data-scene="hub" data-cap="<b>Illustration</b> &middot; Renewable energy, projects, energy access and markets, connected in one hub." role="group" aria-roledescription="slide" aria-label="1 of 5">
+      <div class="hx-art"></div><div class="hx-shade"></div>
+      <div class="hx-copy">
+        <p class="hx-eye">Integrated energy hub &middot; West Nile, Uganda</p>
+        <h1>Energy solutions that connect <em>people, projects and markets.</em></h1>
+        <p class="hx-lead">Welcome to Erifusion Lab, an integrated energy hub. We plan, design and develop renewable energy projects, expand energy access and clean cooking, and advise on energy economics, markets and efficiency, connecting every part so it works together.</p>
+        <div class="hx-btns"><a class="hx-btn pri" href="services.html#expertise">Explore our services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="hx-btn sec" href="support.html?sector=energy&amp;type=project">Start a project</a></div>
+      </div>
+    </article>
+    <article class="hx-slide" data-scene="solar" data-cap="<b>Illustration</b> &middot; Solar and battery power for homes, shops and workshops." role="group" aria-roledescription="slide" aria-label="2 of 5">
+      <div class="hx-art"></div><div class="hx-shade"></div>
+      <div class="hx-copy">
+        <p class="hx-eye">Free tool &middot; Solar Planner</p>
+        <h2>Plan your solar <em>in 3 minutes.</em></h2>
+        <p class="hx-lead">Enter your location and appliances and get a preliminary solar panel and battery size, using NASA sunshine data. Solar and battery power for milling, cooling, welding and processing means less generator fuel.</p>
+        <div class="hx-btns"><a class="hx-btn pri" href="solar-designer.html">Plan my solar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="hx-btn sec" href="services.html#solutions">Solutions for business</a></div>
+      </div>
+    </article>
+    <article class="hx-slide" data-scene="grid" data-cap="<b>Illustration</b> &middot; Mini-grids can bring reliable power to villages after dark." role="group" aria-roledescription="slide" aria-label="3 of 5">
+      <div class="hx-art"></div><div class="hx-shade"></div>
+      <div class="hx-copy">
+        <p class="hx-eye">Invest &amp; partner</p>
+        <h2>More power. <em>More people powered.</em></h2>
+        <p class="hx-lead">Demand is rising fast and supply is unreliable. Join us in assessing the first sites and building the first pilot: mini-grids, solar and storage, and productive use of energy.</p>
+        <div class="hx-btns"><a class="hx-btn pri" href="investors.html">Invest &amp; partner <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="hx-btn sec" href="investors.html#pilots">Innovation projects</a></div>
+      </div>
+    </article>
+    <article class="hx-slide" data-scene="cook" data-cap="<b>Illustration</b> &middot; Efficient stoves and electric cooking for homes, schools and food businesses." role="group" aria-roledescription="slide" aria-label="4 of 5">
+      <div class="hx-art"></div><div class="hx-shade"></div>
+      <div class="hx-copy">
+        <p class="hx-eye">Clean cooking</p>
+        <h2>Cook with less smoke <em>and less wood.</em></h2>
+        <p class="hx-lead">Efficient stoves, cleaner fuels and electric cooking for homes, schools and food businesses. Healthier kitchens, fewer trees cut.</p>
+        <div class="hx-btns"><a class="hx-btn pri" href="services.html#solutions">Explore clean cooking <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="hx-btn sec" href="survey.html">Take the energy survey</a></div>
+      </div>
+    </article>
+    <article class="hx-slide" data-scene="data" data-cap="<b>Illustration</b> &middot; Forecasts and advice calculated from your own system data." role="group" aria-roledescription="slide" aria-label="5 of 5">
+      <div class="hx-art"></div><div class="hx-shade"></div>
+      <div class="hx-copy">
+        <p class="hx-eye">IntelliGrid &middot; free beta</p>
+        <h2>Smarter energy decisions, <em>every day.</em></h2>
+        <p class="hx-lead">IntelliGrid forecasts your solar, battery and demand for the next 7 days and suggests when to run heavy loads. It runs free in your browser, and your data stays on your device.</p>
+        <div class="hx-btns"><a class="hx-btn pri" href="intelligrid.html">Try IntelliGrid <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="hx-btn sec" href="videos.html">Free video lessons</a></div>
+      </div>
+    </article>
+  </div>
+  <div class="hx-bar">
+    <p class="hx-count"><b>01</b><span> / 05</span></p>
+    <p class="hx-cap"><b>Illustration</b> &middot; Renewable energy, projects, energy access and markets, connected in one hub.</p>
+    <div class="hx-segs"></div>
+    <div class="hx-ctl">
+      <button type="button" data-hx="prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+      <button type="button" data-hx="pause" aria-label="Pause slideshow"><i class="fa-solid fa-pause"></i></button>
+      <button type="button" data-hx="next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+<section class="mk-hero mk-find" data-circuit="market">
+    <div class="container mk-find-in">
+      <h2 class="mk-find-t">What are you looking for?</h2>
         <form class="mk-search" id="mkSearch" role="search" autocomplete="off">
           <i class="fa-solid fa-magnifying-glass"></i>
           <input type="search" id="mkQuery" placeholder="Search solutions, the solar planner, lessons&hellip;" aria-label="Search the website" aria-controls="mkResults" aria-expanded="false" />
@@ -57,18 +129,7 @@
           <button type="button" data-q="Invest">Invest</button>
           <button type="button" data-q="Economics">Energy economics</button>
         </div>
-      </div>
-
-      <div class="promo" id="promo" aria-roledescription="carousel" aria-label="Featured">
-        <div class="promo-track" id="promoTrack"></div>
-        <div class="promo-ctrl">
-          <button type="button" class="promo-arrow" id="promoPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="promo-dots" id="promoDots" role="tablist"></div>
-          <button type="button" class="promo-arrow" id="promoNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
-        </div>
-      </div>
     </div>
-
     <div class="container">
       <ul class="mk-trust">
         <li><i class="fa-solid fa-solar-panel"></i><div><b>Renewables</b><span>Solar, wind, hydro, bioenergy</span></div></li>
@@ -94,11 +155,12 @@
 <section class="cl-cta"><div class="container"><h2>Let&rsquo;s power what comes next</h2><p>A project to develop, a feasibility or market study, power for a community, a cleaner way to cook, or an opportunity to invest in: we would love to hear from you.</p><p class="cl-btns"><a class="cl-btn" href="support.html">Talk to us</a></p></div></section>
 </main>
   <script src="js/data.js?v=20261225b" defer></script>
-  <script src="js/layout.js?v=20261226b" defer></script>
+  <script src="js/layout.js?v=20261226c" defer></script>
   <script src="js/videos.js" defer></script>
   <script src="js/search.js?v=20261226b" defer></script>
   <script src="js/main.js?v=20261223" defer></script>
-  <script src="js/home.js?v=20261223" defer></script>
+  <script src="js/hero.js?v=20261226a" defer></script>
+  <script src="js/home.js?v=20261226a" defer></script>
   <script src="js/chatbot.js?v=20261223k" defer></script>
 </body>
 </html>

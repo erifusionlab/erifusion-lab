@@ -55,6 +55,7 @@
   /* ---------- Promo carousel ---------- */
   const PROMOS = window.EF_PROMOS || [];
   const track = $("#promoTrack"), dots = $("#promoDots");
+  if (track && dots) {
   track.innerHTML = PROMOS.map((p, i) => `
     <article class="promo-slide tone-${p.tone}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${PROMOS.length}">
       <div class="promo-copy">
@@ -86,6 +87,7 @@
   promo.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
   promo.addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play(); } sx = null; });
   go(0); play();
+  }
 
   /* ---------- Areas of expertise ---------- */
   const xb = $("#expertise");

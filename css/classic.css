@@ -315,3 +315,20 @@ h1,h2,h3,.brand-text{font-family:var(--font-head)!important;letter-spacing:-.02e
 .cl-table tbody tr:last-child td{border-bottom:0}
 .cl-table tbody tr:nth-child(even) td{background:#f6f8fb}
 .cl-grid article ul{margin:8px 0 0;padding-left:18px;text-align:left}
+/* Slim top bar above the main header (wide screens only) */
+.topbar{display:none}
+@media (min-width:1025px){
+  .topbar{display:block;position:fixed;inset:0 0 auto 0;z-index:61;height:34px;background:#00163f;color:#c9d2e6;font-size:.8rem;transition:transform .3s}
+  .topbar .tb-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 max(16px,calc((100% - 1200px)/2))}
+  .topbar .tb-loc{margin:0;color:#ffd25a;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+  .topbar .tb-links{display:flex;gap:20px;white-space:nowrap}
+  .topbar .tb-links a{color:#dbe3f2;font-weight:500;transition:color .2s}
+  .topbar .tb-links a:hover{color:#ffd25a}
+  .topbar .tb-links i{color:#f5b301;margin-right:4px}
+  body.has-tb{padding-top:34px}
+  body.has-tb .nav{top:34px;transition:top .3s,padding .3s,box-shadow .3s}
+  body.has-tb.tb-hide .topbar{transform:translateY(-100%)}
+  body.has-tb.tb-hide .nav{top:0}
+  html{scroll-padding-top:118px}
+}
+@media (min-width:1025px) and (max-width:1220px){.topbar .tb-links a[href^="mailto"]{display:none}}

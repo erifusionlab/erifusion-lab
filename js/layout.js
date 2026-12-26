@@ -108,6 +108,20 @@ window.EF_CONTACT = {
       <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>`;
   document.body.prepend(header);
+  /* Slim top bar above the header (wide screens): location + quick links */
+  const topbar = document.createElement("div");
+  topbar.className = "topbar"; topbar.id = "topbar";
+  topbar.innerHTML = `<div class="tb-in">
+      <p class="tb-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Integrated energy hub &middot; West Nile, Uganda</p>
+      <nav class="tb-links" aria-label="Quick links">
+        <a href="solar-designer.html"><i class="fa-solid fa-sun" aria-hidden="true"></i> Solar Planner</a>
+        <a href="intelligrid.html"><i class="fa-solid fa-brain" aria-hidden="true"></i> IntelliGrid</a>
+        <a href="videos.html"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Free lessons</a>
+        <a href="mailto:${esc(C.email)}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ${esc(C.email)}</a>
+      </nav>
+    </div>`;
+  document.body.prepend(topbar);
+  document.body.classList.add("has-tb");
   const progress = document.createElement("div");
   progress.className = "scroll-progress"; progress.id = "scrollProgress";
   document.body.prepend(progress);
@@ -378,6 +392,7 @@ window.EF_CONTACT = {
   function onScroll() {
     const y = window.scrollY;
     header.classList.toggle("scrolled", y > 20);
+    document.body.classList.toggle("tb-hide", y > 60);
     toTop.classList.toggle("show", y > 700);
     const h = document.documentElement.scrollHeight - innerHeight;
     progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
