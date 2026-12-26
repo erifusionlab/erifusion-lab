@@ -1,5 +1,5 @@
 /* ERIFUSION LAB — home hero slideshow.
-   Illustrated scenes (drawn in SVG, no photos), counter, captions,
+   Illustrated scenes (drawn in SVG, no photos), counter,
    progress segments, pause/play, arrows, keyboard and swipe. */
 (function () {
   "use strict";
@@ -29,7 +29,7 @@
     slides.forEach(function (s) { var v = s.querySelector("video.hx-media"); if (v && v.dataset.posterSm) v.poster = v.dataset.posterSm; });
   }
   var n = slides.length, cur = 0, timer = null, paused = reduce;
-  var count = hx.querySelector(".hx-count b"), total = hx.querySelector(".hx-count span"), cap = hx.querySelector(".hx-cap");
+  var count = hx.querySelector(".hx-count b"), total = hx.querySelector(".hx-count span");
   var segs = hx.querySelector(".hx-segs"), pauseBtn = hx.querySelector("[data-hx=pause]");
   var pad = function (k) { return (k < 10 ? "0" : "") + k; };
   total.textContent = " / " + pad(n);
@@ -54,7 +54,6 @@
     void segBtns[cur].offsetWidth; // restart the progress animation
     segBtns[cur].classList.add("on");
     count.textContent = pad(cur + 1);
-    cap.innerHTML = slides[cur].dataset.cap || "";
     schedule();
     if (user) live.textContent = "Slide " + (cur + 1) + " of " + n;
   }
