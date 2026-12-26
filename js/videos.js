@@ -19,7 +19,7 @@
   /* Other playlists already on the channel */
   const PLAYLISTS = [
     { id: "PLJzOfM98F_po", t: "Solar in 60 Seconds", d: "Quick Shorts: one solar idea, mistake or tip per minute.", n: "Shorts", icon: "fa-bolt" },
-    { id: "PLVTXtk5J2VFc", t: "Power Converters in 60 Seconds", d: "Quick Shorts on chargers, rectifiers and inverters.", n: "Shorts", icon: "fa-wave-square", from: "2026-12-26T20:00:00Z" },
+    { id: "PLVTXtk5J2VFc", t: "Power Converters in 60 Seconds", d: "Quick Shorts on chargers, rectifiers and inverters.", n: "Shorts", icon: "fa-wave-square", from: "2026-12-27T11:00:00Z" },
     { id: "PLHIc-uD_FIbQ", t: "Batteries in 60 Seconds", d: "Quick Shorts on choosing, charging and protecting batteries.", n: "Shorts", icon: "fa-car-battery", from: "2027-01-07T06:00:00Z" },
     { id: "PLTI2sDC9y2rI", t: "Solar Power Made Simple", d: "A plain-language full course on how solar systems work.", n: "Full course", icon: "fa-sun" },
     { id: "PLeRJ8jW7G_Lg", t: "Electricity Made Simple", d: "The electrical basics every energy user and installer needs.", n: "Video series", icon: "fa-plug" },
