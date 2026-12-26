@@ -19,6 +19,8 @@
   /* Other playlists already on the channel */
   const PLAYLISTS = [
     { id: "PLJzOfM98F_po", t: "Solar in 60 Seconds", d: "Quick Shorts: one solar idea, mistake or tip per minute.", n: "Shorts", icon: "fa-bolt" },
+    { id: "PLVTXtk5J2VFc", t: "Power Converters in 60 Seconds", d: "Quick Shorts on chargers, rectifiers and inverters.", n: "Shorts", icon: "fa-wave-square", from: "2026-12-26T20:00:00Z" },
+    { id: "PLHIc-uD_FIbQ", t: "Batteries in 60 Seconds", d: "Quick Shorts on choosing, charging and protecting batteries.", n: "Shorts", icon: "fa-car-battery", from: "2027-01-07T06:00:00Z" },
     { id: "PLTI2sDC9y2rI", t: "Solar Power Made Simple", d: "A plain-language full course on how solar systems work.", n: "Full course", icon: "fa-sun" },
     { id: "PLeRJ8jW7G_Lg", t: "Electricity Made Simple", d: "The electrical basics every energy user and installer needs.", n: "Video series", icon: "fa-plug" },
     { id: "PLfCWPc9fWX4c", t: "Energy", d: "Energy explainers: power, storage, efficiency and the energy transition.", n: "Videos", icon: "fa-leaf" },
@@ -38,43 +40,43 @@
         { t: "Series vs Parallel Connections", s: "How panels are joined, and why it matters", id: "pNCA3swsoVE", at: "2026-12-26T17:00:00Z" },
         { t: "Solar Site Assessment", s: "Where should your panels go?", id: "v1wTYL0hWZA", at: "2026-12-27T17:00:00Z" },
         { t: "Solar PV System Sizing", s: "How many solar panels do you need?", id: "csrfLLKxfIY", at: "2026-12-28T17:00:00Z" },
-        { t: "Temperature, Shading & Performance Losses", s: "Why do solar panels lose power on hot days?", id: "VieeGf3rftk", at: "2026-12-30T17:00:00Z" },
-        { t: "Mounting & Installation", s: "Will your solar panels survive a storm?", id: "JzSy0IoeZZk", at: "2026-12-31T17:00:00Z" },
-        { t: "Complete Solar PV Design Project", s: "A full design in 8 steps", id: "G--dZxFhlbk", at: "2027-01-01T17:00:00Z" }
+        { t: "Temperature, Shading & Performance Losses", s: "Why do solar panels lose power on hot days?", id: "VieeGf3rftk", at: "2026-12-29T17:00:00Z" },
+        { t: "Mounting & Installation", s: "Will your solar panels survive a storm?", id: "JzSy0IoeZZk", at: "2026-12-30T17:00:00Z" },
+        { t: "Complete Solar PV Design Project", s: "A full design in 8 steps", id: "G--dZxFhlbk", at: "2026-12-31T17:00:00Z" }
       ]
     },
     {
       key: "power-converters", t: "Power Converters Masterclass", icon: "fa-wave-square", cover: "cover-converters", thumbs: "pc", level: "Beginner to intermediate", stage: "production",
+      pl: "PLaPzse-an6U4",
       d: "Rectifiers, inverters and DC-DC converters: the hidden machines inside every charger, solar system and electric car.",
-      note: "All 10 lessons are recorded and in final review.",
       lessons: [
-        { t: "Introduction to Power Converters", s: "Same socket: why does it charge a phone but burn a lamp?" },
-        { t: "Power Semiconductor Switches", s: "The chips that control a train" },
-        { t: "Single-Phase Rectifiers", s: "From a wave to a one-way current" },
-        { t: "Three-Phase and Controlled Rectifiers", s: "Big power, full control" },
-        { t: "Rectifier Power Quality and Battery Chargers", s: "Clean current, healthy batteries" },
-        { t: "DC-DC and AC-AC Converters", s: "How to raise a voltage" },
-        { t: "How an Inverter Works", s: "Drawing a curve with a switch" },
-        { t: "Types of Inverter", s: "Choose the right one" },
-        { t: "Selection, Protection and Standards", s: "Why does a 3 kVA inverter fail with only 1,000 W?" },
-        { t: "Complete Project: Backup Power for a Health Centre", s: "From an empty page to a working design" }
+        { t: "Introduction to Power Converters", s: "Same socket: why does it charge a phone but burn a lamp?", id: "q-lXui7wKAI", at: "2026-12-26T14:00:00Z" },
+        { t: "Power Semiconductor Switches", s: "The chips that control a train", id: "QefwifdaptI", at: "2026-12-27T14:00:00Z" },
+        { t: "Single-Phase Rectifiers", s: "From a wave to a one-way current", id: "s-EO0dhcHso", at: "2026-12-28T14:00:00Z" },
+        { t: "Three-Phase and Controlled Rectifiers", s: "Big power, full control", id: "8S8HKZjtMJg", at: "2026-12-29T14:00:00Z" },
+        { t: "Rectifier Power Quality and Battery Chargers", s: "Clean current, healthy batteries", id: "MREgyQmbTnU", at: "2026-12-30T14:00:00Z" },
+        { t: "DC-DC and AC-AC Converters", s: "How to raise a voltage", id: "vNBC4yRiCYg", at: "2026-12-31T14:00:00Z" },
+        { t: "How an Inverter Works", s: "Drawing a curve with a switch", id: "13iz2taeLec", at: "2027-01-01T14:00:00Z" },
+        { t: "Types of Inverter", s: "Choose the right one", id: "Gz3TuE19qjc", at: "2027-01-02T14:00:00Z" },
+        { t: "Selection, Protection and Standards", s: "Why does a 3 kVA inverter fail with only 1,000 W?", id: "onfOcTHl6Ms", at: "2027-01-03T14:00:00Z" },
+        { t: "Complete Project: Backup Power for a Health Centre", s: "From an empty page to a working design", id: "NDLKlxB_Vkc", at: "2027-01-04T14:00:00Z" }
       ]
     },
     {
       key: "batteries", t: "Batteries & Energy Storage Masterclass", icon: "fa-car-battery", cover: "cover-batteries", thumbs: "bat", level: "From zero to expert", stage: "production",
+      pl: "PLEB9KFPWwykQ",
       d: "How to store energy so that the light stays on at night: types, real cost, charging, safety and sizing.",
-      note: "The videos are being made now.",
       lessons: [
-        { t: "How a Battery Stores Energy", s: "Two neighbours, one mystery" },
-        { t: "Voltage, Amp-Hours and Kilowatt-Hours", s: "Read a battery label like a contract" },
-        { t: "Types of Battery", s: "The great battery race" },
-        { t: "Depth of Discharge, Cycle Life and Real Cost", s: "Two batteries, two prices, one honest calculation" },
-        { t: "Charging Correctly", s: "Charging a battery is like cooking a good meal" },
-        { t: "The Battery Management System (BMS)", s: "Many players, one coach" },
-        { t: "Series and Parallel Battery Banks", s: "The same four blocks, three constructions" },
-        { t: "Sizing a Battery for a Home, Shop or Clinic", s: "One sheet of paper: calculate with us" },
-        { t: "Safety, Fire, Maintenance and Recycling", s: "A safety visit, room by room" },
-        { t: "Complete Project: Night Power for a Health Centre", s: "One design, tested hour by hour until sunrise" }
+        { t: "How a Battery Stores Energy", s: "Two neighbours, one mystery", id: "dB5d59eahDo", at: "2027-01-01T17:00:00Z" },
+        { t: "Voltage, Amp-Hours and Kilowatt-Hours", s: "Read a battery label like a contract", id: "EJdTK04OZkw", at: "2027-01-02T17:00:00Z" },
+        { t: "Types of Battery", s: "The great battery race", id: "9UeQfGB_7dI", at: "2027-01-03T17:00:00Z" },
+        { t: "Depth of Discharge, Cycle Life and Real Cost", s: "Two batteries, two prices, one honest calculation", id: "BMlKxLxRZhs", at: "2027-01-04T17:00:00Z" },
+        { t: "Charging Correctly", s: "Charging a battery is like cooking a good meal", id: "_4utL0f6BkQ", at: "2027-01-05T17:00:00Z" },
+        { t: "The Battery Management System (BMS)", s: "Many players, one coach", id: "RnufN1f9h0s", at: "2027-01-06T17:00:00Z" },
+        { t: "Series and Parallel Battery Banks", s: "The same four blocks, three constructions", id: "TsCQsLSSpAM", at: "2027-01-07T17:00:00Z" },
+        { t: "Sizing a Battery for a Home, Shop or Clinic", s: "One sheet of paper: calculate with us", id: "tHHPYPdcsfM", at: "2027-01-08T17:00:00Z" },
+        { t: "Safety, Fire, Maintenance and Recycling", s: "A safety visit, room by room", id: "c3O5WItR-rU", at: "2027-01-09T17:00:00Z" },
+        { t: "Complete Project: Night Power for a Health Centre", s: "One design, tested hour by hour until sunrise", id: "5xyiH3eLPJY", at: "2027-01-10T17:00:00Z" }
       ]
     },
     {
@@ -161,19 +163,21 @@
   const when = (l) => new Date(l.at).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const STATUS = {
     live: { tag: "Available now", icon: "fa-circle-play" },
+    dated: { tag: "Starting soon", icon: "fa-calendar-check" },
     production: { tag: "In production", icon: "fa-clapperboard" },
     soon: { tag: "Coming soon", icon: "fa-clock" }
   };
   COURSES.forEach((c) => {
     c.live = c.lessons.filter(live).length;
-    c.status = c.live ? "live" : c.stage || "soon";
     c.next = c.lessons.find((l) => l.at && !live(l));
+    c.status = c.live ? "live" : c.next ? "dated" : c.stage || "soon";
   });
   window.EF_VIDEOS = { CH, PLAYLISTS, COURSES, PLANNED };
 
   const badge = (c) => `<span class="cr-badge is-${c.status}"><i class="fa-solid ${STATUS[c.status].icon}" aria-hidden="true"></i> ${STATUS[c.status].tag}</span>`;
   const progress = (c) => c.status === "live"
     ? (c.live === c.lessons.length ? "All lessons online" : `${c.live} of ${c.lessons.length} lessons online`)
+    : c.status === "dated" ? `First lesson: ${when(c.next)}`
     : c.status === "production" ? (c.note || "The videos are being made now.") : "The lesson plan is ready. Videos are coming soon.";
 
   /* Course cards: [data-course-cards] (links open the lesson list on videos.html) */
@@ -193,7 +197,7 @@
 
   /* Filter buttons: [data-course-filter] */
   document.querySelectorAll("[data-course-filter]").forEach((host) => {
-    const F = [["all", "All courses"], ["live", "Available now"], ["production", "In production"], ["soon", "Coming soon"]]
+    const F = [["all", "All courses"], ["live", "Available now"], ["dated", "Starting soon"], ["production", "In production"], ["soon", "Coming soon"]]
       .map(([k, t]) => [k, t, k === "all" ? COURSES.length : COURSES.filter((c) => c.status === k).length]).filter((f) => f[2]);
     host.innerHTML = F.map(([k, t, n], i) => `<button type="button" class="cr-f" data-f="${k}" aria-pressed="${!i}">${t} <span>${n}</span></button>`).join("");
     host.addEventListener("click", (e) => {
@@ -247,6 +251,6 @@
 
   /* Playlist cards: [data-yt-playlists] */
   document.querySelectorAll("[data-yt-playlists]").forEach((host) => {
-    host.innerHTML = PLAYLISTS.map((p) => `<a class="pl" href="${PL(p.id)}" target="_blank" rel="noopener"><i class="fa-solid ${p.icon}" aria-hidden="true"></i><span><b>${esc(p.t)}</b><small>${esc(p.d)}</small></span></a>`).join("");
+    host.innerHTML = PLAYLISTS.filter((p) => !p.from || now >= Date.parse(p.from)).map((p) => `<a class="pl" href="${PL(p.id)}" target="_blank" rel="noopener"><i class="fa-solid ${p.icon}" aria-hidden="true"></i><span><b>${esc(p.t)}</b><small>${esc(p.d)}</small></span></a>`).join("");
   });
 })();

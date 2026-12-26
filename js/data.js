@@ -424,7 +424,7 @@ window.EF_PROMOS = [
     cta: "Explore clean cooking", href: "services.html#solutions",
     chips: ["Stoves", "LPG", "Biogas", "eCooking"] },
   { icon: "fa-play", tone: "blue", eyebrow: "Learn free", t: "Free energy courses.",
-    d: "Solar PV Design is online now. Power Converters and Batteries come next. Free for everyone, with no sign-up.",
+    d: "Solar PV Design and Power Converters, with a new lesson every day. Batteries starts on 1 January. Free for everyone, with no sign-up.",
     cta: "Watch free lessons", href: "videos.html",
     chips: ["Free", "YouTube", "Step by step"] },
   { icon: "fa-clipboard-check", tone: "navy", eyebrow: "Have your say", t: "West Nile energy survey.",
