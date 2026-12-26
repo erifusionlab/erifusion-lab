@@ -148,3 +148,14 @@ html.ef-intro-on .hx-slide.on .hx-copy > * { animation-play-state: paused; }
   .hx-slide .hx-copy > * { opacity: 1; transform: none; animation: none !important; }
   .hx-draw { stroke-dashoffset: 0; } .hx-fillbar { transform: none; }
 }
+
+/* slides whose subject sits on the left: copy on the right (wide screens only) */
+@media (min-width: 901px) {
+  .hx-r .hx-shade { background: linear-gradient(270deg, rgba(0, 16, 48, .94) 0%, rgba(0, 16, 48, .84) 36%, rgba(0, 16, 48, .4) 62%, rgba(0, 16, 48, .08) 82%),
+                                linear-gradient(0deg, rgba(0, 12, 36, .85) 0%, rgba(0, 12, 36, 0) 26%); }
+  .hx-r .hx-copy { margin-left: auto; padding: 0 max(24px, calc((100% - 1180px) / 2)) 90px 24px; }
+}
+@media (max-width: 520px) {
+  .hx-segs { gap: 5px; }
+  .hx-segs button { width: 18px; }
+}
