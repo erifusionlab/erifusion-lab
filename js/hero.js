@@ -9,16 +9,19 @@
   var DUR = 7000;
 
   /* ---------- real photos and videos ----------
-     Videos load only when their slide is shown, and never on small screens,
+     Videos load only when their slide is shown. Small screens get a light upright
+     version where there is one (data-src-sm), otherwise the photo. Never on
      data-saver connections or for "reduce motion" users (they see the photo). */
   var slides = [].slice.call(hx.querySelectorAll(".hx-slide"));
   var conn = navigator.connection || {};
-  var noVideo = reduce || conn.saveData || /2g/.test(conn.effectiveType || "") || (window.matchMedia && matchMedia("(max-width: 760px)").matches);
+  var noVideo = reduce || conn.saveData || /2g/.test(conn.effectiveType || "");
+  var small = window.matchMedia && matchMedia("(max-width: 760px)").matches;
   function media(s, on) {
     var v = s.querySelector("video.hx-media");
     if (!v) return;
-    if (on && !noVideo) {
-      if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.load(); }
+    var src = small ? v.dataset.srcSm : v.dataset.src;
+    if (on && !noVideo && src) {
+      if (!v.src) { v.src = src; v.load(); }
       v.muted = true;
       var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay blocked: poster stays */ });
     } else if (!v.paused) v.pause();
