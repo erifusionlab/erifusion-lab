@@ -213,7 +213,7 @@
   /* Lesson rows */
   const thumb = (c, l, i) => l.img || (c.thumbs && i + 1 >= (c.thumbsFrom || 1) ? `${IMG}${c.thumbs}-${String(i + 1).padStart(2, "0")}.webp` : "");
   const row = (c, l, i) => {
-    const on = live(l), src = on ? `https://i.ytimg.com/vi/${esc(l.id)}/mqdefault.jpg` : thumb(c, l, i);
+    const on = live(l), src = thumb(c, l, i) || (on ? `https://i.ytimg.com/vi/${esc(l.id)}/mqdefault.jpg` : "");
     const pic = src ? `<span class="ls-pic"><img src="${src}" alt="" loading="lazy" width="320" height="180" />${on ? '<i class="fa-solid fa-play" aria-hidden="true"></i>' : ""}</span>` : `<span class="ls-pic ls-no" aria-hidden="true">${i + 1}</span>`;
     const st = on ? '<i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch free on YouTube'
       : l.at ? `<i class="fa-regular fa-calendar" aria-hidden="true"></i> Premieres ${esc(when(l))}`
