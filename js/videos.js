@@ -135,13 +135,13 @@
         { t: "Types of Pumps", s: "Five pumps, one job", id: "He0kgyvbFWI", at: "2027-01-01T14:51:45Z" },
         { t: "The Pump Curve", s: "The lie on the label", id: "jBbpbkzpPrU", at: "2027-01-01T14:52:08Z" },
         { t: "Motors and Pump Controllers", s: "Slow, faster, full power", id: "4ML0WehLhgA", at: "2027-01-01T14:56:25Z" },
-        { t: "Sizing the Solar Panels", s: "The bill for eight tonnes" },
-        { t: "Tank, Battery and Taps", s: "The duel: water against electricity" },
-        { t: "Electrical Design and Protection", s: "Six ways to kill a pump" },
-        { t: "Installation Day", s: "One chance: into the dark" },
-        { t: "Clean and Safe Water", s: "Clear is not clean" },
-        { t: "Water for Crops", s: "A race between three gardens" },
-        { t: "Keeping It Alive", s: "The emergency call: the tap is dry again" },
+        { t: "Sizing the Solar Panels", s: "The bill for eight tonnes", id: "q8JVIgVJpSA", at: "2027-01-01T15:03:25Z" },
+        { t: "Tank, Battery and Taps", s: "The duel: water against electricity", id: "U08CIgaaoSk", at: "2027-01-01T15:08:51Z" },
+        { t: "Electrical Design and Protection", s: "Six ways to kill a pump", id: "d0s-m9hAuYw", at: "2027-01-01T15:13:34Z" },
+        { t: "Installation Day", s: "One chance: into the dark", id: "2zd00KNskEQ", at: "2027-01-01T15:17:51Z" },
+        { t: "Clean and Safe Water", s: "Clear is not clean", id: "fh-x9aVcJco", at: "2027-01-01T15:22:33Z" },
+        { t: "Water for Crops", s: "A race between three gardens", id: "7ujjugQI4jU", at: "2027-01-01T15:23:06Z" },
+        { t: "Keeping It Alive", s: "The emergency call: the tap is dry again", id: "oFvPysztnyc", at: "2027-01-01T15:27:31Z" },
         { t: "Complete Project: Water for a Farm", s: "You lead the project" }
       ]
     }
